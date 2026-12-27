@@ -14292,6 +14292,410 @@ K<(c-sv;GIM7zZu@
 literal 0
 HcmV?d00001
 
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_backup.png b/Telegram/Resources/art/ayu/walt/icon_settings_backup.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..ccc6e752916cac5479bf6c19a68d1b83e24ba9d5
+GIT binary patch
+literal 1801
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_connected.png b/Telegram/Resources/art/ayu/walt/icon_settings_connected.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..09890e967508cec6f21f3af68b81f6cacf2c32e7
+GIT binary patch
+literal 1599
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_contract.png b/Telegram/Resources/art/ayu/walt/icon_settings_contract.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..55d60ca37798026e46f61b9db0112f9e19b5cf87
+GIT binary patch
+literal 1384
+zcmV-u1(*7XP)<h;3K|Lk000e1NJLTq001fg001fo1^@s6#ly*4000FqNkl<Zc%03d
+z-)oas7{@>7yl>yWNt&1+(n9N{OSMx9LtSexhGcp(5Q?ie6D%7lqNsm~2pe9Alv+w*
+z^g>ZLWuwmBRO=MA6EcfT2VJ41Khm`6n>6p6vx~Qh(>862P2=}2;mJ9lJm)#j^PF>p
+zQi_$7NX#-g_&~+uBUsh~LI{f4eyF@&FO7{++S*!0Ft}w!8}a_+xm=EW_kLFo9}Xd<
+zhG|wKr7RmHfKrNdI*sEfT3h!LiyaU`h~l7&i;Hx3_p0&naeO`>?;CH1=I2w?)z#A3
+zc}y6Fu^iO4Z7yHFs#2*rJRVP3J-C{L5Li~4ni?OcPoEIFt^*+R2L1il)%<+2qLAQ*
+zfyZN#OwQ5Yf4u-A0pjtOYGmYP#Ub-jO5yW)85tQN9{)=LNTn151Ha+()l{1A9l5YR
+z1_thv%jJ-xqyMVu=^65|@G(i#G^VGg866!{^7-=@R8>`d6idF6s;a6O9{v-3e0&^T
+z*H$$aLa?y#HtBmjo=w7ZK_@0A&=ZMSG;MXzg$0WvN7{)-xAWx5Q*Pe;iC}QcrsP>E
+zB{MU#$V?`)>V%Ht5Q&6nZ2Sa(J$pXm<jHSIrBXPKQ+8M(1dEHAw|TUfG)-e_YKF0~
+zF@zB0ayhnbYvBC(Gk_qSPL~~4Db@xBFwJVNUhU@1n}3i}lFKOqfdCgSoFx+3%G}(1
+z*<nip6++<m`|0ZH;ql{VNa=1WUDr5qqLW>_nn)xPl?Tl$91d~o)-CSd{k4z*lv1>}
+zALih}FPWW9md&&40#!;83Wa#|=nwk(enbed6t{}DwiXT@ieXt+<w3!P4Fm$be*K1v
+z7r%GQn{>UnZ{MD>6^?a-3L$VD2itZyeE6$(n(AaSx#56$t*gMhIc*WgaX5SSG?7SX
+z$)l2VI!#YcAOCN5D*~D?qh7C%Q>VVe<1q`6Q&ZDixzdHEX&6R%`i7D~g%Hfo&r@Gt
+z&++5mplKRPDWsIVdi6KGy?yxo{=)a=P)VScWf6^T=jhR|QOey=LI@r_7~;;IUkY`<
+zoE_Mjpt+pF>-8)_x*$RbZrr%ZvuDGE!=X)S5!VD20vsoYZQJO&j&0jqyVl3p*cicJ
+zaMSwO5<msntV35<54(3aF*NjqblSr2uXzVD->_I#y2Pm!rfHTO*CoZMVdx~2Nd^Y)
+z<MDVfO>^1cj^iMuWdHsagm62aViLmrW5dHQ$Ye5W_QNHEDy7gg4WG|f`24;ynGEO7
+zouQ`2SIUq8w6(Qz>Cz8{&AFP^U73nW2)XWLuW1^ZR$408H>%mGs?zE1?qToVy-Q19
+zeC_ki%+sgO$z~TZ3}ekW)eWP%B-gJcUDrt_=eT|Q=OvKhwl0&xFpM=Jl~R~yHF_`@
+zU?a};`8ZxrjOKs0njFU=91bJv>gup<`$HJZs%+MwuC5N*+`OA?Hd|?)6(xkgwzD)h
+ze~N5qs3#N(<2X*Gxt7VcZNlLY4Gj%QDW!<T4v<Qf|0KCyrBW$ku>(jcg#>77Y9tzM
+zEL_`ETJB}8MKl^^=gvmpZNe8F9qsu2ek{wXC~O|m?+?(?(GDPB`5nIM?(SuLd}7^c
+zW}}o!rKqi~rL*%GhG7&uw(M0zDWwJm?&H3SNKDf#tB3Plm-{M`qow6@VzDof`J-(y
+z&^&J<kz{aika+xM+0N?uI{~lP%Z?pU+S>LL3<h9nxk~{p0Nb|B<m5DylT$1#Y|IUw
+qTg4<kUk#B+gsoe{`N~*y;Qs&!>|nBh%eVai0000<MNUMnLSTXyu&WgS
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_currency.png b/Telegram/Resources/art/ayu/walt/icon_settings_currency.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..859244307d8defe5bde15e567138165548058bfb
+GIT binary patch
+literal 1861
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_hidden.png b/Telegram/Resources/art/ayu/walt/icon_settings_hidden.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..a37c59da1b94d2e68edbc1e0854916990ad0c335
+GIT binary patch
+literal 1681
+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
+b?bY#LW&QIIPXhEU00000NkvXXu0mjfc4ts*
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_language.png b/Telegram/Resources/art/ayu/walt/icon_settings_language.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..85ff59c09bfe94c13858106241bbf5c9ef35da2e
+GIT binary patch
+literal 2368
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_notifications.png b/Telegram/Resources/art/ayu/walt/icon_settings_notifications.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8e35dd6f6584a8d884b2d44c4cc61a9adc08009
+GIT binary patch
+literal 1670
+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
+QKmY&$07*qoM6N<$f;%-ROaK4?
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_passcode.png b/Telegram/Resources/art/ayu/walt/icon_settings_passcode.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..28cfa30cc52e2331c0304d85e2f8291b7d4a4d85
+GIT binary patch
+literal 2244
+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
+SGzLTf0000<MNUMnLSTXxgf~0@
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/Resources/art/ayu/walt/icon_settings_stars.png b/Telegram/Resources/art/ayu/walt/icon_settings_stars.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..73e7410215143c6ce024063c8e6ae3f4fca283a6
+GIT binary patch
+literal 1958
+zcmV;X2U+-uP)<h;3K|Lk000e1NJLTq001fg001fo1^@s6#ly*4000MVNkl<Zc$~eN
+zTZ~;*8OML$I@g(YX3j9<Ak0)92m=m<2h^&l0fRM=RCGwxh)Knuz7QYqLP?C#7r{I7
+zAXS2r`p~3>5Qw3I7Mir0h$2QCrHq{!Ynq9bcJ7yR*?WCHthLYH=gdBHW+sJ|?CgEk
+zUYGy(-~aDh-&#jhl{G~zhybEg7O>+_!OW{@SVk~d3}QpT;CdU-5K%$NfDP;Qq5>KM
+zf+d4d#i|7qOo2@Q)ns<w4xN_(DyV{(HISqcsK(W2ULZKKmvCYlLjTHwRS*SLU#G4P
+z>n>GqXNxwfAkiIP59CL$q2sgr$&B0#s^VZs3ec!$Wl@8J?;-fxIBWySyGgB|oCJU*
+z5LItx7z2vxTlTYVY74Lo;T#m+_b#@5^(fL=5@)eV09AG97pAoKqbslhNJl(SeS$X<
+ztbzf;S<nph{&W)QAFhLq8C^Q7weRmhvtY6@gGs{Q46vf0Ww6Uodi*S=bh&^asumOt
+zeo}zt8k%#Hh&Ji*O$KXMK)QM;?LQADBL)P1|9P0JLEgy}11ey|-6KuAK;UGf(R1Q1
+z26V;gO$5lev65}l`XR0z#B-WXu+#IDpZYS6(aNmaAM`@OdtlO1yE$fc5wbUpA*Mq0
+zg(I-dx7{kU7Q!XyJ+MHQQwJabiq0tC4gu6SFj2h_`<>z$^dVR0Ah+jkvLAiSF>}fN
+ztRDOxQgY4#J}gD!_<QnM{nx}gW~~7#5dP_LL=Ro7I`t2yO>fnvnGJy|6u(o3Y{6BA
+zHCFB~H~_MB&4w#b*g1mHX$P{d6|YT_8d^`Y26PGXANz&}>Ay!NPw|ciu?voQVQZSr
+z6ruXBag0`7IBICL8L$?l3(Sq*rm-ky*H<tlQ<uk<z#3o`3<hjexk<1Xu#1r2^Psmj
+zSsbf{PdtDw#$#-iS!0L+$tJ;K!SsOHwU6|om|gdhDVe&*Y!$3o!{kQ68ekT3dw%F&
+zrWMC(e(VACd?OJp!8Xkw-3<v4(WPD+0?t#bU{-(?rx#guG1FW(gbaSD1;`|;_mThL
+z2he%YW#@b>x-qm2TJvAn#9^_SEYXKhd_<{-BtR=5HIRWmv~(HLGYY-eL(eFbMxbjD
+z@+Io=%&g5JW2`<4D$l|4|FE-@F!LIA<|JGgC%kZu;LJF>40JkjlA$YD0?~(2@=ZXi
+zK&czK^WRYDZNu2bE7f1TpX$qhBqA;XYnNJldMY3{KjuN&)+1lcqDpS;R}iE-SSnD-
+z0~5dW1GI9KiwV*N+VJ={A;%gAb6%guXeaQ>b8u|Tw~Tc0Mu9YhzrBabvxhL<tc?al
+zKxqOB&<(uwG#tDN!is;fK^cUVjkS$HK6^Li!;fJ4oF<z?ml_a#1SLvHpuwpC7m{+o
+z9lwLYTVhLW4XX1nHwiO;hnYWP|N9s0<ZH;Kmy-G1=?#Glp7}J@-yFvDxvI3}TbDs}
+ze*$P4SjDA*E1(^~z?DdK4*U8Ar0fT*x|qo2C9=0a1S5Ni1-1^zCvT&6>^V$tO7@fh
+zs|%1NL;T4ji<-yJ0$sR#a(cpj)SQ2}1oGArnY(@tS9~gAT`MQ_AP?`R_J^aGeqWX7
+z74apWG&K%FV`dDk=P@7!Z__-`*Mk{*Gy%|3UxQl~gP!;r!SSP*0oO$(<|+-W2xJkQ
+zaJ{khk_Oh-=`5Jr_Q4I`-2}kIFyR7pP*1AsJB3zYC6SawUbe>jlfN@gi*o0|1js0p
+z*?2K;xe*g>PofaiV#8QZj2ghS16u}p_eWs(Gc;;tlcnz(7jk6dV6$t!*m^QhVD#$|
+zFIxi%&^=sV9tF}jjEO15L>g@-rWIHNY<v4U2$I5H$MXv%#P8GA-QD_kw$)nSQU(U-
+z97>rv5!dEV!~A%HkCYY4<dFU@&<!4P7|4?Mozsj@G8+OVfow+;KyShPI2`*p_MfNR
+z7G>vq;g%<$YX?n{5yW8n2MK3RLAK4gK?tS;3<HC4tM!;wVEcgkp#gO*ES!d4kHXKc
+zhN)AS5=aT`_)FM_-v-a$3gwxYVRa14_5qg|w>dtd2Id{tVi>*`YU==vz!rh&bMX2J
+zkSr`s!IA6W(Gi$>6-vI1pTu;6DS>_EdF+q-;ly4DRvk@?X9!Oohazpy4YUfG8@`BW
+zZ5|HwXnjd+Ugw*yMPPdt76Qj~fmos`S9H>%OSolsXc#7^AW!|sXuT5|y9&i`&50q~
+z4cC7G%57MUuI)e&xSTcGYc;naevTNEE}W;IopOCMzG+jthI4}j$nU-jiapW!Xb8`A
+zE32z+^>4>&n8IS4uhDR()RZNqopn(Kig|MT%7TdBph^aA9hbUyw_|l9%Wc!O;d6sX
+z4guuunUF}ZrcOn12*xH|Z8ZhRMFiXGL`Dqgsv9<U-;~fb6i12p?;D>11+#GcCgndT
+zAy0cLL^6nm*s2UFxJ>??S7AQ+vXJj0`JYp(|C!+Yi}2SkDd#5Q|Cy2#M8Klwpas}w
+sBO*;E+X3vj4D;aw!qD!-L~%axf3mwq`Cc$xKL7v#07*qoM6N<$f<bnm?f?J)
+
+literal 0
+HcmV?d00001
+
 diff --git a/Telegram/Resources/art/ayu/walt/promo_0.jpg b/Telegram/Resources/art/ayu/walt/promo_0.jpg
 new file mode 100644
 index 0000000000000000000000000000000000000000..80265a8a54bd67c617b17f9407db9d7a3073c9fc
@@ -17163,7 +17567,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..2b95e9f 100644
+index 7f49208..d198e27 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,10 +1908,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17664,12 +18068,12 @@ index 7f49208..2b95e9f 100644
 +"ayu_LocalWaltMiniStarsAdded" = "Added {amount} Stars.";
 +"ayu_LocalWaltMiniContractVersion" = "Contract version";
 +"ayu_LocalWaltMiniContractW5Sub" = "Wallet contract W5";
-+"ayu_LocalWaltMiniContractVr4Sub" = "Wallet contract VR4";
++"ayu_LocalWaltMiniContractVr4Sub" = "Wallet contract v4R2";
 +"ayu_LocalWaltMiniLanguage" = "Language";
 +"ayu_LocalWaltMiniDefaultCurrency" = "Default currency";
 +"ayu_LocalWaltMiniSignOut" = "Sign out of DeFi Account";
 +"ayu_LocalWaltMiniNotifications" = "Notifications";
-+"ayu_LocalWaltMiniPasscodeFaceId" = "Passcode";
++"ayu_LocalWaltMiniPasscodeFaceId" = "Passcode & Face ID";
 +"ayu_LocalWaltMiniHiddenSettings" = "Hidden settings";
 +"ayu_LocalWaltMiniConnectedApps" = "Connected apps";
 +"ayu_LocalWaltMiniContactSupport" = "Contact Walt Support";
@@ -18186,7 +18590,7 @@ index 7f49208..2b95e9f 100644
 +"ayu_VaultExportComplete" = "IntelGram export completed.";
 +"ayu_VaultProtectedPolicy" = "Telegram's Restrict Saving Content setting is preserved. Protected and self-destructing content is never copied into search, rules, exports, or backups.";
 diff --git a/Telegram/Resources/qrc/ayu/ayu.qrc b/Telegram/Resources/qrc/ayu/ayu.qrc
-index 3b1f5fc..5713bd7 100644
+index 3b1f5fc..98a463e 100644
 --- a/Telegram/Resources/qrc/ayu/ayu.qrc
 +++ b/Telegram/Resources/qrc/ayu/ayu.qrc
 @@ -20,6 +20,8 @@
@@ -18198,11 +18602,20 @@ index 3b1f5fc..5713bd7 100644
          <file alias="art/ayu/win95/app.png">../../art/ayu/win95/app.png</file>
          <file alias="art/ayu/win95/app_icon.ico">../../art/ayu/win95/app_icon.ico</file>
          <file alias="art/ayu/yaplus/app.svg">../../art/ayu/yaplus/app.svg</file>
-@@ -32,5 +34,36 @@
+@@ -32,5 +34,45 @@
          <file alias="icons/ayu/donates/solana.svg">../../icons/ayu/donates/solana.svg</file>
          <file alias="icons/ayu/donates/tron.svg">../../icons/ayu/donates/tron.svg</file>
          <file alias="icons/ayu/donates/support_logo.svg">../../icons/ayu/donates/support_logo.svg</file>
 +        <file alias="art/ayu/walt/action_deposit.png">../../art/ayu/walt/action_deposit.png</file>
++        <file alias="art/ayu/walt/icon_settings_notifications.png">../../art/ayu/walt/icon_settings_notifications.png</file>
++        <file alias="art/ayu/walt/icon_settings_passcode.png">../../art/ayu/walt/icon_settings_passcode.png</file>
++        <file alias="art/ayu/walt/icon_settings_language.png">../../art/ayu/walt/icon_settings_language.png</file>
++        <file alias="art/ayu/walt/icon_settings_currency.png">../../art/ayu/walt/icon_settings_currency.png</file>
++        <file alias="art/ayu/walt/icon_settings_hidden.png">../../art/ayu/walt/icon_settings_hidden.png</file>
++        <file alias="art/ayu/walt/icon_settings_backup.png">../../art/ayu/walt/icon_settings_backup.png</file>
++        <file alias="art/ayu/walt/icon_settings_connected.png">../../art/ayu/walt/icon_settings_connected.png</file>
++        <file alias="art/ayu/walt/icon_settings_stars.png">../../art/ayu/walt/icon_settings_stars.png</file>
++        <file alias="art/ayu/walt/icon_settings_contract.png">../../art/ayu/walt/icon_settings_contract.png</file>
 +        <file alias="art/ayu/walt/action_transfer.png">../../art/ayu/walt/action_transfer.png</file>
 +        <file alias="art/ayu/walt/action_withdraw.png">../../art/ayu/walt/action_withdraw.png</file>
 +        <file alias="art/ayu/walt/apps_0.jpg">../../art/ayu/walt/apps_0.jpg</file>
@@ -79348,7 +79761,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..7bcd113 100644
+index bffdc9f..3d1a86c 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -8,10 +8,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -79549,7 +79962,7 @@ index bffdc9f..7bcd113 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -362,65 +458,11216 @@ void AddViewMediaHandler(
+@@ -362,65 +458,11922 @@ void AddViewMediaHandler(
  			}
  		}
  	};
@@ -81480,6 +81893,8 @@ index bffdc9f..7bcd113 100644
 +	bool hideBalance = false;
 +	bool joinedNews = false;
 +	bool emailRecoveryDismissed = false;
++	QString notifCats = u"11111"_q;
++	bool faceId = true;
 +};
 +
 +[[nodiscard]] bool WaltMiniRateSane(const QString &symbol, double price);
@@ -81513,6 +81928,8 @@ index bffdc9f..7bcd113 100644
 +	result.hideBalance = object.value(u"hb"_q).toBool();
 +	result.joinedNews = object.value(u"jn"_q).toBool();
 +	result.emailRecoveryDismissed = object.value(u"ed"_q).toBool();
++	result.notifCats = object.value(u"nc"_q).toString(u"11111"_q);
++	result.faceId = object.value(u"fi"_q).toBool(true);
 +	for (const auto &value : object.value(u"ca"_q).toArray()) {
 +		result.connectedApps.push_back(value.toString());
 +	}
@@ -81613,6 +82030,8 @@ index bffdc9f..7bcd113 100644
 +		{ u"hb"_q, state.hideBalance },
 +		{ u"jn"_q, state.joinedNews },
 +		{ u"ed"_q, state.emailRecoveryDismissed },
++		{ u"nc"_q, state.notifCats },
++		{ u"fi"_q, state.faceId },
 +	});
 +	AyuSettings::localStars(session).setLocalWaltMiniApp(
 +		QString::fromUtf8(doc.toJson(QJsonDocument::Compact)));
@@ -81757,6 +82176,7 @@ index bffdc9f..7bcd113 100644
 +const WaltMiniFallbackRate kWaltFallbackRates[] = {
 +	{ "GRAM", 0.724 },
 +	{ "USDT", 1. },
++	{ "USDC", 1. },
 +	{ "BTC", 49700. },
 +	{ "ETH", 1485. },
 +	{ "STON", 0.32 },
@@ -81857,6 +82277,33 @@ index bffdc9f..7bcd113 100644
 +	{ "KZT", "₸", 470. },
 +	{ "UZS", "so'm", 12700. },
 +	{ "TRY", "₺", 34. },
++	{ "AED", "د.إ", 3.67 },
++	{ "AUD", "A$", 1.52 },
++	{ "BRL", "R$", 5.1 },
++	{ "CAD", "C$", 1.36 },
++	{ "CHF", "CHF", 0.88 },
++	{ "CNY", "¥", 7.2 },
++	{ "CZK", "Kč", 23. },
++	{ "DKK", "kr", 6.9 },
++	{ "HKD", "HK$", 7.8 },
++	{ "HUF", "Ft", 360. },
++	{ "IDR", "Rp", 16000. },
++	{ "ILS", "₪", 3.7 },
++	{ "INR", "₹", 84. },
++	{ "JPY", "¥", 155. },
++	{ "KRW", "₩", 1380. },
++	{ "MXN", "Mex$", 17. },
++	{ "NOK", "kr", 10.7 },
++	{ "NZD", "NZ$", 1.67 },
++	{ "PHP", "₱", 58. },
++	{ "PKR", "Rs", 278. },
++	{ "PLN", "zł", 4. },
++	{ "RON", "lei", 4.6 },
++	{ "SEK", "kr", 10.5 },
++	{ "SGD", "S$", 1.34 },
++	{ "THB", "฿", 36. },
++	{ "VND", "₫", 25400. },
++	{ "ZAR", "R", 18. },
 +};
 +
 +[[nodiscard]] QString WaltMiniSymbolFor(WaltMiniTokenIcon icon) {
@@ -82101,7 +82548,7 @@ index bffdc9f..7bcd113 100644
 +			if (_tab == Tab::DeFi
 +				&& _detail == Detail::None
 +				&& !_mini.promoDismissed
-+				&& ++_promoTicks >= 10) {
++				&& ++_promoTicks >= 30) {
 +				_promoTicks = 0;
 +				advancePromo();
 +			}
@@ -82139,9 +82586,10 @@ index bffdc9f..7bcd113 100644
 +		p.setBrush((_detail == Detail::PaymentEmail
 +				|| _detail == Detail::PaymentCode)
 +			? QColor(0x00, 0x00, 0x00)
-+			: ((_detail == Detail::None && _tab == Tab::Earn)
++			: ((_detail == Detail::None && _tab == Tab::Earn
++					&& !lightTheme())
 +				? QColor(0x19, 0x21, 0x2A)
-+				: QColor(0x16, 0x1B, 0x20)));
++				: pageColor()));
 +		p.drawRoundedRect(rect(), 7, 7);
 +		paintHeader(p);
 +		p.save();
@@ -82153,10 +82601,10 @@ index bffdc9f..7bcd113 100644
 +		if (_detail == Detail::None && _tab == Tab::Apps) {
 +			// Title pinned fixed above the scrolling feed.
 +			p.setPen(Qt::NoPen);
-+			p.setBrush(QColor(0x16, 0x1B, 0x20));
++			p.setBrush(pageColor());
 +			p.drawRect(QRect(0, 62, 420, 112));
 +			p.setFont(WaltPanelFont(24, true));
-+			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setPen(primaryText());
 +			p.drawText(
 +				QRect(24, 94, 372, 32),
 +				Qt::AlignHCenter | Qt::AlignVCenter,
@@ -82177,9 +82625,9 @@ index bffdc9f..7bcd113 100644
 +			paintMenu(p);
 +		}
 +		p.setPen(Qt::NoPen);
-+		p.setBrush(QColor(0x19, 0x21, 0x2A));
++		p.setBrush(cardColor());
 +		p.drawRect(QRect(0, 729, 420, 37));
-+		p.setPen(QColor(0x8A, 0x93, 0x9B));
++		p.setPen(mutedText());
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(0, 729, 420, 37),
@@ -82222,6 +82670,14 @@ index bffdc9f..7bcd113 100644
 +		WithdrawEmpty,
 +		BackupInfo,
 +		TokenDetail,
++		DepositNetwork,
++		DepositAddress,
++		WithdrawToken,
++		TransferConfirm,
++		TransferPending,
++		SettingsNotifications,
++		SettingsPasscode,
++		SettingsConnected,
 +	};
 +	enum class EditTarget { None, From, To, EarnAmount, FlowAmount, FlowText };
 +	enum class HoverKind {
@@ -82294,6 +82750,7 @@ index bffdc9f..7bcd113 100644
 +		QRect promoCloseRect;
 +		std::vector<QRect> tokenRowRects;
 +		QRect earningRect;
++		QRect collectiblesRect;
 +		QRect faqRowRect[3];
 +		QRect fromAmountRect;
 +		QRect fromTokenRect;
@@ -82398,6 +82855,14 @@ index bffdc9f..7bcd113 100644
 +	Ui::Animations::Simple _promoAnim;
 +	float64 _promoOffset = 0.;
 +	bool _buyGram = true;
++	bool _buyEnterFiat = false;
++	QString _depositToken;
++	QString _depositNetwork;
++	bool _withdrawUsdt = false;
++	bool _transferUserDest = false;
++	int _promoDragStartX = 0;
++	bool _promoDragging = false;
++	bool _promoDragged = false;
 +	bool _depositFirstGram = false;
 +	bool _depositSkeleton = false;
 +	bool _tokenSkeleton = false;
@@ -82531,7 +82996,7 @@ index bffdc9f..7bcd113 100644
 +
 +	void advancePromo() {
 +		_promoAnim.start([=] {
-+			_promoOffset = -408. * _promoAnim.value(1.);
++			_promoOffset = -409. * _promoAnim.value(1.);
 +			update();
 +		}, 0., 1., crl::time(350), anim::easeOutCubic);
 +		_promoAnim.setFinishedCallback([=] {
@@ -82965,13 +83430,13 @@ index bffdc9f..7bcd113 100644
 +	[[nodiscard]] QString tabName(Tab tab) const {
 +		switch (tab) {
 +		case Tab::DeFi:
-+			return tr::ayu_LocalWaltMiniDeFi(tr::now);
++			return L(tr::ayu_LocalWaltMiniDeFi(tr::now));
 +		case Tab::Swap:
-+			return tr::ayu_LocalWaltMiniSwap(tr::now);
++			return L(tr::ayu_LocalWaltMiniSwap(tr::now));
 +		case Tab::Earn:
-+			return tr::ayu_LocalWaltMiniEarn(tr::now);
++			return L(tr::ayu_LocalWaltMiniEarn(tr::now));
 +		case Tab::Apps:
-+			return tr::ayu_LocalWaltMiniApps(tr::now);
++			return L(tr::ayu_LocalWaltMiniApps(tr::now));
 +		}
 +		return QString();
 +	}
@@ -83063,7 +83528,7 @@ index bffdc9f..7bcd113 100644
 +			p.drawLine(QPointF(397, 24), QPointF(383, 38));
 +			return;
 +		}
-+		p.setPen(QColor(0xF5, 0xF5, 0xF5));
++		p.setPen(primaryText());
 +		p.setFont(WaltPanelFont(18, true));
 +		p.drawText(
 +			QRect(x, 0, 300, 62),
@@ -83111,8 +83576,8 @@ index bffdc9f..7bcd113 100644
 +			tr::ayu_LocalWaltMiniReport(tr::now),
 +		};
 +		const auto glyphs = std::vector<QString>{
-+			u"\u2699"_q, u"\u21BB"_q, u"\u25A4"_q,
-+			u"\u26E8"_q, u"!"_q,
++			QString(), QString(), QString(),
++			QString(), u"!"_q,
 +		};
 +		p.save();
 +		p.setOpacity(_menuProgress);
@@ -83151,10 +83616,66 @@ index bffdc9f..7bcd113 100644
 +					10);
 +				p.setPen(QColor(0xFF, 0xFF, 0xFF));
 +			}
-+			p.drawText(
-+				QRect(row.left() + 12, row.top(), 28, 44),
-+				Qt::AlignCenter,
-+				glyphs[i]);
++			{
++				const auto c = QPoint(
++					row.left() + 26, row.center().y());
++				p.setPen(QPen(
++					QColor(0xFF, 0xFF, 0xFF), 1.7,
++					Qt::SolidLine, Qt::RoundCap,
++					Qt::RoundJoin));
++				p.setBrush(Qt::NoBrush);
++				if (i == 0) {
++					p.drawEllipse(c, 4, 4);
++					for (auto k = 0; k < 8; ++k) {
++						const auto a = k * M_PI / 4;
++						p.drawLine(
++							QPointF(c.x() + 6 * std::cos(a),
++								c.y() + 6 * std::sin(a)),
++							QPointF(c.x() + 9 * std::cos(a),
++								c.y() + 9 * std::sin(a)));
++					}
++				} else if (i == 1) {
++					p.drawArc(
++						QRect(c.x() - 8, c.y() - 8, 16, 16),
++						40 * 16, 300 * 16);
++					p.drawLine(
++						QPointF(c.x() + 8, c.y() - 8),
++						QPointF(c.x() + 8, c.y() - 2));
++					p.drawLine(
++						QPointF(c.x() + 8, c.y() - 8),
++						QPointF(c.x() + 2, c.y() - 8));
++				} else if (i == 2) {
++					p.drawRoundedRect(
++						QRect(c.x() - 7, c.y() - 9, 14, 18),
++						2, 2);
++					p.drawLine(
++						QPointF(c.x() - 4, c.y() - 3),
++						QPointF(c.x() + 4, c.y() - 3));
++					p.drawLine(
++						QPointF(c.x() - 4, c.y() + 2),
++						QPointF(c.x() + 4, c.y() + 2));
++				} else if (i == 3) {
++					auto shield = QPainterPath();
++					shield.moveTo(c.x(), c.y() - 10);
++					shield.lineTo(c.x() + 8, c.y() - 6);
++					shield.lineTo(c.x() + 8, c.y() + 2);
++					shield.quadTo(
++						c.x() + 8, c.y() + 8,
++						c.x(), c.y() + 11);
++					shield.quadTo(
++						c.x() - 8, c.y() + 8,
++						c.x() - 8, c.y() + 2);
++					shield.lineTo(c.x() - 8, c.y() - 6);
++					shield.closeSubpath();
++					p.drawPath(shield);
++				} else {
++					p.setPen(QColor(0xFF, 0xFF, 0xFF));
++					p.drawText(
++						QRect(row.left() + 12, row.top(), 28, 44),
++						Qt::AlignCenter,
++						glyphs[i]);
++				}
++			}
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.drawText(
 +				row.adjusted(48, 0, -8, 0),
@@ -83719,7 +84240,7 @@ index bffdc9f..7bcd113 100644
 +
 +	void paintCard(QPainter &p, const QRect &rect) {
 +		p.setPen(Qt::NoPen);
-+		p.setBrush(QColor(0x19, 0x21, 0x2A));
++		p.setBrush(cardColor());
 +		p.drawRoundedRect(rect, 20, 20);
 +	}
 +
@@ -83784,6 +84305,14 @@ index bffdc9f..7bcd113 100644
 +		case Detail::TransferIntro:
 +		case Detail::WithdrawEmpty:
 +		case Detail::BackupInfo:
++		case Detail::DepositNetwork:
++		case Detail::DepositAddress:
++		case Detail::WithdrawToken:
++		case Detail::TransferConfirm:
++		case Detail::TransferPending:
++		case Detail::SettingsNotifications:
++		case Detail::SettingsPasscode:
++		case Detail::SettingsConnected:
 +			return true;
 +		default:
 +			return false;
@@ -83797,14 +84326,26 @@ index bffdc9f..7bcd113 100644
 +		case Detail::MyStars: return 3;
 +		case Detail::ContractVersion: return 2;
 +		case Detail::Language: return 17;
-+		case Detail::Currency: return 8;
++		case Detail::Currency:
++			return int(sizeof(kWaltCurrencies)
++				/ sizeof(kWaltCurrencies[0]));
 +		case Detail::DepositOptions: return _depositFirstGram ? 3 : 4;
-+		case Detail::AppsService: return 1;
++		case Detail::AppsService: return 0;
 +		case Detail::EarnReview: return 3;
 +		case Detail::TransferToken:
 +			return int(heldTokenIndices().size());
 +		case Detail::TransferDest: return 2;
-+		case Detail::WithdrawDest: return 5;
++		case Detail::WithdrawDest: return 2;
++		case Detail::WithdrawToken: return 2;
++		case Detail::DepositMethod:
++			return (_flowIndex == 0) ? 2 : 3;
++		case Detail::DepositNetwork:
++			return (_flowIndex == 0) ? 7 : 1;
++		case Detail::TransferConfirm: return 4;
++		case Detail::SettingsNotifications: return 5;
++		case Detail::SettingsPasscode: return 3;
++		case Detail::SettingsConnected:
++			return int(_mini.connectedApps.size()) + 1;
 +		case Detail::WithdrawReview: return 4;
 +		case Detail::BuyAsset: return 2;
 +		default: return 0;
@@ -83850,18 +84391,16 @@ index bffdc9f..7bcd113 100644
 +				|| symbol == u"GRAM"_q
 +				|| symbol == u"USDT"_q;
 +			const auto cardY = 424;
++			const auto aboutH = _tokenAboutExpanded ? 220 : 148;
 +			const auto cardH = held
-+				? 124
-+				: (_tokenAboutExpanded ? 220 : 148);
-+			layout.tokenAboutRect = held
-+				? QRect()
-+				: QRect(32, cardY + cardH - 44, 120, 36);
-+			layout.tokenOverviewRect = held
-+				? QRect()
-+				: QRect(12, cardY + cardH + 20, 150, 52);
-+			layout.tokenBuyRect = held
-+				? QRect(12, cardY + cardH + 20, 320, 52)
-+				: QRect(174, cardY + cardH + 20, 158, 52);
++				? (124 + 12 + aboutH)
++				: aboutH;
++			layout.tokenAboutRect
++				= QRect(32, cardY + cardH - 44, 120, 36);
++			layout.tokenOverviewRect
++				= QRect(12, cardY + cardH + 20, 150, 52);
++			layout.tokenBuyRect
++				= QRect(174, cardY + cardH + 20, 158, 52);
 +			layout.tokenMoreRect = QRect(
 +				344,
 +				cardY + cardH + 20,
@@ -83962,7 +84501,10 @@ index bffdc9f..7bcd113 100644
 +				layout.flowButtonRect = QRect(12, 440, 396, 52);
 +				bottom = 540;
 +				break;
-+			case Detail::DepositMethod:
++			case Detail::DepositAddress:
++				layout.flowButtonRect = QRect(12, 520, 396, 52);
++				bottom = 600;
++				break;
 +			case Detail::EarnDeposit:
 +				layout.flowAmountRect = QRect(12, 120, 396, 64);
 +				layout.flowButtonRect = QRect(12, 584, 396, 52);
@@ -83980,6 +84522,8 @@ index bffdc9f..7bcd113 100644
 +				layout.flowAmountRect = QRect(12, 176, 396, 88);
 +				layout.flowButtonRect = QRect(12, 584, 396, 52);
 +				layout.inlineLinkRect[0] = QRect(250, 284, 90, 28);
++				layout.inlineLinkRect[1] = QRect(60, 84, 300, 36);
++				layout.inlineLinkRect[2] = QRect(60, 284, 300, 28);
 +				bottom = 592;
 +				break;
 +			case Detail::PaymentEmail:
@@ -83998,10 +84542,18 @@ index bffdc9f..7bcd113 100644
 +				bottom = 636;
 +				break;
 +			case Detail::PaymentRedirect:
-+			case Detail::BackupInfo:
++			case Detail::TransferPending:
 +				bottom = 560;
 +				break;
++			case Detail::BackupInfo:
++				layout.flowButtonRect = QRect(12, 400, 396, 52);
++				bottom = 500;
++				break;
 +			case Detail::AppsService:
++				layout.flowButtonRect = QRect(12, 420, 396, 52);
++				bottom = 500;
++				break;
++			case Detail::TransferConfirm:
 +			case Detail::EarnReview:
 +			case Detail::WithdrawReview:
 +				layout.flowButtonRect = QRect(
@@ -84096,7 +84648,14 @@ index bffdc9f..7bcd113 100644
 +				+ 58 * int(held.size())
 +				+ 8 + 12;
 +			layout.earningRect = QRect(12, earningCardY, 396, 64);
-+			const auto activityCardY = earningCardY + 64 + 12;
++			const auto funded = gramAmount() > 0.
++				|| _mini.usdt > 0. || !_mini.earn.empty();
++			if (funded) {
++				layout.collectiblesRect
++					= QRect(12, earningCardY + 76, 396, 64);
++			}
++			const auto activityCardY = earningCardY + 64 + 12
++				+ (funded ? 76 : 0);
 +			const auto rows = 1
 +				+ int(ParseLocalWalletActivity(_session).size());
 +			const auto faqCardY = activityCardY + 40 + 58 * rows + 20;
@@ -84147,20 +84706,13 @@ index bffdc9f..7bcd113 100644
 +			layout.swapButtonRect = editing
 +				? QRect(12, 584, 396, 52)
 +				: QRect();
-+			layout.tradedTop = editing ? 1000 : 240;
++			const auto coreTop = editing ? 1000 : 240;
++			layout.tradedTop = coreTop + 53 + 208 + 28;
 +			layout.seeAllRect = QRect(
 +				300,
 +				layout.tradedTop + 8,
 +				92,
 +				26);
-+			for (auto i = 0; i < 8; ++i) {
-+				layout.gridCellRect[8 + i] = QRect(
-+					20 + (i % 4) * 96,
-+					layout.tradedTop + 53 + (i / 4) * 104,
-+					96,
-+					104);
-+			}
-+			const auto coreTop = layout.tradedTop + 53 + 208 + 28;
 +			for (auto i = 0; i < 8; ++i) {
 +				layout.gridCellRect[i] = QRect(
 +					20 + (i % 4) * 96,
@@ -84168,15 +84720,27 @@ index bffdc9f..7bcd113 100644
 +					96,
 +					104);
 +			}
++			for (auto i = 0; i < 8; ++i) {
++				layout.gridCellRect[8 + i] = QRect(
++					20 + (i % 4) * 96,
++					layout.tradedTop + 53 + (i / 4) * 104,
++					96,
++					104);
++			}
 +			layout.contentHeight = editing
 +				? 667
-+				: coreTop + 53 + 208 + 28;
++				: layout.tradedTop + 53 + 208 + 28;
 +			return layout;
 +		}
 +		case Tab::Earn:
 +			layout.earnCardRect[0] = QRect(12, 124, 190, 168);
 +			layout.earnCardRect[1] = QRect(218, 124, 190, 168);
-+			layout.contentHeight = 316;
++			if (!_mini.earn.empty()) {
++				layout.earningRect = QRect(12, 308, 396, 64);
++				layout.contentHeight = 396;
++			} else {
++				layout.contentHeight = 316;
++			}
 +			return layout;
 +		case Tab::Apps:
 +			// Feed loops: the 8 captured cards repeat.
@@ -84331,10 +84895,15 @@ index bffdc9f..7bcd113 100644
 +			p,
 +			promo.translated(int(_promoOffset), 0),
 +			_promoIndex);
-+		if (_promoOffset != 0.) {
++		if (_promoOffset < 0.) {
 +			paintPromoSlide(
 +				p,
-+				promo.translated(int(_promoOffset) + 408, 0),
++				promo.translated(int(_promoOffset) + 409, 0),
++				(_promoIndex + 1) % 2);
++		} else if (_promoOffset > 0.) {
++			paintPromoSlide(
++				p,
++				promo.translated(int(_promoOffset) - 409, 0),
 +				(_promoIndex + 1) % 2);
 +		}
 +		// Real dots pair is centered on the card: a 16-wide active
@@ -84425,11 +84994,11 @@ index bffdc9f..7bcd113 100644
 +			p.setFont(symbolFont);
 +			p.drawText(QPointF(x, baseline), symbol);
 +			x += dollarW;
-+			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setPen(primaryText());
 +			p.setFont(wholeFont);
 +			p.drawText(QPointF(x, baseline), whole);
 +			x += wholeW;
-+			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setPen(primaryText());
 +			p.setFont(centsFont);
 +			p.drawText(QPointF(x, baseline), cents);
 +		}
@@ -84437,21 +85006,23 @@ index bffdc9f..7bcd113 100644
 +		const auto buttons = std::vector<std::pair<QRect, QString>>{
 +			{
 +				layout.transferRect,
-+				tr::ayu_LocalWaltMiniTransfer(tr::now),
++				L(tr::ayu_LocalWaltMiniTransfer(tr::now)),
 +			},
 +			{
 +				layout.depositRect,
-+				tr::ayu_LocalWaltMiniDeposit(tr::now),
++				L(tr::ayu_LocalWaltMiniDeposit(tr::now)),
 +			},
 +			{
 +				layout.withdrawRect,
-+				tr::ayu_LocalWaltMiniWithdraw(tr::now),
++				L(tr::ayu_LocalWaltMiniWithdraw(tr::now)),
 +			},
 +		};
 +		for (auto i = 0; i < 3; ++i) {
 +			const auto &[rect, label] = buttons[i];
 +			p.setPen(Qt::NoPen);
-+			p.setBrush(QColor(0x2D, 0x32, 0x36));
++			p.setBrush(lightTheme()
++				? QColor(0xFF, 0xFF, 0xFF)
++				: QColor(0x2D, 0x32, 0x36));
 +			p.drawRoundedRect(rect, 16, 16);
 +			const auto cx = rect.center().x();
 +			const auto cy = rect.top() + 19;
@@ -84473,7 +85044,7 @@ index bffdc9f..7bcd113 100644
 +						art);
 +				}
 +			}
-+			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setPen(primaryText());
 +			p.setFont(WaltPanelFont(13, false));
 +			p.drawText(
 +				QRect(rect.left(), rect.top() + 32, rect.width(), 20),
@@ -84495,7 +85066,7 @@ index bffdc9f..7bcd113 100644
 +		p.drawText(
 +			QRect(33, layout.finishRect.top() + 8, 356, 24),
 +			Qt::AlignLeft | Qt::AlignVCenter,
-+			tr::ayu_LocalWaltMiniFinishSetup(tr::now));
++			L(tr::ayu_LocalWaltMiniFinishSetup(tr::now)));
 +		auto setupRows = std::vector<std::pair<QString, bool>>{
 +			{ tr::ayu_LocalWaltMiniFirstGram(tr::now), false },
 +		};
@@ -84550,7 +85121,7 @@ index bffdc9f..7bcd113 100644
 +		sectionTitle(
 +			p,
 +			tokensCardY + 8,
-+			tr::ayu_LocalWaltMiniTokens(tr::now));
++			L(tr::ayu_LocalWaltMiniTokens(tr::now)));
 +		for (auto i = 0; i < int(held.size()); ++i) {
 +			const auto &token = kWaltSwapTokens[held[i]];
 +			const auto symbol = QString::fromLatin1(token.symbol);
@@ -84597,7 +85168,7 @@ index bffdc9f..7bcd113 100644
 +		p.drawText(
 +			QRect(84, earningCardY + 8, 280, 22),
 +			Qt::AlignLeft | Qt::AlignVCenter,
-+			tr::ayu_LocalWaltMiniEarningAssets(tr::now));
++			L(tr::ayu_LocalWaltMiniEarningAssets(tr::now)));
 +		p.setPen(QColor(0x8A, 0x93, 0x9B));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
@@ -84606,15 +85177,43 @@ index bffdc9f..7bcd113 100644
 +			earningSummary());
 +		drawChevronRight(p, QPoint(384, earningCardY + 32));
 +		paintStateOverlay(p, layout.earningRect, HoverKind::EarningCard);
++		if (!layout.collectiblesRect.isEmpty()) {
++			const auto cy = layout.collectiblesRect.top();
++			paintCard(p, layout.collectiblesRect);
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0xF5, 0x9E, 0x0B));
++			p.drawEllipse(QPoint(47, cy + 32), 20, 20);
++			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
++			p.drawPath(SparklePath(QPointF(47, cy + 32), 11));
++			p.setPen(primaryText());
++			p.setFont(WaltPanelFont(16, false));
++			p.drawText(
++				QRect(84, cy + 8, 280, 22),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				L(u"Collectibles"_q));
++			p.setPen(mutedText());
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(84, cy + 32, 280, 20),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				u"NFTs and gifts in your DeFi Account"_q);
++			drawChevronRight(p, QPoint(384, cy + 32));
++			paintStateOverlay(
++				p,
++				layout.collectiblesRect,
++				HoverKind::EarningCard,
++				1);
++		}
 +		p.setOpacity(_contentOpacity * sectionOpacity(6));
-+		const auto activityCardY = earningCardY + 64 + 14;
++		const auto activityCardY = earningCardY + 64 + 14
++			+ (layout.collectiblesRect.isEmpty() ? 0 : 76);
 +		const auto ledger = ParseLocalWalletActivity(_session);
 +		const auto rows = 1 + int(ledger.size());
 +		paintCard(p, QRect(12, activityCardY, 396, 48 + 58 * rows));
 +		sectionTitle(
 +			p,
 +			activityCardY + 8,
-+			tr::ayu_LocalWaltMiniActivity(tr::now));
++			L(tr::ayu_LocalWaltMiniActivity(tr::now)));
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x00, 0x00, 0x00));
 +		p.drawEllipse(QPoint(47, activityCardY + 69), 20, 20);
@@ -85000,6 +85599,15 @@ index bffdc9f..7bcd113 100644
 +				26);
 +			return;
 +		}
++		const auto coreTop = layout.gridCellRect[0].top() - 53;
++		paintCard(p, QRect(12, coreTop, 396, 53 + 208 + 28));
++		sectionTitle(
++			p,
++			coreTop + 10,
++			tr::ayu_LocalWaltMiniCoreTokens(tr::now));
++		for (auto i = 0; i < 8; ++i) {
++			paintGridCell(p, layout.gridCellRect[i], kWaltCoreTokens[i], i);
++		}
 +		paintCard(
 +			p,
 +			QRect(12, layout.tradedTop, 396, 53 + 208 + 28));
@@ -85020,15 +85628,6 @@ index bffdc9f..7bcd113 100644
 +				layout.gridCellRect[8 + i],
 +				kWaltTradedTokens[i],
 +				8 + i);
-+		}
-+		const auto coreTop = layout.gridCellRect[0].top() - 53;
-+		paintCard(p, QRect(12, coreTop, 396, 53 + 208 + 28));
-+		sectionTitle(
-+			p,
-+			coreTop + 10,
-+			tr::ayu_LocalWaltMiniCoreTokens(tr::now));
-+		for (auto i = 0; i < 8; ++i) {
-+			paintGridCell(p, layout.gridCellRect[i], kWaltCoreTokens[i], i);
 +		}
 +	}
 +
@@ -85086,6 +85685,38 @@ index bffdc9f..7bcd113 100644
 +				Qt::AlignHCenter | Qt::AlignVCenter,
 +				apy);
 +			paintStateOverlay(p, rect, HoverKind::EarnCard, i);
++		}
++		if (!layout.earningRect.isEmpty()) {
++			paintCard(p, layout.earningRect);
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0x5E, 0xD4, 0x6A));
++			p.drawEllipse(
++				QPoint(47, layout.earningRect.top() + 32),
++				20, 20);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(17, true));
++			p.drawText(
++				QRect(27, layout.earningRect.top() + 12, 40, 40),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"%"_q);
++			p.setPen(primaryText());
++			p.setFont(WaltPanelFont(16, false));
++			p.drawText(
++				QRect(84, layout.earningRect.top() + 8, 280, 22),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				L(tr::ayu_LocalWaltMiniEarningAssets(
++					tr::now)));
++			p.setPen(mutedText());
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(84, layout.earningRect.top() + 32, 280, 20),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				earningSummary());
++			drawChevronRight(
++				p,
++				QPoint(384, layout.earningRect.top() + 32));
++			paintStateOverlay(
++				p, layout.earningRect, HoverKind::EarningCard);
 +		}
 +	}
 +
@@ -85431,6 +86062,75 @@ index bffdc9f..7bcd113 100644
 +			: _mini.language;
 +	}
 +
++	[[nodiscard]] bool lightTheme() const {
++		return !Window::Theme::IsNightMode();
++	}
++	[[nodiscard]] QColor pageColor() const {
++		return lightTheme()
++			? QColor(0xEF, 0xEF, 0xF3)
++			: QColor(0x16, 0x1B, 0x20);
++	}
++	[[nodiscard]] QColor cardColor() const {
++		return lightTheme()
++			? QColor(0xFF, 0xFF, 0xFF)
++			: QColor(0x19, 0x21, 0x2A);
++	}
++	[[nodiscard]] QColor primaryText() const {
++		return lightTheme()
++			? QColor(0x00, 0x00, 0x00)
++			: QColor(0xF5, 0xF5, 0xF5);
++	}
++	[[nodiscard]] QColor mutedText() const {
++		return lightTheme()
++			? QColor(0x85, 0x85, 0x89)
++			: QColor(0x8A, 0x93, 0x9B);
++	}
++	[[nodiscard]] QString L(const QString &en) const {
++		if (currentLanguage() != u"Русский"_q) {
++			return en;
++		}
++		static const auto ru = std::map<QString, QString>{
++			{ u"DeFi"_q, u"DeFi"_q },
++			{ u"Swap"_q, u"Обмен"_q },
++			{ u"Earn"_q, u"Доход"_q },
++			{ u"Apps"_q, u"Приложения"_q },
++			{ u"Transfer"_q, u"Перевод"_q },
++			{ u"Deposit"_q, u"Пополнить"_q },
++			{ u"Withdraw"_q, u"Вывести"_q },
++			{ u"Tokens"_q, u"Токены"_q },
++			{ u"Earning assets"_q, u"Доходные активы"_q },
++			{ u"Activity"_q, u"Активность"_q },
++			{ u"Finish setting up"_q, u"Завершите настройку"_q },
++			{ u"Settings"_q, u"Настройки"_q },
++			{ u"Notifications"_q, u"Уведомления"_q },
++			{ u"Language"_q, u"Язык"_q },
++			{ u"Default currency"_q, u"Валюта по умолчанию"_q },
++			{ u"Connected apps"_q, u"Подключённые приложения"_q },
++			{ u"My Stars"_q, u"Мои звёзды"_q },
++			{ u"Contract version"_q, u"Версия контракта"_q },
++			{ u"Backup & recovery phrase"_q,
++				u"Резервная копия и фраза восстановления"_q },
++			{ u"Collectibles"_q, u"Коллекционные предметы"_q },
++		};
++		const auto i = ru.find(en);
++		return (i == ru.end()) ? en : i->second;
++	}
++	[[nodiscard]] double buyFeeRate() const {
++		return _buyGram ? 0.035 : 0.;
++	}
++	[[nodiscard]] double buyTokenAmount() const {
++		const auto entered = _flowAmountText.toDouble();
++		if (!_buyEnterFiat) {
++			return entered;
++		}
++		const auto symbol = _buyGram ? u"GRAM"_q : u"USDT"_q;
++		const auto price = priceFor(symbol);
++		return (price > 0.)
++			? entered / currency().rate / price
++				/ (1. + buyFeeRate())
++			: 0.;
++	}
++
 +	[[nodiscard]] double networkFee(double) const {
 +		return 0.02;
 +	}
@@ -85507,7 +86207,7 @@ index bffdc9f..7bcd113 100644
 +	}
 +
 +	void paintFlowTitle(QPainter &p, const QString &title) {
-+		p.setPen(QColor(0xF5, 0xF5, 0xF5));
++		p.setPen(primaryText());
 +		p.setFont(WaltPanelFont(20, true));
 +		p.drawText(
 +			QRect(24, 12, 372, 32),
@@ -85529,8 +86229,18 @@ index bffdc9f..7bcd113 100644
 +			bool red = false,
 +			int tokenIndex = -1,
 +			bool valueBlue = false,
-+			bool separator = false) {
-+		if (tokenIndex >= 0) {
++			bool separator = false,
++			const char *iconAsset = nullptr) {
++		if (iconAsset) {
++			const auto &art = WaltAsset(iconAsset);
++			if (!art.isNull()) {
++				p.setRenderHint(
++					QPainter::SmoothPixmapTransform, true);
++				p.drawPixmap(
++					QRect(32, row.center().y() - 16, 32, 32),
++					art);
++			}
++		} else if (tokenIndex >= 0) {
 +			paintTokenIcon(
 +				p,
 +				QRect(32, row.center().y() - 18, 36, 36),
@@ -85549,12 +86259,12 @@ index bffdc9f..7bcd113 100644
 +				Qt::AlignHCenter | Qt::AlignVCenter,
 +				glyph);
 +		}
-+		const auto textX = (tokenIndex >= 0 || !glyph.isEmpty())
++		const auto textX = (iconAsset || tokenIndex >= 0 || !glyph.isEmpty())
 +			? 76
 +			: 32;
 +		p.setPen(red
 +			? QColor(0xE0, 0x6A, 0x63)
-+			: QColor(0xF5, 0xF5, 0xF5));
++			: primaryText());
 +		p.setFont(WaltPanelFont(15, false));
 +		p.drawText(
 +			QRect(
@@ -85565,7 +86275,7 @@ index bffdc9f..7bcd113 100644
 +			Qt::AlignLeft | Qt::AlignVCenter,
 +			title);
 +		if (!subtitle.isEmpty()) {
-+			p.setPen(QColor(0x8A, 0x93, 0x9B));
++			p.setPen(mutedText());
 +			p.setFont(WaltPanelFont(13, false));
 +			p.drawText(
 +				QRect(textX, row.top() + 32, 250, 20),
@@ -85575,7 +86285,7 @@ index bffdc9f..7bcd113 100644
 +		if (!value.isEmpty()) {
 +			p.setPen(valueBlue
 +				? QColor(0x5E, 0xA8, 0xE8)
-+				: QColor(0x8A, 0x93, 0x9B));
++				: mutedText());
 +			p.setFont(WaltPanelFont(15, false));
 +			p.drawText(
 +				QRect(260, row.top(), 128, row.height()),
@@ -85815,26 +86525,31 @@ index bffdc9f..7bcd113 100644
 +			group(9 + shift, 11 + shift);
 +			group(12 + shift, 12 + shift);
 +			paintFlowRow(p, rows[0], 0,
-+				tr::ayu_LocalWaltMiniNotifications(tr::now),
++				L(tr::ayu_LocalWaltMiniNotifications(tr::now)),
 +				QString(), QString(),
-+				u"\u266A"_q, 0xE5484D, false, false,
-+				false, -1, false, true);
++				QString(), 0, false, false,
++				false, -1, false, true,
++				"icon_settings_notifications");
 +			paintFlowRow(p, rows[1], 1,
 +				tr::ayu_LocalWaltMiniPasscodeFaceId(tr::now),
 +				QString(), onOff(_mini.passcode),
-+				u"\u25A3"_q, 0x2F7DE1, false, false,
-+				false, -1, _mini.passcode, true);
++				QString(), 0, false, false,
++				false, -1, _mini.passcode, true,
++				"icon_settings_passcode");
 +			paintFlowRow(p, rows[2], 2,
-+				tr::ayu_LocalWaltMiniLanguage(tr::now),
++				L(tr::ayu_LocalWaltMiniLanguage(tr::now)),
 +				QString(),
 +				currentLanguage(),
-+				u"\u25CE"_q, 0x9B5DE5, false, false,
-+				false, -1, false, true);
++				QString(), 0, false, false,
++				false, -1, false, true,
++				"icon_settings_language");
 +			paintFlowRow(p, rows[3], 3,
-+				tr::ayu_LocalWaltMiniDefaultCurrency(tr::now),
++				L(tr::ayu_LocalWaltMiniDefaultCurrency(tr::now)),
 +				QString(),
 +				QString::fromLatin1(currency().code),
-+				u"$"_q, 0x8E8E93, false, false);
++				QString(), 0, false, false,
++				false, -1, false, false,
++				"icon_settings_currency");
 +			auto at = 4;
 +			if (!dismissed) {
 +				const auto row = rows[at];
@@ -85885,27 +86600,33 @@ index bffdc9f..7bcd113 100644
 +				++at;
 +			}
 +			paintFlowRow(p, rows[at], at,
-+				tr::ayu_LocalWaltMiniBackupPhrase(tr::now),
++				L(tr::ayu_LocalWaltMiniBackupPhrase(tr::now)),
 +				QString(), QString(),
-+				u"\u25A3"_q, 0x3EBD6B, false, false);
++				QString(), 0, false, false,
++				false, -1, false, false,
++				"icon_settings_backup");
 +			++at;
 +			paintFlowRow(p, rows[at], at,
-+				tr::ayu_LocalWaltMiniConnectedApps(tr::now),
++				L(tr::ayu_LocalWaltMiniConnectedApps(tr::now)),
 +				QString(), QString(),
-+				u"\u25A6"_q, 0x2F7DE1, false, false,
-+				false, -1, false, true);
++				QString(), 0, false, false,
++				false, -1, false, true,
++				"icon_settings_connected");
 +			++at;
 +			paintFlowRow(p, rows[at], at,
-+				tr::ayu_LocalWaltMiniMyStars(tr::now),
++				L(tr::ayu_LocalWaltMiniMyStars(tr::now)),
 +				QString(),
 +				FormatPlainAmount(double(stars), 0),
-+				u"\u2605"_q, 0xF59E0B, false, false,
-+				false, -1, false, true);
++				QString(), 0, false, false,
++				false, -1, false, true,
++				"icon_settings_stars");
 +			++at;
 +			paintFlowRow(p, rows[at], at,
-+				tr::ayu_LocalWaltMiniContractVersion(tr::now),
++				L(tr::ayu_LocalWaltMiniContractVersion(tr::now)),
 +				QString(), QString(),
-+				u">_"_q, 0x8E8E93, false, false);
++				QString(), 0, false, false,
++				false, -1, false, false,
++				"icon_settings_contract");
 +			++at;
 +			paintFlowRow(p, rows[at], at,
 +				tr::ayu_LocalWaltMiniContactSupport(tr::now),
@@ -86133,7 +86854,7 @@ index bffdc9f..7bcd113 100644
 +				QString(), QString(), 0, false,
 +				_mini.contractVersion == 0,
 +				false, -1, false, true);
-+			paintFlowRow(p, rows[1], 1, u"VR4"_q,
++			paintFlowRow(p, rows[1], 1, u"v4R2"_q,
 +				tr::ayu_LocalWaltMiniContractVr4Sub(tr::now),
 +				QString(), QString(), 0, false,
 +				_mini.contractVersion == 1);
@@ -86159,7 +86880,10 @@ index bffdc9f..7bcd113 100644
 +				p,
 +				tr::ayu_LocalWaltMiniDefaultCurrency(tr::now));
 +			paintFlowRowsCard(p, layout);
-+			for (auto i = 0; i < 8; ++i) {
++			const auto currencyCount = int(
++				sizeof(kWaltCurrencies)
++				/ sizeof(kWaltCurrencies[0]));
++			for (auto i = 0; i < currencyCount; ++i) {
 +				const auto &entry = kWaltCurrencies[i];
 +				paintFlowRow(p, rows[i], i,
 +					QString::fromLatin1(entry.code),
@@ -86169,7 +86893,7 @@ index bffdc9f..7bcd113 100644
 +					0xB8860B, false,
 +					QString::fromLatin1(entry.code)
 +						== QString::fromLatin1(currency().code),
-+					false, -1, false, i < 7);
++					false, -1, false, i < currencyCount - 1);
 +			}
 +			return;
 +		}
@@ -86319,83 +87043,126 @@ index bffdc9f..7bcd113 100644
 +			return;
 +		}
 +		case Detail::DepositMethod: {
-+			const auto titles = std::vector<QString>{
-+				tr::ayu_LocalWaltMiniDepositStablecoins(tr::now),
-+				tr::ayu_LocalWaltMiniDepositOtherCrypto(tr::now),
-+				tr::ayu_LocalWaltMiniDepositApplePay(tr::now),
-+				tr::ayu_LocalWaltMiniDepositP2p(tr::now),
-+			};
 +			paintFlowTitle(
 +				p,
-+				titles[std::clamp(_flowIndex, 0, 3)]);
-+			const auto amount = _flowAmountText.toDouble()
-+				/ currency().rate;
-+			const auto receives = (_flowIndex == 0)
-+				? FormatPlainAmount(amount, 2) + u" USDT"_q
-+				: FormatPlainAmount(
-+					(gramPrice() > 0.)
-+						? amount / gramPrice()
-+						: 0.,
-+					2) + u" GRAM"_q;
-+			paintFlowAmount(
++				(_flowIndex == 0)
++					? tr::ayu_LocalWaltMiniDepositStablecoins(
++						tr::now)
++					: tr::ayu_LocalWaltMiniDepositOtherCrypto(
++						tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto tokens = (_flowIndex == 0)
++				? std::vector<QString>{ u"USDT"_q, u"USDC"_q }
++				: std::vector<QString>{
++					u"BTC"_q, u"ETH"_q, u"SOL"_q };
++			for (auto i = 0; i < int(rows.size()); ++i) {
++				paintFlowRow(p, rows[i], i, tokens[i],
++					(_flowIndex == 0)
++						? tr::ayu_LocalWaltMiniDepositStablecoinsSub(
++							tr::now)
++						: tr::ayu_LocalWaltMiniDepositOtherCryptoSub(
++							tr::now),
++					QString(), QString(), 0, true, false,
++					false, -1, false, i + 1 < int(rows.size()));
++			}
++			return;
++		}
++		case Detail::DepositNetwork: {
++			paintFlowTitle(p, _depositToken);
++			paintFlowRowsCard(p, layout);
++			const auto networks = (_flowIndex == 0)
++				? std::vector<QString>{
++					u"Ethereum"_q, u"Arbitrum"_q, u"Base"_q,
++					u"Polygon"_q, u"BSC"_q, u"Tron"_q,
++					u"Solana"_q }
++				: std::vector<QString>{ _depositNetwork };
++			for (auto i = 0; i < int(rows.size()); ++i) {
++				paintFlowRow(p, rows[i], i, networks[i],
++					QString(), QString(), QString(), 0,
++					true, false, false, -1, false,
++					i + 1 < int(rows.size()));
++			}
++			return;
++		}
++		case Detail::DepositAddress: {
++			paintFlowTitle(
 +				p,
-+				layout,
-+				tr::ayu_LocalWaltMiniAmountUsd(tr::now),
-+				_flowAmountText,
-+				QString::fromUtf8(currency().symbol),
-+				tr::ayu_LocalWaltMiniYouReceiveAmount(
-+					tr::now,
-+					lt_amount,
-+					receives));
++				_depositToken + u" · "_q + _depositNetwork);
++			paintCard(p, QRect(12, 96, 396, 252));
++			p.setPen(mutedText());
++			p.setFont(WaltPanelFont(15, false));
++			p.drawText(
++				QRect(32, 150, 356, 120),
++				Qt::AlignHCenter | Qt::AlignVCenter
++					| Qt::TextWordWrap,
++				u"Local placeholder only.\n"
++				"No real deposit address is shown, "
++				u"and nothing is credited here."_q);
++			paintCard(p, QRect(12, 364, 396, 72));
++			p.setPen(primaryText());
++			p.setFont(WaltPanelFont(14, false));
++			const auto rate = priceFor(_depositToken);
++			p.drawText(
++				QRect(32, 372, 356, 56),
++				Qt::AlignHCenter | Qt::AlignVCenter
++					| Qt::TextWordWrap,
++				((rate > 0.)
++					? (u"1 "_q + _depositToken + u" \u2248 "_q
++						+ FormatUsdAmount(rate) + u"\n"_q)
++					: QString())
++				+ u"Single-use address in real Walt. "
++				u"Minimum deposit may apply."_q);
 +			paintFlowButton(
 +				p,
 +				layout,
-+				(_flowIndex == 2)
-+					? tr::ayu_LocalWaltMiniPayApplePay(tr::now)
-+					: tr::ayu_LocalWaltMiniDeposit(tr::now),
-+				amount > 0.);
++				tr::ayu_LocalWaltMiniCopyAddress(tr::now));
 +			return;
 +		}
 +		case Detail::AppsService: {
 +			const auto serviceIndex = std::clamp(_flowIndex, 0, 7);
 +			const auto &service = kWaltAppServices[serviceIndex];
-+			paintFlowTitle(
-+				p,
-+				QString::fromLatin1(service.name));
-+			p.setPen(Qt::NoPen);
-+			p.setBrush(QColor::fromRgb(service.color));
-+			p.drawRoundedRect(QRect(174, 88, 72, 72), 18, 18);
-+			p.setPen(QColor(0xFF, 0xFF, 0xFF));
-+			p.setFont(WaltPanelFont(34, true));
-+			p.drawText(
-+				QRect(174, 88, 72, 72),
-+				Qt::AlignCenter,
-+				QString::fromLatin1(service.glyph));
++			const auto name = QString::fromLatin1(service.name);
++			paintFlowTitle(p, name);
 +			{
-+				const auto name = u"service_"_q
++				const auto asset = u"service_"_q
 +					+ QString::number(serviceIndex);
 +				const auto &art = WaltAsset(
-+					name.toLatin1().constData());
++					asset.toLatin1().constData());
 +				if (!art.isNull()) {
-+					auto iconClip = QPainterPath();
-+					iconClip.addRoundedRect(
++					auto clip = QPainterPath();
++					clip.addRoundedRect(
 +						QRectF(174, 88, 72, 72), 18, 18);
 +					p.save();
-+					p.setClipPath(iconClip);
++					p.setClipPath(clip);
 +					p.setRenderHint(
 +						QPainter::SmoothPixmapTransform, true);
 +					p.drawPixmap(QRect(174, 88, 72, 72), art);
 +					p.restore();
 +				}
 +			}
-+			p.setPen(QColor(0x8A, 0x93, 0x9B));
++			p.setPen(mutedText());
 +			p.setFont(WaltPanelFont(16, false));
 +			p.drawText(
 +				QRect(40, 176, 340, 64),
 +				Qt::AlignHCenter | Qt::AlignTop
 +					| Qt::TextWordWrap,
 +				appServiceSubtitle(serviceIndex));
-+			paintFlowRowsCard(p, layout);
++			paintCard(p, QRect(12, 264, 396, 120));
++			p.setPen(primaryText());
++			p.setFont(WaltPanelFont(16, true));
++			p.drawText(
++				QRect(32, 280, 356, 28),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"Connect your DeFi Account?"_q);
++			p.setPen(mutedText());
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(32, 312, 356, 56),
++				Qt::AlignHCenter | Qt::AlignTop
++					| Qt::TextWordWrap,
++				name + u" opens in its own mini app. "
++				"Review the connection request and "
++				u"approve it in Walt."_q);
 +			const auto connectedKey = u"#"_q
 +				+ QString::number(serviceIndex);
 +			const auto connected = (std::find(
@@ -86403,20 +87170,12 @@ index bffdc9f..7bcd113 100644
 +				_mini.connectedApps.end(),
 +				connectedKey)
 +				!= _mini.connectedApps.end());
-+			paintFlowRow(p, rows[0], 0,
-+				tr::ayu_LocalWaltMiniDeFiAccount(tr::now),
-+				QString(),
-+				connected
-+					? tr::ayu_LocalWaltMiniAppConnected(tr::now)
-+					: tr::ayu_LocalWaltMiniAppNotConnected(tr::now),
-+				QString(), 0, false, connected);
 +			paintFlowButton(
 +				p,
 +				layout,
 +				connected
-+					? tr::ayu_LocalWaltMiniAppConnected(tr::now)
-+					: tr::ayu_LocalWaltMiniAppOpen(tr::now),
-+				!connected);
++					? tr::ayu_LocalWaltMiniAppOpen(tr::now)
++					: u"Connect"_q);
 +			return;
 +		}
 +		case Detail::EarnDeposit: {
@@ -86539,17 +87298,13 @@ index bffdc9f..7bcd113 100644
 +				layout,
 +				user
 +					? tr::ayu_LocalWaltMiniUsername(tr::now)
-+					: (withdraw && _flowIndex == 4)
-+						? tr::ayu_LocalWaltMiniCardNumber(
-+							tr::now)
-+						: tr::ayu_LocalWaltMiniRecipientAddress(
-+							tr::now),
++					: tr::ayu_LocalWaltMiniRecipientAddress(
++						tr::now),
 +				user
 +					? u"@username"_q
-+					: tr::ayu_LocalWaltMiniAddressPlaceholder(
-+						tr::now));
++					: (u"Paste or scan address"_q));
 +			const auto symbol = withdraw
-+				? u"GRAM"_q
++				? (_withdrawUsdt ? u"USDT"_q : u"GRAM"_q)
 +				: transferSymbol();
 +			paintFlowAmount(
 +				p,
@@ -86567,6 +87322,8 @@ index bffdc9f..7bcd113 100644
 +						? u" · "_q
 +							+ tr::ayu_LocalWaltMiniClaimWindow(
 +								tr::now)
++						: withdraw
++						? u" · Network fee may vary"_q
 +						: QString()));
 +			paintFlowButton(
 +				p,
@@ -86583,21 +87340,30 @@ index bffdc9f..7bcd113 100644
 +				p,
 +				tr::ayu_LocalWaltMiniWithdraw(tr::now));
 +			paintFlowRowsCard(p, layout);
-+			const auto titles = std::vector<QString>{
-+				tr::ayu_LocalWaltMiniWithdrawTonWallet(tr::now),
-+				tr::ayu_LocalWaltMiniWithdrawExchange(tr::now),
-+				tr::ayu_LocalWaltMiniWithdrawOtherUsdt(tr::now),
-+				tr::ayu_LocalWaltMiniWithdrawCustodial(tr::now),
-+				tr::ayu_LocalWaltMiniWithdrawBankCard(tr::now),
-+			};
-+			const auto glyphs = std::vector<QString>{
-+				u"⬆"_q, u"E"_q, u"$"_q, u"W"_q, u"▭"_q,
-+			};
-+			for (auto i = 0; i < 5; ++i) {
-+				paintFlowRow(p, rows[i], i,
-+					titles[i], QString(), QString(),
-+					glyphs[i], 0x4A6FA5, true, false);
-+			}
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniExternalWallet(tr::now),
++				QString(), QString(),
++				u"\u2B06"_q, 0x4A6FA5, true, false,
++				false, -1, false, true);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniTransferExternalSub(
++					tr::now),
++				QString(), QString(),
++				u"\u2B06"_q, 0x4A6FA5, true, false);
++			return;
++		}
++		case Detail::WithdrawToken: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniWithdraw(tr::now));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0, u"Gram"_q, u"GRAM"_q,
++				FormatPlainAmount(gramAmount(), 2),
++				QString(), 0, true, false, false, 0,
++				false, true);
++			paintFlowRow(p, rows[1], 1, u"USDT"_q, u"USDT"_q,
++				FormatPlainAmount(_mini.usdt, 2),
++				QString(), 0, true, false, false, 1);
 +			return;
 +		}
 +		case Detail::WithdrawReview: {
@@ -86607,34 +87373,39 @@ index bffdc9f..7bcd113 100644
 +			paintFlowRowsCard(p, layout);
 +			const auto amount = _flowAmountText.toDouble();
 +			const auto fee = networkFee(amount);
++			const auto symbol = _withdrawUsdt
++				? u"USDT"_q
++				: u"GRAM"_q;
 +			paintFlowRow(p, rows[0], 0,
 +				tr::ayu_LocalWaltMiniRecipient(tr::now),
 +				QString(),
 +				ShortTonAddress(_flowText.trimmed()),
-+				QString(), 0, false, false);
++				QString(), 0, false, false,
++				false, -1, false, true);
 +			paintFlowRow(p, rows[1], 1,
 +				tr::ayu_LocalWaltMiniAmount(tr::now),
 +				QString(),
-+				FormatPlainAmount(amount, 2) + u" GRAM"_q,
-+				QString(), 0, false, false);
++				FormatPlainAmount(amount, 2)
++					+ u" "_q + symbol,
++				QString(), 0, false, false,
++				false, -1, false, true);
 +			paintFlowRow(p, rows[2], 2,
 +				tr::ayu_LocalWaltMiniNetworkFee(tr::now),
-+				QString(),
-+				FormatPlainAmount(fee, 4) + u" GRAM"_q,
-+				QString(), 0, false, false);
++				u"Fee may vary"_q,
++				FormatPlainAmount(fee, 4)
++					+ u" "_q + symbol,
++				QString(), 0, false, false,
++				false, -1, false, true);
 +			paintFlowRow(p, rows[3], 3,
 +				tr::ayu_LocalWaltMiniTotal(tr::now),
 +				QString(),
 +				FormatPlainAmount(amount + fee, 2)
-+					+ u" GRAM"_q,
++					+ u" "_q + symbol,
 +				QString(), 0, false, false);
 +			paintFlowButton(
-+				p,
-+				layout,
-+				tr::ayu_LocalWaltMiniConfirm(tr::now));
++				p, layout, u"Confirm and send"_q);
 +			return;
 +		}
-+
 +		case Detail::BuyAsset: {
 +			paintCard(p, QRect(12, 64, 396, 148));
 +			p.setPen(QColor(0x5E, 0xA8, 0xE8));
@@ -86664,7 +87435,7 @@ index bffdc9f..7bcd113 100644
 +		}
 +		case Detail::BuyAmount: {
 +			const auto symbol = _buyGram ? u"GRAM"_q : u"USDT"_q;
-+			const auto amount = _flowAmountText.toDouble();
++			const auto amount = buyTokenAmount();
 +			const auto maxAmount = _buyGram ? 38028. : 499.;
 +			const auto minAmount = _buyGram ? 22. : 1.;
 +			const auto pillText = tr::ayu_LocalWaltMiniYouBuyIn(
@@ -86732,10 +87503,13 @@ index bffdc9f..7bcd113 100644
 +				return FormatPlainAmount(whole.toDouble(), 0)
 +					+ fraction;
 +			}();
++			const auto shownSymbol = _buyEnterFiat
++				? QString::fromLatin1(currency().code)
++				: symbol;
 +			const auto amountW = metrics.horizontalAdvance(
 +				amountDisplay);
 +			const auto symbolW = metrics.horizontalAdvance(
-+				u" "_q + symbol);
++				u" "_q + shownSymbol);
 +			auto x = 210 - (amountW + symbolW) / 2.;
 +			const auto baseline = 196 + metrics.ascent();
 +			p.setFont(amountFont);
@@ -86743,7 +87517,8 @@ index bffdc9f..7bcd113 100644
 +			p.drawText(QPointF(x, baseline), amountDisplay);
 +			x += amountW;
 +			p.setPen(QColor(0x8A, 0x93, 0x9B));
-+			p.drawText(QPointF(x, baseline), u" "_q + symbol);
++			p.drawText(
++				QPointF(x, baseline), u" "_q + shownSymbol);
 +			if (_editing == EditTarget::FlowAmount && _caretOn) {
 +				p.setPen(QPen(QColor(0x5E, 0xA8, 0xE8), 2));
 +				p.drawLine(
@@ -86802,11 +87577,25 @@ index bffdc9f..7bcd113 100644
 +					(_buyQuoteShown
 +							&& amount >= minAmount
 +							&& amount <= maxAmount)
-+						? (u"\u2248 "_q
-+							+ FormatPlainAmount(
-+								amount * priceFor(symbol), 1)
-+							+ u" USD \u21C5"_q)
-+						: (tr::ayu_LocalWaltMiniEnterInUsd(tr::now)
++						? (_buyEnterFiat
++							? (u"\u2248 "_q
++								+ FormatPlainAmount(amount, 2)
++								+ u" "_q + symbol
++								+ u" \u21C5"_q)
++							: (u"\u2248 "_q
++								+ FormatPlainAmount(
++									amount * priceFor(symbol)
++										* (1. + buyFeeRate()), 2)
++								+ u" USD"_q
++								+ (_buyGram
++									? u" incl. ~3.5% fee"_q
++									: u" \u00B7 0% fee (promo)"_q)
++								+ u" \u21C5"_q))
++						: ((u"Enter in "_q
++							+ (_buyEnterFiat
++								? symbol
++								: QString::fromLatin1(
++									currency().code)))
 +							+ u" >"_q));
 +			}
 +			const auto quoted = _buyQuoteShown
@@ -87232,6 +88021,170 @@ index bffdc9f..7bcd113 100644
 +				QRect(32, 232, 356, 96),
 +				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
 +				tr::ayu_LocalWaltMiniBackupInfoText(tr::now));
++			paintFlowButton(
++				p, layout, u"Show recovery phrase"_q);
++			return;
++		}
++		case Detail::SettingsNotifications: {
++			paintFlowTitle(
++				p,
++				L(tr::ayu_LocalWaltMiniNotifications(
++					tr::now)));
++			paintFlowRowsCard(p, layout);
++			const auto names = std::vector<QString>{
++				u"Transfers"_q, u"Deposits"_q,
++				u"Withdrawals"_q, u"Price alerts"_q,
++				u"News and updates"_q };
++			for (auto i = 0; i < 5; ++i) {
++				const auto on = i < _mini.notifCats.size()
++					&& _mini.notifCats[i] == u'1';
++				paintFlowRow(p, rows[i], i, names[i],
++					QString(),
++					on
++						? tr::ayu_LocalWaltMiniOn(tr::now)
++						: tr::ayu_LocalWaltMiniOff(tr::now),
++					QString(), 0, false, false,
++					false, -1, on, i < 4,
++					"icon_settings_notifications");
++			}
++			return;
++		}
++		case Detail::SettingsPasscode: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniPasscodeFaceId(
++					tr::now));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0, u"Passcode"_q,
++				QString(),
++				_mini.passcode
++					? tr::ayu_LocalWaltMiniOn(tr::now)
++					: tr::ayu_LocalWaltMiniOff(tr::now),
++				QString(), 0, false, false,
++				false, -1, _mini.passcode, true,
++				"icon_settings_passcode");
++			paintFlowRow(p, rows[1], 1, u"Face ID"_q,
++				QString(),
++				_mini.faceId
++					? tr::ayu_LocalWaltMiniOn(tr::now)
++					: tr::ayu_LocalWaltMiniOff(tr::now),
++				QString(), 0, false, false,
++				false, -1, _mini.faceId, true,
++				"icon_settings_passcode");
++			paintFlowRow(p, rows[2], 2,
++				u"Change passcode"_q,
++				QString(), QString(), QString(), 0,
++				true, false, false, -1, false, false,
++				"icon_settings_passcode");
++			return;
++		}
++		case Detail::SettingsConnected: {
++			paintFlowTitle(
++				p,
++				L(tr::ayu_LocalWaltMiniConnectedApps(
++					tr::now)));
++			paintFlowRowsCard(p, layout);
++			for (auto i = 0;
++				i < int(_mini.connectedApps.size());
++				++i) {
++				const auto key = _mini.connectedApps[i];
++				const auto index = key.startsWith(u'#')
++					? key.mid(1).toInt()
++					: -1;
++				const auto name = (index >= 0 && index < 8)
++					? QString::fromLatin1(
++						kWaltAppServices[index].name)
++					: key;
++				paintFlowRow(p, rows[i], i, name,
++					tr::ayu_LocalWaltMiniAppConnected(
++						tr::now),
++					QString(), QString(), 0, false, true,
++					false, -1, false, true,
++					"icon_settings_connected");
++			}
++			const auto last = int(rows.size()) - 1;
++			paintFlowRow(p, rows[last], last,
++				u"Disconnect All"_q,
++				_mini.connectedApps.empty()
++					? u"No connected apps"_q
++					: QString(),
++				QString(), QString(), 0, false, false,
++				true, -1, false, false,
++				"icon_settings_connected");
++			return;
++		}
++		case Detail::TransferConfirm: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniReview(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto amount = _flowAmountText.toDouble();
++			const auto symbol = transferSymbol();
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniRecipient(tr::now),
++				QString(),
++				_transferUserDest
++					? _flowText.trimmed()
++					: ShortTonAddress(_flowText.trimmed()),
++				QString(), 0, false, false,
++				false, -1, false, true);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniAmount(tr::now),
++				QString(),
++				FormatPlainAmount(amount, 2)
++					+ u" "_q + symbol,
++				QString(), 0, false, false,
++				false, -1, false, true);
++			paintFlowRow(p, rows[2], 2,
++				tr::ayu_LocalWaltMiniNetworkFee(tr::now),
++				u"Fee may vary"_q,
++				FormatPlainAmount(networkFee(amount), 4)
++					+ u" "_q + symbol,
++				QString(), 0, false, false,
++				false, -1, false, true);
++			paintFlowRow(p, rows[3], 3,
++				_transferUserDest
++					? tr::ayu_LocalWaltMiniClaimWindow(
++						tr::now)
++					: tr::ayu_LocalWaltMiniTotal(tr::now),
++				QString(),
++				_transferUserDest
++					? u"14 days"_q
++					: FormatPlainAmount(
++						amount + networkFee(amount), 2)
++						+ u" "_q + symbol,
++				QString(), 0, false, false);
++			paintFlowButton(
++				p, layout, u"Confirm and send"_q);
++			return;
++		}
++		case Detail::TransferPending: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniTransfer(tr::now));
++			p.setPen(QPen(
++				QColor(0x5B, 0x93, 0xD6), 5,
++				Qt::SolidLine, Qt::RoundCap));
++			p.setBrush(Qt::NoBrush);
++			p.drawArc(
++				QRect(180, 210, 59, 59),
++				int(-_spinnerAngle * 16), 270 * 16);
++			p.setPen(primaryText());
++			p.setFont(WaltPanelFont(16, true));
++			p.drawText(
++				QRect(24, 290, 372, 28),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"Transfer pending\u2026"_q);
++			p.setPen(mutedText());
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(40, 324, 340, 48),
++				Qt::AlignHCenter | Qt::AlignTop
++					| Qt::TextWordWrap,
++				_transferUserDest
++					? u"The recipient has 14 days "
++						u"to claim this transfer."_q
++					: u"Waiting for confirmation."_q);
 +			return;
 +		}
 +		default:
@@ -87277,13 +88230,9 @@ index bffdc9f..7bcd113 100644
 +				? index + 1
 +				: index;
 +			if (at == 0) {
-+				_mini.notifications = !_mini.notifications;
-+				saveMini();
-+				update();
++				openDetail(Detail::SettingsNotifications);
 +			} else if (at == 1) {
-+				_mini.passcode = !_mini.passcode;
-+				saveMini();
-+				update();
++				openDetail(Detail::SettingsPasscode);
 +			} else if (at == 2) {
 +				openDetail(Detail::Language);
 +			} else if (at == 3) {
@@ -87291,9 +88240,7 @@ index bffdc9f..7bcd113 100644
 +			} else if (at == 4 || at == 5) {
 +				openDetail(Detail::BackupInfo);
 +			} else if (at == 6) {
-+				_tab = Tab::Apps;
-+				closeAllDetails();
-+				update();
++				openDetail(Detail::SettingsConnected);
 +			} else if (at == 7) {
 +				openDetail(Detail::MyStars);
 +			} else if (at == 8) {
@@ -87334,7 +88281,9 @@ index bffdc9f..7bcd113 100644
 +			update();
 +			return;
 +		case Detail::Currency:
-+			if (index >= 0 && index < 8) {
++			if (index >= 0
++				&& index < int(sizeof(kWaltCurrencies)
++					/ sizeof(kWaltCurrencies[0]))) {
 +				_mini.currency = QString::fromLatin1(
 +					kWaltCurrencies[index].code);
 +				saveMini();
@@ -87349,12 +88298,12 @@ index bffdc9f..7bcd113 100644
 +				openDetail(Detail::DepositExternal);
 +			} else if (index == 1 || index == 2) {
 +				_flowIndex = _depositFirstGram ? 1 : index - 1;
-+				_flowAmountText = u"0"_q;
 +				openDetail(Detail::DepositMethod);
 +			}
 +			return;
 +		case Detail::BuyAsset:
 +			_buyGram = (index == 0);
++			_buyEnterFiat = false;
 +			_flowAmountText = u"0"_q;
 +			_buyErrorShown = false;
 +			_buyQuoteShown = false;
@@ -87382,9 +88331,86 @@ index bffdc9f..7bcd113 100644
 +			return;
 +		case Detail::WithdrawDest:
 +			_flowIndex = index;
++			openDetail(Detail::WithdrawToken);
++			return;
++		case Detail::WithdrawToken:
++			_withdrawUsdt = (index == 1);
 +			_flowText.clear();
 +			_flowAmountText = u"0"_q;
 +			openDetail(Detail::WithdrawForm);
++			return;
++		case Detail::DepositMethod: {
++			const auto tokens = (_flowIndex == 0)
++				? std::vector<QString>{ u"USDT"_q, u"USDC"_q }
++				: std::vector<QString>{
++					u"BTC"_q, u"ETH"_q, u"SOL"_q };
++			if (index >= 0 && index < int(tokens.size())) {
++				_depositToken = tokens[index];
++				_depositNetwork = (_depositToken == u"BTC"_q)
++					? u"Bitcoin"_q
++					: (_depositToken == u"ETH"_q)
++					? u"Ethereum"_q
++					: (_depositToken == u"SOL"_q)
++					? u"Solana"_q
++					: QString();
++				openDetail(Detail::DepositNetwork);
++			}
++			return;
++		}
++		case Detail::DepositNetwork: {
++			const auto networks = std::vector<QString>{
++				u"Ethereum"_q, u"Arbitrum"_q, u"Base"_q,
++				u"Polygon"_q, u"BSC"_q, u"Tron"_q,
++				u"Solana"_q };
++			if (_flowIndex == 0
++					&& index >= 0
++					&& index < int(networks.size())) {
++				_depositNetwork = networks[index];
++			}
++			openDetail(Detail::DepositAddress);
++			return;
++		}
++		case Detail::SettingsNotifications:
++			if (index >= 0 && index < 5) {
++				auto cats = _mini.notifCats;
++				while (cats.size() < 5) {
++					cats += u'1';
++				}
++				cats[index] = (cats[index] == u'1')
++					? u'0'
++					: u'1';
++				_mini.notifCats = cats;
++				_mini.notifications
++					= cats.contains(u'1');
++				saveMini();
++				update();
++			}
++			return;
++		case Detail::SettingsPasscode:
++			if (index == 0) {
++				_mini.passcode = !_mini.passcode;
++				saveMini();
++			} else if (index == 1) {
++				_mini.faceId = !_mini.faceId;
++				saveMini();
++			} else {
++				_controller->showToast(
++					u"Passcode stays on this device."_q);
++			}
++			update();
++			return;
++		case Detail::SettingsConnected:
++			if (index == int(_mini.connectedApps.size())) {
++				_mini.connectedApps.clear();
++				saveMini();
++				update();
++			} else if (index >= 0
++					&& index < int(_mini.connectedApps.size())) {
++				_mini.connectedApps.erase(
++					_mini.connectedApps.begin() + index);
++				saveMini();
++				update();
++			}
 +			return;
 +		default:
 +			return;
@@ -87405,7 +88431,7 @@ index bffdc9f..7bcd113 100644
 +
 +	void completeLocalPayment() {
 +		const auto symbol = _buyGram ? u"GRAM"_q : u"USDT"_q;
-+		const auto amount = _flowAmountText.toDouble();
++		const auto amount = buyTokenAmount();
 +		setBalanceFor(symbol, balanceFor(symbol) + amount);
 +		AppendLocalWalletActivity(_session, {
 +			.date = base::unixtime::now(),
@@ -87448,78 +88474,34 @@ index bffdc9f..7bcd113 100644
 +			_controller->showToast(
 +				tr::ayu_LocalWalletCopied(tr::now));
 +			return;
-+		case Detail::DepositMethod: {
-+			const auto amount = _flowAmountText.toDouble()
-+				/ currency().rate;
-+			if (amount <= 0.) {
-+				_controller->showToast(tr::ayu_LocalWaltMiniSwapInvalid(tr::now));
-+				return;
-+			}
-+			if (_flowIndex == 0) {
-+				setBalanceFor(
-+					u"USDT"_q,
-+					balanceFor(u"USDT"_q) + amount);
-+				AppendLocalWalletActivity(_session, {
-+					.date = base::unixtime::now(),
-+					.amount = 1,
-+					.note = tr::ayu_LocalWaltMiniDepositNote(
-+						tr::now),
-+					.amountText = u"+"_q
-+						+ FormatPlainAmount(amount, 2)
-+						+ u" USDT"_q,
-+				});
-+				finishFlowToDeFi(
-+					tr::ayu_LocalWaltMiniDeposited(
-+						tr::now,
-+						lt_amount,
-+						FormatPlainAmount(amount, 2)
-+							+ u" USDT"_q));
-+			} else {
-+				if (gramPrice() <= 0.) {
-+					_controller->showToast(tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
-+					return;
-+				}
-+				const auto grams = amount / gramPrice();
-+				setBalanceFor(
-+					u"GRAM"_q,
-+					gramAmount() + grams);
-+				AppendLocalWalletActivity(_session, {
-+					.date = base::unixtime::now(),
-+					.amount = int64(
-+						grams * double(Ui::kNanosInOne)),
-+					.note = tr::ayu_LocalWaltMiniDepositNote(
-+						tr::now),
-+					.amountText = u"+"_q
-+						+ FormatPlainAmount(grams, 2)
-+						+ u" GRAM"_q,
-+				});
-+				finishFlowToDeFi(
-+					tr::ayu_LocalWaltMiniDeposited(
-+						tr::now,
-+						lt_amount,
-+						FormatPlainAmount(grams, 2)
-+							+ u" GRAM"_q));
-+			}
++		case Detail::DepositAddress:
++			QGuiApplication::clipboard()->setText(
++				u"Local placeholder - no real address"_q);
++			_controller->showToast(
++				tr::ayu_LocalWalletCopied(tr::now));
 +			return;
-+		}
 +		case Detail::AppsService: {
 +			const auto serviceIndex = std::clamp(_flowIndex, 0, 7);
 +			const auto &service = kWaltAppServices[serviceIndex];
 +			const auto name = QString::fromLatin1(service.name);
 +			const auto connectedKey = u"#"_q
 +				+ QString::number(serviceIndex);
-+			if (std::find(
-+					_mini.connectedApps.begin(),
-+					_mini.connectedApps.end(),
-+					connectedKey) == _mini.connectedApps.end()) {
++			const auto connected = (std::find(
++				_mini.connectedApps.begin(),
++				_mini.connectedApps.end(),
++				connectedKey)
++				!= _mini.connectedApps.end());
++			if (!connected) {
 +				_mini.connectedApps.push_back(connectedKey);
 +				SaveLocalWaltMiniState(_session, _mini);
++				_controller->showToast(
++					tr::ayu_LocalWaltMiniAppConnected(
++						tr::now));
++			} else {
++				_controller->showToast(
++					name + u" opens in its own mini app "
++					u"(local stand-in)."_q);
 +			}
-+			_controller->showToast(
-+				tr::ayu_LocalWaltMiniAppActivated(
-+					tr::now,
-+					lt_name,
-+					name));
 +			update();
 +			return;
 +		}
@@ -87559,18 +88541,32 @@ index bffdc9f..7bcd113 100644
 +				return;
 +			}
 +			if (amount <= 0.
-+				|| amount > balanceFor(symbol)) {
++				|| amount + networkFee(amount)
++					> balanceFor(symbol)) {
 +				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
 +				return;
 +			}
-+			setBalanceFor(symbol, balanceFor(symbol) - amount);
++			_transferUserDest = user;
++			openDetail(Detail::TransferConfirm);
++			return;
++		}
++		case Detail::TransferConfirm: {
++			const auto symbol = transferSymbol();
++			const auto amount = _flowAmountText.toDouble();
++			const auto total = amount + networkFee(amount);
++			const auto target = _flowText.trimmed();
++			if (total > balanceFor(symbol)) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			setBalanceFor(symbol, balanceFor(symbol) - total);
 +			AppendLocalWalletActivity(_session, {
 +				.date = base::unixtime::now(),
 +				.amount = (symbol == u"GRAM"_q)
 +					? -int64(
-+						amount * double(Ui::kNanosInOne))
++						total * double(Ui::kNanosInOne))
 +					: -1,
-+				.note = user
++				.note = _transferUserDest
 +					? tr::ayu_LocalWaltMiniTransferNote(
 +						tr::now,
 +						lt_name,
@@ -87582,28 +88578,36 @@ index bffdc9f..7bcd113 100644
 +					+ FormatPlainAmount(amount, 2)
 +					+ u" "_q + symbol,
 +			});
-+			finishFlowToDeFi(
-+				tr::ayu_LocalWaltMiniTransferSent(
-+					tr::now,
-+					lt_amount,
-+					FormatPlainAmount(amount, 2)
-+						+ u" "_q + symbol));
++			openDetail(Detail::TransferPending);
++			startSpinner();
++			QTimer::singleShot(1400, this, [=] {
++				if (_detail == Detail::TransferPending) {
++					_spinnerAnim.stop();
++					finishFlowToDeFi(
++						tr::ayu_LocalWaltMiniTransferSent(
++							tr::now,
++							lt_amount,
++							FormatPlainAmount(amount, 2)
++								+ u" "_q + symbol));
++				}
++			});
 +			return;
 +		}
 +		case Detail::WithdrawForm: {
 +			const auto amount = _flowAmountText.toDouble();
 +			const auto target = _flowText.trimmed();
-+			if (target.isEmpty()
-+				|| (_flowIndex != 4 && target.size() < 40)
-+				|| (_flowIndex == 4 && target.size() < 12)) {
++			if (target.isEmpty() || target.size() < 40) {
 +				_controller->showToast(
 +					tr::ayu_LocalWaltMiniInvalidRecipient(
 +						tr::now));
 +				return;
 +			}
++			const auto symbol = _withdrawUsdt
++				? u"USDT"_q
++				: u"GRAM"_q;
 +			if (amount <= 0.
 +				|| amount + networkFee(amount)
-+					> gramAmount()) {
++					> balanceFor(symbol)) {
 +				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
 +				return;
 +			}
@@ -87613,30 +88617,35 @@ index bffdc9f..7bcd113 100644
 +		case Detail::WithdrawReview: {
 +			const auto amount = _flowAmountText.toDouble();
 +			const auto total = amount + networkFee(amount);
-+			if (total > gramAmount()) {
++			const auto symbol = _withdrawUsdt
++				? u"USDT"_q
++				: u"GRAM"_q;
++			if (total > balanceFor(symbol)) {
 +				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
 +				return;
 +			}
-+			setBalanceFor(u"GRAM"_q, gramAmount() - total);
++			setBalanceFor(symbol, balanceFor(symbol) - total);
 +			AppendLocalWalletActivity(_session, {
 +				.date = base::unixtime::now(),
-+				.amount = -int64(
-+					total * double(Ui::kNanosInOne)),
++				.amount = (symbol == u"GRAM"_q)
++					? -int64(
++						total * double(Ui::kNanosInOne))
++					: -1,
 +				.note = ShortTonAddress(_flowText.trimmed()),
 +				.amountText = u"-"_q
 +					+ FormatPlainAmount(total, 2)
-+					+ u" GRAM"_q,
++					+ u" "_q + symbol,
 +			});
 +			finishFlowToDeFi(
 +				tr::ayu_LocalWaltMiniWithdrawn(
 +					tr::now,
 +					lt_amount,
 +					FormatPlainAmount(amount, 2)
-+						+ u" GRAM"_q));
++						+ u" "_q + symbol));
 +			return;
 +		}
 +		case Detail::BuyAmount: {
-+			const auto amount = _flowAmountText.toDouble();
++			const auto amount = buyTokenAmount();
 +			const auto maxAmount = _buyGram ? 38028. : 499.;
 +			const auto minAmount = _buyGram ? 22. : 1.;
 +			if (!_buyQuoteShown
@@ -87693,6 +88702,11 @@ index bffdc9f..7bcd113 100644
 +			closeAllDetails();
 +			update();
 +			return;
++		case Detail::BackupInfo:
++			_controller->showToast(
++				u"Stopped before the phrase: it is never "
++				u"shown in this local preview."_q);
++			return;
 +		default:
 +			return;
 +		}
@@ -87719,8 +88733,10 @@ index bffdc9f..7bcd113 100644
 +			seed = seed * 1664525u + 1013904223u;
 +			const auto wave = ((seed >> 16) % 1000) / 1000.;
 +			const auto trend = i / 27. * (change / 40.);
++			const auto amplitude = std::vector<double>{
++				0.12, 0.2, 0.3, 0.42, 0.5 }[_tokenRange];
 +			const auto value = std::clamp(
-+				0.45 + wave * 0.3 + trend,
++				0.5 + (wave - 0.5) * amplitude + trend,
 +				0.05,
 +				0.95);
 +			values.push_back(value);
@@ -87856,7 +88872,10 @@ index bffdc9f..7bcd113 100644
 +				scrubbing
 +					? dateAt(scrubIndex).toString(
 +						u"ddd, MMM d 'at' hh:mm"_q)
-+					: u"Today"_q);
++					: std::vector<QString>{
++						u"Today"_q, u"Past week"_q,
++						u"Past month"_q, u"Past year"_q,
++						u"All time"_q }[_tokenRange]);
 +		}
 +		// Gridlines with right-side price labels.
 +		p.setFont(WaltPanelFont(11, false));
@@ -87997,17 +89016,19 @@ index bffdc9f..7bcd113 100644
 +				QRect(200, cardY + 60, 188, 22),
 +				Qt::AlignRight | Qt::AlignVCenter,
 +				formatFiat(balance * price));
-+		} else {
++		}
++		{
++			const auto aboutY = held ? cardY + 136 : cardY;
 +			const auto cardH = _tokenAboutExpanded ? 220 : 148;
-+			paintCard(p, QRect(12, cardY, 396, cardH));
++			paintCard(p, QRect(12, aboutY, 396, cardH));
 +			sectionTitle(
 +				p,
-+				cardY + 6,
++				aboutY + 6,
 +				tr::ayu_LocalWaltMiniTokenAbout(tr::now));
-+			p.setPen(QColor(0x8A, 0x93, 0x9B));
++			p.setPen(mutedText());
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
-+				QRect(32, cardY + 40, 356, cardH - 84),
++				QRect(32, aboutY + 40, 356, cardH - 84),
 +				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
 +				tr::ayu_LocalWaltMiniTokenAboutText(
 +					tr::now,
@@ -88709,13 +89730,15 @@ index bffdc9f..7bcd113 100644
 +							&& layout.inlineLinkRect[i].contains(content)
 +							&& (_detail == Detail::Settings
 +								|| (_detail == Detail::BuyAmount
-+									&& i == 0
-+									&& _buyErrorShown
-+									&& (_flowAmountText.toDouble()
-+											> (_buyGram ? 38028. : 499.)
-+										|| (_flowAmountText.toDouble() > 0.
-+											&& _flowAmountText.toDouble()
-+												< (_buyGram ? 22. : 1.))))) {
++									&& (i == 1 || i == 2
++										|| (i == 0
++											&& _buyErrorShown
++											&& (buyTokenAmount()
++													> (_buyGram ? 38028. : 499.)
++												|| (buyTokenAmount() > 0.
++														&& buyTokenAmount()
++															< (_buyGram
++																? 22. : 1.)))))))) {
 +							return { HoverKind::InlineLink, i };
 +						}
 +					}
@@ -88795,6 +89818,9 @@ index bffdc9f..7bcd113 100644
 +				if (layout.earningRect.contains(content)) {
 +					return { HoverKind::EarningCard };
 +				}
++				if (layout.collectiblesRect.contains(content)) {
++					return { HoverKind::EarningCard, 1 };
++				}
 +				for (auto i = 0; i < 3; ++i) {
 +					if (layout.faqRowRect[i].contains(content)) {
 +						return { HoverKind::FaqRow, i };
@@ -88831,6 +89857,9 @@ index bffdc9f..7bcd113 100644
 +					}
 +				}
 +			} else if (_tab == Tab::Earn) {
++				if (layout.earningRect.contains(content)) {
++					return { HoverKind::EarningCard };
++				}
 +				for (auto i = 0; i < 2; ++i) {
 +					if (layout.earnCardRect[i].contains(content)) {
 +						return { HoverKind::EarnCard, i };
@@ -88857,6 +89886,12 @@ index bffdc9f..7bcd113 100644
 +
 +	void mousePressEvent(QMouseEvent *e) override {
 +		_pressed = hoverAt(e->pos());
++		_promoDragged = false;
++		if (_pressed.kind == HoverKind::PromoCard) {
++			_promoDragging = true;
++			_promoDragStartX = e->pos().x();
++			_promoAnim.stop();
++		}
 +		if (_pressed.kind != HoverKind::None) {
 +			update();
 +		}
@@ -88866,6 +89901,41 @@ index bffdc9f..7bcd113 100644
 +		const auto hover = hoverAt(e->pos());
 +		const auto pressed = _pressed;
 +		_pressed = {};
++		if (_promoDragging) {
++			_promoDragging = false;
++			const auto dx = _promoOffset;
++			if (!_promoDragged) {
++				_promoOffset = 0.;
++				activate(pressed);
++				update();
++				return;
++			}
++			if (dx < -60. || dx > 60.) {
++				const auto target = (dx < 0.) ? -409. : 409.;
++				const auto from = _promoOffset;
++				_promoAnim.start([=] {
++					_promoOffset = from
++						+ (target - from)
++							* _promoAnim.value(1.);
++					update();
++				}, 0., 1., crl::time(220), anim::easeOutCubic);
++				_promoAnim.setFinishedCallback([=] {
++					_promoIndex = (_promoIndex + 1) % 2;
++					_promoOffset = 0.;
++					_promoTicks = 0;
++					update();
++				});
++			} else {
++				const auto from = _promoOffset;
++				_promoAnim.start([=] {
++					_promoOffset = from
++						* (1. - _promoAnim.value(1.));
++					update();
++				}, 0., 1., crl::time(180), anim::easeOutCubic);
++			}
++			update();
++			return;
++		}
 +		if (pressed.kind != HoverKind::None && pressed == hover) {
 +			activate(pressed);
 +		}
@@ -88873,6 +89943,16 @@ index bffdc9f..7bcd113 100644
 +	}
 +
 +	void mouseMoveEvent(QMouseEvent *e) override {
++		if (_promoDragging) {
++			const auto dx = e->pos().x() - _promoDragStartX;
++			if (std::abs(dx) > 6) {
++				_promoDragged = true;
++			}
++			_promoOffset = std::clamp(
++				float64(dx), -409., 409.);
++			update();
++			return;
++		}
 +		const auto hover = hoverAt(e->pos());
 +		const auto content = QPoint(
 +			e->pos().x(),
@@ -89441,7 +90521,20 @@ index bffdc9f..7bcd113 100644
 +			return;
 +		}
 +		case HoverKind::EarningCard:
-+			switchTab(Tab::Earn);
++			if (hover.index == 1) {
++				_controller->showToast(
++					u"Collectibles stay in your "
++					u"DeFi Account."_q);
++			} else if (_tab == Tab::Earn
++					&& !_mini.earn.empty()) {
++				_earnGram = (_mini.earn.front().token
++					== u"GRAM"_q);
++				openDetail(_earnGram
++					? Detail::GramEarn
++					: Detail::UsdeEarn);
++			} else {
++				switchTab(Tab::Earn);
++			}
 +			return;
 +		case HoverKind::FromAmount:
 +			_editing = EditTarget::From;
@@ -89556,9 +90649,8 @@ index bffdc9f..7bcd113 100644
 +			return;
 +		}
 +		case HoverKind::TokenOverview:
-+			_tokenAboutExpanded = false;
-+			_scroll = 0;
-+			_scrollValue = 0.;
++			_tokenAboutExpanded = true;
++			setScrollAnimated(424);
 +			update();
 +			return;
 +		case HoverKind::TokenMore:
@@ -89571,12 +90663,39 @@ index bffdc9f..7bcd113 100644
 +			update();
 +			return;
 +		case HoverKind::InlineLink:
-+			if (_detail == Detail::BuyAmount) {
-+				const auto value = _flowAmountText.toDouble();
-+				_flowAmountText = QString::number(
-+					(value > (_buyGram ? 38028. : 499.))
-+						? (_buyGram ? 38028 : 499)
-+						: (_buyGram ? 22 : 1));
++			if (_detail == Detail::BuyAmount
++					&& hover.index == 1) {
++				openDetail(Detail::Currency);
++			} else if (_detail == Detail::BuyAmount
++					&& hover.index == 2) {
++				const auto tokenAmount = buyTokenAmount();
++				_buyEnterFiat = !_buyEnterFiat;
++				const auto symbol = _buyGram
++					? u"GRAM"_q
++					: u"USDT"_q;
++				_flowAmountText = FormatSwapAmount(
++					_buyEnterFiat
++						? tokenAmount * priceFor(symbol)
++							* (1. + buyFeeRate())
++							* currency().rate
++						: tokenAmount);
++				scheduleBuyDebounce();
++				update();
++			} else if (_detail == Detail::BuyAmount) {
++				const auto value = buyTokenAmount();
++				const auto target = (value
++						> (_buyGram ? 38028. : 499.))
++					? (_buyGram ? 38028. : 499.)
++					: (_buyGram ? 22. : 1.);
++				const auto symbol = _buyGram
++					? u"GRAM"_q
++					: u"USDT"_q;
++				_flowAmountText = FormatSwapAmount(
++					_buyEnterFiat
++						? target * priceFor(symbol)
++							* (1. + buyFeeRate())
++							* currency().rate
++						: target);
 +				scheduleBuyDebounce();
 +				update();
 +			} else if (hover.index == 0) {
@@ -90818,7 +91937,7 @@ index bffdc9f..7bcd113 100644
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +11750,29 @@ void FillCreditOptions(
+@@ -503,6 +12456,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -90848,7 +91967,7 @@ index bffdc9f..7bcd113 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +11956,56 @@ void FillCreditOptions(
+@@ -686,7 +12662,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -90905,7 +92024,7 @@ index bffdc9f..7bcd113 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +12060,9 @@ void FillCreditOptions(
+@@ -741,7 +12766,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -90916,7 +92035,7 @@ index bffdc9f..7bcd113 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +12082,14 @@ void FillCreditOptions(
+@@ -761,12 +12788,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -90937,7 +92056,7 @@ index bffdc9f..7bcd113 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +12367,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +13073,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -90960,7 +92079,7 @@ index bffdc9f..7bcd113 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +12431,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +13137,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -90972,7 +92091,7 @@ index bffdc9f..7bcd113 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +12469,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +13175,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -91044,7 +92163,7 @@ index bffdc9f..7bcd113 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +12565,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +13271,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -91073,7 +92192,7 @@ index bffdc9f..7bcd113 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +12633,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +13339,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -91085,7 +92204,7 @@ index bffdc9f..7bcd113 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +12651,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +13357,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -91094,7 +92213,7 @@ index bffdc9f..7bcd113 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +13518,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +14224,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -91116,7 +92235,7 @@ index bffdc9f..7bcd113 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +13555,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +14261,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -91125,7 +92244,7 @@ index bffdc9f..7bcd113 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +13571,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +14277,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -91134,7 +92253,7 @@ index bffdc9f..7bcd113 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +13582,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +14288,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -91142,7 +92261,7 @@ index bffdc9f..7bcd113 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +13601,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +14307,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -91153,7 +92272,7 @@ index bffdc9f..7bcd113 100644
  		});
  	};
  
-@@ -2189,7 +13636,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +14342,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -91162,7 +92281,7 @@ index bffdc9f..7bcd113 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +13651,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +14357,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -91175,7 +92294,7 @@ index bffdc9f..7bcd113 100644
  				}
  			});
  		};
-@@ -2451,7 +13902,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +14608,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -91185,7 +92304,7 @@ index bffdc9f..7bcd113 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +14240,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +14946,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -91198,7 +92317,7 @@ index bffdc9f..7bcd113 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +14295,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +15001,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -91218,7 +92337,7 @@ index bffdc9f..7bcd113 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +14317,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +15023,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -91226,7 +92345,7 @@ index bffdc9f..7bcd113 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +14395,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +15101,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -91235,7 +92354,7 @@ index bffdc9f..7bcd113 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +14444,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +15150,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -91263,7 +92382,7 @@ index bffdc9f..7bcd113 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +14617,9 @@ void SmallBalanceBox(
+@@ -3134,8 +15323,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -91275,7 +92394,7 @@ index bffdc9f..7bcd113 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +14630,19 @@ void SmallBalanceBox(
+@@ -3146,6 +15336,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -91295,7 +92414,7 @@ index bffdc9f..7bcd113 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +14674,7 @@ void SmallBalanceBox(
+@@ -3177,7 +15380,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -91304,7 +92423,7 @@ index bffdc9f..7bcd113 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +14753,7 @@ void SmallBalanceBox(
+@@ -3256,7 +15459,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -91313,7 +92432,7 @@ index bffdc9f..7bcd113 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +14779,7 @@ void SmallBalanceBox(
+@@ -3282,7 +15485,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -91322,7 +92441,7 @@ index bffdc9f..7bcd113 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +14811,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +15517,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -91332,7 +92451,7 @@ index bffdc9f..7bcd113 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +15105,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +15811,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -91463,7 +92582,7 @@ index bffdc9f..7bcd113 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +15271,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +15977,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -91473,7 +92592,7 @@ index bffdc9f..7bcd113 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +15292,179 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +15998,179 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
