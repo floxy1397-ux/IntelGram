@@ -616,6 +616,15 @@ jobs:
           Select-String -Path tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp -SimpleMatch 'showOther(MainId())'
           Select-String -Path tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp -SimpleMatch 'tr::ayu_IntelGramUpdateLogDisguise'
           Select-String -Path tdesktop/Telegram/SourceFiles/intro/intro_widget.cpp -SimpleMatch 'Ayu::VisibleClientName()'
+      - name: Apply DuckGram customizations
+        shell: pwsh
+        run: |
+          $patchPath = Join-Path $env:GITHUB_WORKSPACE "duckgram.patch"
+          if (-not (Test-Path $patchPath)) { throw "Missing duckgram.patch" }
+          $patch = [IO.File]::ReadAllText($patchPath).Replace("`r`n", "`n")
+          [IO.File]::WriteAllText($patchPath, $patch, [Text.UTF8Encoding]::new($false))
+          git -C tdesktop apply --check $patchPath
+          git -C tdesktop apply $patchPath
       - name: Enlarge page file for the Windows compiler
         uses: al-cheb/configure-pagefile-action@v1.4
         with:
