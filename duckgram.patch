@@ -191270,7 +191270,7 @@ index 1170719..5771dcb 100644
  	}
  	_chkReply = networkManager.get(QNetworkRequest(url));
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.cpp b/Telegram/SourceFiles/ayu/ayu_settings.cpp
-index 69707b4..b049cea 100644
+index 69707b4..c84aafd 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.cpp
 @@ -230,6 +230,20 @@ void from_json(const nlohmann::json &j, GhostModeAccountSettings &s) {
@@ -191323,7 +191323,23 @@ index 69707b4..b049cea 100644
  	s._localProfileGifts = Ayu::NormalizeLocalProfileGifts(j.value("localProfileGifts", defaults._localProfileGifts.current()));
  }
  
-@@ -2177,9 +2199,10 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -976,15 +998,6 @@ void AyuSettings::load() {
+ 		LOG(("AyuGramSettings: failed to read settings file (not json-like)"));
+ 	}
+ 
+-	if (cGhost()) {
+-		auto &ghost = AyuSettings::ghost();
+-		ghost._sendReadMessages = false;
+-		ghost._sendReadStories = false;
+-		ghost._sendOnlinePackets = false;
+-		ghost._sendUploadProgress = false;
+-		ghost._sendOfflinePacketAfterOnline = true;
+-	}
+-
+ 	settings.validate();
+ }
+ 
+@@ -2177,9 +2190,10 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  	s._showPrivateChatReactions = j.value("showPrivateChatReactions", defaults._showPrivateChatReactions.current());
  	s._discreetMode = j.value("discreetMode", defaults._discreetMode.current());
  	const auto appIcon = j.value("appIcon", defaults._appIcon.current());
