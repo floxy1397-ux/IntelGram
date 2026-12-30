@@ -194369,10 +194369,45 @@ index 398b986..03a938d 100644
  
  AyuVisualEffects::AyuVisualEffects(
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index e901e83..21370d3 100644
+index e901e83..cf027da 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -2115,6 +2115,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
+@@ -711,11 +711,13 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+ 		}
+ 		auto object = QJsonObject();
+ 		if (record.uid) {
+-			object.insert(u"uid"_q, QJsonValue(qint64(record.uid)));
++			object.insert(u"uid"_q, QJsonValue(QString::number(record.uid)));
+ 		}
+-		object.insert(u"id"_q, QJsonValue(qint64(record.giftId)));
++		object.insert(u"id"_q, QJsonValue(QString::number(record.giftId)));
+ 		if (record.stickerId) {
+-			object.insert(u"doc"_q, QJsonValue(qint64(record.stickerId)));
++			object.insert(
++				u"doc"_q,
++				QJsonValue(QString::number(record.stickerId)));
+ 		}
+ 		if (record.recipientId) {
+ 			object.insert(u"to"_q, QJsonValue(qint64(record.recipientId)));
+@@ -748,7 +750,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+ 			if (record.modelDocumentId) {
+ 				object.insert(
+ 					u"mdoc"_q,
+-					QJsonValue(qint64(record.modelDocumentId)));
++					QJsonValue(QString::number(record.modelDocumentId)));
+ 			}
+ 			if (!record.patternName.isEmpty()) {
+ 				object.insert(
+@@ -761,7 +763,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+ 			if (record.patternDocumentId) {
+ 				object.insert(
+ 					u"pdoc"_q,
+-					QJsonValue(qint64(record.patternDocumentId)));
++					QJsonValue(QString::number(record.patternDocumentId)));
+ 			}
+ 			if (record.resaleStars) {
+ 				object.insert(u"resale"_q, record.resaleStars);
+@@ -2115,6 +2117,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
  			settings.localProfileChannel()).isEmpty();
  }
  
@@ -194400,7 +194435,7 @@ index e901e83..21370d3 100644
  ChannelData *LocalProfilePersonalChannel(not_null<UserData*> user) {
  	if (LocalProfileChannelShowcaseActive(user)) {
  		const auto username = NormalizeLocalProfileUsername(
-@@ -2250,16 +2271,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
+@@ -2250,16 +2273,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
  
  LocalProfileBadgeStyle LocalProfileBadgeStyleFor(
  		not_null<PeerData*> peer) {
@@ -194750,6 +194785,130 @@ index c18af74..4105e59 100644
  	};
  	TextUtilities::ParseEntities(result, Ui::ItemTextNoMonoOptions().flags);
  	result.entities.push_front(
+diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
+index 5fffc6f..1f92be1 100644
+--- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
++++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
+@@ -180,6 +180,57 @@ namespace {
+ 
+ } // namespace
+ 
++bool BackfillLocalGiftRecords(
++		not_null<Main::Session*> session,
++		const std::vector<GiftTypeStars> &catalog) {
++	auto &settings = AyuSettings::localStars(session);
++	auto records = Ayu::ParseLocalGifts(settings.localGifts());
++	if (records.empty()) {
++		return false;
++	}
++	const auto sameValue = [](uint64 a, uint64 b) {
++		return a == b || double(a) == double(b);
++	};
++	auto changed = false;
++	for (auto &record : records) {
++		if (!record.giftId) {
++			continue;
++		}
++		const auto match = ranges::find_if(
++			catalog,
++			[&](const GiftTypeStars &gift) {
++				return !gift.resale
++					&& gift.info.document
++					&& gift.info.stars == record.stars
++					&& sameValue(gift.info.id, record.giftId)
++					&& (!record.stickerId
++						|| sameValue(
++							gift.info.document->id,
++							record.stickerId));
++			});
++		if (match == end(catalog)) {
++			continue;
++		}
++		const auto &info = match->info;
++		if (record.giftId != info.id) {
++			record.giftId = info.id;
++			changed = true;
++		}
++		if (record.stickerId != info.document->id) {
++			record.stickerId = info.document->id;
++			changed = true;
++		}
++		if (record.title.isEmpty() && !info.resellTitle.isEmpty()) {
++			record.title = info.resellTitle;
++			changed = true;
++		}
++	}
++	if (changed) {
++		settings.setLocalGifts(Ayu::SerializeLocalGifts(records));
++	}
++	return changed;
++}
++
+ rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
+ 		not_null<Main::Session*> session,
+ 		not_null<PeerData*> peer) {
+@@ -271,7 +322,7 @@ rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
+ 			return rpl::lifetime();
+ 		});
+ 	return rpl::combine(
+-		GiftsStars(session, peer) | rpl::take(1),
++		GiftsStars(session, session->user()) | rpl::take(1),
+ 		std::move(resolved),
+ 		std::move(attributeDocs)
+ 	) | rpl::map(
+@@ -279,14 +330,36 @@ rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
+ 				std::vector<GiftTypeStars> catalog,
+ 				std::vector<std::shared_ptr<Data::StarGift>> pinned,
+ 				AttributeDocs attributeDocs) {
++			const auto backfilled = BackfillLocalGiftRecords(
++				session,
++				catalog);
++			if (backfilled) {
++				crl::on_main([=] {
++					Settings::EnsureLocalGiftMessages(
++						session->data().history(peer).get());
++				});
++			}
+ 			auto result = std::vector<Data::SavedStarGift>();
+ 			for (const auto &record : selected) {
+-				const auto found = ranges::find_if(
++				auto found = ranges::find_if(
+ 					catalog,
+ 					[&](const GiftTypeStars &gift) {
+ 						return !gift.resale
+ 							&& gift.info.id == record.giftId;
+ 					});
++				if (found == end(catalog)) {
++					found = ranges::find_if(
++						catalog,
++						[&](const GiftTypeStars &gift) {
++							return !gift.resale
++								&& gift.info.document
++								&& gift.info.stars == record.stars
++								&& double(gift.info.id)
++									== double(record.giftId)
++								&& double(gift.info.document->id)
++									== double(record.stickerId);
++						});
++				}
+ 				auto info = (found != end(catalog))
+ 					? std::optional<Data::StarGift>(found->info)
+ 					: (record.stickerId
+diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
+index 6c2fdef..2903579 100644
+--- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
++++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
+@@ -97,6 +97,10 @@ struct GiftTypeStars {
+ 	not_null<Main::Session*> session,
+ 	not_null<PeerData*> peer);
+ 
++bool BackfillLocalGiftRecords(
++	not_null<Main::Session*> session,
++	const std::vector<GiftTypeStars> &catalog);
++
+ [[nodiscard]] rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
+ 	not_null<Main::Session*> session,
+ 	not_null<PeerData*> peer);
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
 index 98de107..dd46716 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
@@ -195005,10 +195164,19 @@ index 3d45112..1428bdc 100644
  				? Lang::FormatCountToShort(value).string
  				: QString();
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index cb9a1f5..54e6e0c 100644
+index cb9a1f5..a9257a0 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-@@ -829,7 +829,7 @@ private:
+@@ -9,6 +9,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include <QWindow>
+ 
++#include <set>
++
+ #include "api/api_chat_invite.h"
+ #include "api/api_common.h" // Api::SendOptions.
+ #include "data/data_types.h" // Data::ForwardOptions.
+@@ -829,7 +831,7 @@ private:
  		}
  		auto &settings = AyuSettings::localStars(_session);
  		if (_giftPeer) {
@@ -195017,7 +195185,7 @@ index cb9a1f5..54e6e0c 100644
  				MaybeRequestLocalBalanceIncrease(
  					_show,
  					_option.credits,
-@@ -843,7 +843,7 @@ private:
+@@ -843,7 +845,7 @@ private:
  				return;
  			}
  			settings.setLocalStarsBalance(
@@ -195026,7 +195194,7 @@ index cb9a1f5..54e6e0c 100644
  			const auto note = tr::ayu_LocalStarsGiftStarsEntry(
  				tr::now,
  				lt_name,
-@@ -863,7 +863,7 @@ private:
+@@ -863,7 +865,7 @@ private:
  			return;
  		}
  		settings.setLocalStarsBalance(
@@ -195035,7 +195203,68 @@ index cb9a1f5..54e6e0c 100644
  		Ayu::AppendLocalStarsActivity(_session, {
  			.date = base::unixtime::now(),
  			.amount = int64(_option.credits),
-@@ -15477,7 +15477,7 @@ void SmallBalanceBox(
+@@ -12462,7 +12464,8 @@ void InsertLocalGiftMessage(
+ 		AyuSettings::localStars(session).localGifts());
+ 	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
+ 	for (const auto &record : records) {
+-		if (record.giftId == giftId
++		if ((record.giftId == giftId
++				|| double(record.giftId) == double(giftId))
+ 			&& record.date == date
+ 			&& record.recipientId == recipientId) {
+ 			InsertLocalGiftServiceMessage(
+@@ -12474,6 +12477,15 @@ void InsertLocalGiftMessage(
+ 	}
+ }
+ 
++namespace {
++
++std::set<History*> &LocalGiftCatalogRequested() {
++	static auto result = std::set<History*>();
++	return result;
++}
++
++} // namespace
++
+ void EnsureLocalGiftMessages(not_null<History*> history) {
+ 	const auto peer = history->peer;
+ 	const auto session = &history->session();
+@@ -12482,6 +12494,7 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+ 	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
+ 	const auto records = Ayu::ParseLocalGifts(
+ 		AyuSettings::localStars(session).localGifts());
++	auto needsCatalog = false;
+ 	for (const auto &record : records) {
+ 		if (record.recipientId != recipientId) {
+ 			continue;
+@@ -12498,8 +12511,7 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+ 		const auto document = session->data().document(
+ 			DocumentId(record.stickerId));
+ 		if (!document->sticker()) {
+-			// The gift catalog has not loaded the sticker yet, so the
+-			// service message would render without its gift card.
++			needsCatalog = true;
+ 			continue;
+ 		}
+ 		InsertLocalGiftServiceMessage(history, record, Data::StarGift{
+@@ -12510,6 +12522,16 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+ 			.resellTitle = record.title,
+ 		});
+ 	}
++	if (needsCatalog
++		&& LocalGiftCatalogRequested().insert(history.get()).second) {
++		Info::PeerGifts::GiftsStars(session, session->user())
++		| rpl::take(1)
++		| rpl::on_next([=](
++				std::vector<Info::PeerGifts::GiftTypeStars> catalog) {
++			Info::PeerGifts::BackfillLocalGiftRecords(session, catalog);
++			EnsureLocalGiftMessages(session->data().history(peer));
++		}, session->lifetime());
++	}
+ }
+ 
+ void AddMiniStars(
+@@ -15477,7 +15499,7 @@ void SmallBalanceBox(
  	const auto balanceValue = [=]() -> rpl::producer<CreditsAmount> {
  		return useLocalBalance
  			? AyuSettings::localStars(&show->session()).localStarsBalanceValue(
