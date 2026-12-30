@@ -192058,10 +192058,10 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..1d8a246
+index 0000000..e9ab341
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
-@@ -0,0 +1,1767 @@
+@@ -0,0 +1,1780 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -192390,19 +192390,29 @@ index 0000000..1d8a246
 +		not_null<Window::SessionController*> controller) {
 +	const auto initial = AyuSettings::localProfile(
 +		&controller->session()).localProfileChannel();
-+	ShowDuckInputBox(
-+		controller,
-+		u"Кому отправить подарок"_q,
-+		u"@юзернейм пользователя или канала"_q,
-+		initial,
-+		u"Сначала выбери получателя, затем подарок."_q,
-+		[=](QString text) {
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"Кому отправить подарок"_q));
++		const auto field = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"@юзернейм пользователя или канала"_q),
++				initial),
++			st::boxRowPadding);
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			rpl::single(u"Сначала выбери получателя, затем подарок."_q));
++		box->setFocusCallback([=] {
++			field->setFocusFast();
++		});
++		box->addButton(rpl::single(u"Далее"_q), [=] {
 +			const auto username = Ayu::NormalizeLocalProfileUsername(
-+				std::move(text));
++				field->getLastText());
 +			if (username.isEmpty()) {
 +				controller->showToast(u"Введи юзернейм"_q);
-+				return false;
++				return;
 +			}
++			box->closeBox();
 +			controller->showToast(u"Ищу получателя..."_q);
 +			ResolveDuckPeer(
 +				controller,
@@ -192419,8 +192429,11 @@ index 0000000..1d8a246
 +					controller->showToast(
 +						u"Получатель не найден"_q);
 +				});
-+			return true;
 +		});
++		box->addButton(rpl::single(u"Отмена"_q), [=] {
++			box->closeBox();
++		});
++	}));
 +}
 +
 +void ShowDuckGiftCollectionCopyBox(
@@ -194020,7 +194033,7 @@ index 9e4d787..71db887 100644
  
  AyuMain::AyuMain(
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
-index d424c0e..02438ad 100644
+index d424c0e..37488ac 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 @@ -4,6 +4,10 @@
@@ -194042,8 +194055,13 @@ index d424c0e..02438ad 100644
  #include "ayu/ui/utils/ayu_profile_values.h"
  #include "apiwrap.h"
  #include "boxes/abstract_box.h"
-@@ -576,9 +581,11 @@ void ShowLocalPinnedGiftManager(
+@@ -572,13 +577,15 @@ void ShowLocalPinnedGiftManager(
+ 			st::settingsButtonActive,
+ 			{ &st::menuIconGiftPremium });
+ 		add->setClickedCallback([=] {
+-			ShowLocalGiftCollectionPicker(controller, LocalGiftTarget::Pinned);
  			box->closeBox();
++			ShowLocalGiftCollectionPicker(controller, LocalGiftTarget::Pinned);
  		});
  
 +		const auto featured = Ayu::NormalizeLocalProfileGift(
