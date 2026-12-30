@@ -194342,7 +194342,7 @@ index 398b986..03a938d 100644
  
  AyuVisualEffects::AyuVisualEffects(
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index e901e83..4531c8c 100644
+index e901e83..21370d3 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 @@ -2115,6 +2115,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
@@ -194373,7 +194373,7 @@ index e901e83..4531c8c 100644
  ChannelData *LocalProfilePersonalChannel(not_null<UserData*> user) {
  	if (LocalProfileChannelShowcaseActive(user)) {
  		const auto username = NormalizeLocalProfileUsername(
-@@ -2250,16 +2271,19 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
+@@ -2250,16 +2271,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
  
  LocalProfileBadgeStyle LocalProfileBadgeStyleFor(
  		not_null<PeerData*> peer) {
@@ -194385,7 +194385,10 @@ index e901e83..4531c8c 100644
  
  EmojiStatusId LocalProfileEmojiStatusId(not_null<PeerData*> peer) {
  	const auto style = LocalProfileBadgeStyleFor(peer);
-+	const auto local = LocalProfileSettings(peer).localProfileEmojiStatusId();
++	const auto localTarget = peer->isSelf() || IsLocalProfileChannel(peer);
++	const auto local = localTarget
++		? LocalProfileSettings(peer).localProfileEmojiStatusId()
++		: QString();
 +	if (!local.isEmpty()) {
 +		return EmojiStatusId{ DocumentId(local.toULongLong()) };
 +	}
