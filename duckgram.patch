@@ -191270,7 +191270,7 @@ index 1170719..5771dcb 100644
  	}
  	_chkReply = networkManager.get(QNetworkRequest(url));
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.cpp b/Telegram/SourceFiles/ayu/ayu_settings.cpp
-index 69707b4..c84aafd 100644
+index 69707b4..5941e2b 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.cpp
 @@ -230,6 +230,20 @@ void from_json(const nlohmann::json &j, GhostModeAccountSettings &s) {
@@ -191294,7 +191294,7 @@ index 69707b4..c84aafd 100644
  }
  
  void MessageShotSettings::setShowBackground(bool val) {
-@@ -513,6 +527,12 @@ void LocalProfileAccountSettings::setLocalProfileGifts(const QString &val) {
+@@ -513,6 +527,63 @@ void LocalProfileAccountSettings::setLocalProfileGifts(const QString &val) {
  	AyuSettings::save();
  }
  
@@ -191304,26 +191304,152 @@ index 69707b4..c84aafd 100644
 +	AyuSettings::save();
 +}
 +
++void LocalProfileAccountSettings::setLocalProfilePaidMessagesPrice(int val) {
++	const auto bounded = std::clamp(val, 0, 1'000'000);
++	if (_localProfilePaidMessagesPrice.current() == bounded) return;
++	_localProfilePaidMessagesPrice = bounded;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelSubscribers(int64 val) {
++	const auto bounded = std::clamp(val, int64(0), int64(999'999'999'999LL));
++	if (_localProfileChannelSubscribers.current() == bounded) return;
++	_localProfileChannelSubscribers = bounded;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelBoosts(int val) {
++	const auto bounded = std::clamp(val, 0, 1'000'000);
++	if (_localProfileChannelBoosts.current() == bounded) return;
++	_localProfileChannelBoosts = bounded;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelLevel(int val) {
++	const auto bounded = std::clamp(val, 0, 1000);
++	if (_localProfileChannelLevel.current() == bounded) return;
++	_localProfileChannelLevel = bounded;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelPostLink(
++		const QString &val) {
++	const auto normalized = val.trimmed().left(512);
++	if (_localProfileChannelPostLink.current() == normalized) return;
++	_localProfileChannelPostLink = normalized;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelPostViews(int64 val) {
++	const auto bounded = std::clamp(val, int64(0), int64(999'999'999'999LL));
++	if (_localProfileChannelPostViews.current() == bounded) return;
++	_localProfileChannelPostViews = bounded;
++	AyuSettings::save();
++}
++
++void LocalProfileAccountSettings::setLocalProfileChannelPostReactions(
++		int64 val) {
++	const auto bounded = std::clamp(val, int64(0), int64(999'999'999'999LL));
++	if (_localProfileChannelPostReactions.current() == bounded) return;
++	_localProfileChannelPostReactions = bounded;
++	AyuSettings::save();
++}
++
  void to_json(nlohmann::json &j, const LocalProfileAccountSettings &s) {
  	j = nlohmann::json{
  		{"localProfileNameEnabled", s._localProfileNameEnabled.current()},
-@@ -537,6 +557,7 @@ void to_json(nlohmann::json &j, const LocalProfileAccountSettings &s) {
+@@ -537,6 +608,14 @@ void to_json(nlohmann::json &j, const LocalProfileAccountSettings &s) {
  		{"localProfileGiftEnabled", s._localProfileGiftEnabled.current()},
  		{"localProfileGift", s._localProfileGift.current()},
  		{"localProfileGifts", s._localProfileGifts.current()},
 +		{"localProfileV2", s._localProfileV2.current()},
++		{"localProfilePaidMessagesPrice", s._localProfilePaidMessagesPrice.current()},
++		{"localProfileChannelSubscribers", s._localProfileChannelSubscribers.current()},
++		{"localProfileChannelBoosts", s._localProfileChannelBoosts.current()},
++		{"localProfileChannelLevel", s._localProfileChannelLevel.current()},
++		{"localProfileChannelPostLink", s._localProfileChannelPostLink.current()},
++		{"localProfileChannelPostViews", s._localProfileChannelPostViews.current()},
++		{"localProfileChannelPostReactions", s._localProfileChannelPostReactions.current()},
  	};
  }
  
-@@ -576,6 +597,7 @@ void from_json(const nlohmann::json &j, LocalProfileAccountSettings &s) {
+@@ -576,7 +655,35 @@ void from_json(const nlohmann::json &j, LocalProfileAccountSettings &s) {
  			kMaxLocalProfileChannelWorkspaceLength);
  	s._localProfileGiftEnabled = j.value("localProfileGiftEnabled", defaults._localProfileGiftEnabled.current());
  	s._localProfileGift = Ayu::NormalizeLocalProfileGift(j.value("localProfileGift", defaults._localProfileGift.current()));
 +	s._localProfileV2 = j.value("localProfileV2", defaults._localProfileV2.current());
  	s._localProfileGifts = Ayu::NormalizeLocalProfileGifts(j.value("localProfileGifts", defaults._localProfileGifts.current()));
++	s._localProfilePaidMessagesPrice = std::clamp(
++		j.value("localProfilePaidMessagesPrice", defaults._localProfilePaidMessagesPrice.current()),
++		0,
++		1'000'000);
++	s._localProfileChannelSubscribers = std::clamp(
++		j.value("localProfileChannelSubscribers", defaults._localProfileChannelSubscribers.current()),
++		int64(0),
++		int64(999'999'999'999LL));
++	s._localProfileChannelBoosts = std::clamp(
++		j.value("localProfileChannelBoosts", defaults._localProfileChannelBoosts.current()),
++		0,
++		1'000'000);
++	s._localProfileChannelLevel = std::clamp(
++		j.value("localProfileChannelLevel", defaults._localProfileChannelLevel.current()),
++		0,
++		1000);
++	s._localProfileChannelPostLink = j.value(
++		"localProfileChannelPostLink",
++		defaults._localProfileChannelPostLink.current()).trimmed().left(512);
++	s._localProfileChannelPostViews = std::clamp(
++		j.value("localProfileChannelPostViews", defaults._localProfileChannelPostViews.current()),
++		int64(0),
++		int64(999'999'999'999LL));
++	s._localProfileChannelPostReactions = std::clamp(
++		j.value("localProfileChannelPostReactions", defaults._localProfileChannelPostReactions.current()),
++		int64(0),
++		int64(999'999'999'999LL));
  }
  
-@@ -976,15 +998,6 @@ void AyuSettings::load() {
+ bool LocalStarsAccountSettings::hasLocalStars() const {
+@@ -612,10 +719,10 @@ void LocalStarsAccountSettings::setLocalPremiumUntil(int64 val) {
+ 	AyuSettings::save();
+ }
+ 
+-void LocalStarsAccountSettings::setLocalStarsBalance(int val) {
++void LocalStarsAccountSettings::setLocalStarsBalance(int64 val) {
+ 	const auto bounded = std::clamp(
+ 		val,
+-		0,
++		int64(0),
+ 		Ayu::kMaxLocalStarsBalance);
+ 	if (_localStarsBalance.current() == bounded) return;
+ 	_localStarsBalance = bounded;
+@@ -674,7 +781,7 @@ void LocalStarsAccountSettings::setLocalStarsEarnings(const QString &val) {
+ }
+ 
+ void LocalStarsAccountSettings::setLocalStarsWithdrawn(int val) {
+-	const auto bounded = std::clamp(val, 0, Ayu::kMaxLocalStarsBalance);
++	const auto bounded = std::clamp(val, 0, Ayu::kMaxLocalStarsWithdrawn);
+ 	if (_localStarsWithdrawn.current() == bounded) return;
+ 	_localStarsWithdrawn = bounded;
+ 	AyuSettings::save();
+@@ -793,7 +900,7 @@ void from_json(const nlohmann::json &j, LocalStarsAccountSettings &s) {
+ 		defaults._localPremiumUntil.current());
+ 	s._localStarsBalance = std::clamp(
+ 		j.value("localStarsBalance", defaults._localStarsBalance.current()),
+-		0,
++		int64(0),
+ 		Ayu::kMaxLocalStarsBalance);
+ 	s._localStarsActivity = Ayu::NormalizeLocalStarsActivity(j.value(
+ 		"localStarsActivity",
+@@ -819,7 +926,7 @@ void from_json(const nlohmann::json &j, LocalStarsAccountSettings &s) {
+ 	s._localStarsWithdrawn = std::clamp(
+ 		j.value("localStarsWithdrawn", defaults._localStarsWithdrawn.current()),
+ 		0,
+-		Ayu::kMaxLocalStarsBalance);
++		Ayu::kMaxLocalStarsWithdrawn);
+ 	const auto tonOverride = j.value(
+ 		"localTonBalanceOverride",
+ 		defaults._localTonBalanceOverride.current());
+@@ -976,15 +1083,6 @@ void AyuSettings::load() {
  		LOG(("AyuGramSettings: failed to read settings file (not json-like)"));
  	}
  
@@ -191339,7 +191465,7 @@ index 69707b4..c84aafd 100644
  	settings.validate();
  }
  
-@@ -2177,9 +2190,10 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -2177,9 +2275,10 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  	s._showPrivateChatReactions = j.value("showPrivateChatReactions", defaults._showPrivateChatReactions.current());
  	s._discreetMode = j.value("discreetMode", defaults._discreetMode.current());
  	const auto appIcon = j.value("appIcon", defaults._appIcon.current());
@@ -191354,41 +191480,107 @@ index 69707b4..c84aafd 100644
  	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
  	s._replaceBottomInfoWithIcons = j.value("replaceBottomInfoWithIcons", defaults._replaceBottomInfoWithIcons.current());
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.h b/Telegram/SourceFiles/ayu/ayu_settings.h
-index 89b8c8b..2f31a57 100644
+index 89b8c8b..6a8c596 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.h
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.h
-@@ -299,6 +299,7 @@ public:
+@@ -299,6 +299,14 @@ public:
  	[[nodiscard]] bool localProfileGiftEnabled() const { return _localProfileGiftEnabled.current(); }
  	[[nodiscard]] const QString &localProfileGift() const { return _localProfileGift.current(); }
  	[[nodiscard]] const QString &localProfileGifts() const { return _localProfileGifts.current(); }
 +	[[nodiscard]] bool localProfileV2() const { return _localProfileV2.current(); }
++	[[nodiscard]] int localProfilePaidMessagesPrice() const { return _localProfilePaidMessagesPrice.current(); }
++	[[nodiscard]] int64 localProfileChannelSubscribers() const { return _localProfileChannelSubscribers.current(); }
++	[[nodiscard]] int localProfileChannelBoosts() const { return _localProfileChannelBoosts.current(); }
++	[[nodiscard]] int localProfileChannelLevel() const { return _localProfileChannelLevel.current(); }
++	[[nodiscard]] const QString &localProfileChannelPostLink() const { return _localProfileChannelPostLink.current(); }
++	[[nodiscard]] int64 localProfileChannelPostViews() const { return _localProfileChannelPostViews.current(); }
++	[[nodiscard]] int64 localProfileChannelPostReactions() const { return _localProfileChannelPostReactions.current(); }
  
  	void setLocalProfileNameEnabled(bool val);
  	void setLocalProfileName(const QString &val);
-@@ -322,6 +323,7 @@ public:
+@@ -322,6 +330,14 @@ public:
  	void setLocalProfileGiftEnabled(bool val);
  	void setLocalProfileGift(const QString &val);
  	void setLocalProfileGifts(const QString &val);
 +	void setLocalProfileV2(bool val);
++	void setLocalProfilePaidMessagesPrice(int val);
++	void setLocalProfileChannelSubscribers(int64 val);
++	void setLocalProfileChannelBoosts(int val);
++	void setLocalProfileChannelLevel(int val);
++	void setLocalProfileChannelPostLink(const QString &val);
++	void setLocalProfileChannelPostViews(int64 val);
++	void setLocalProfileChannelPostReactions(int64 val);
  
  	[[nodiscard]] rpl::producer<bool> localProfileNameEnabledValue() const { return _localProfileNameEnabled.value(); }
  	[[nodiscard]] rpl::producer<bool> localProfileNameEnabledChanges() const { return _localProfileNameEnabled.changes(); }
-@@ -366,6 +368,7 @@ public:
+@@ -366,6 +382,14 @@ public:
  	[[nodiscard]] rpl::producer<QString> localProfileGiftChanges() const { return _localProfileGift.changes(); }
  	[[nodiscard]] rpl::producer<QString> localProfileGiftsValue() const { return _localProfileGifts.value(); }
  	[[nodiscard]] rpl::producer<QString> localProfileGiftsChanges() const { return _localProfileGifts.changes(); }
 +	[[nodiscard]] rpl::producer<bool> localProfileV2Value() const { return _localProfileV2.value(); }
++	[[nodiscard]] rpl::producer<int> localProfilePaidMessagesPriceValue() const { return _localProfilePaidMessagesPrice.value(); }
++	[[nodiscard]] rpl::producer<int64> localProfileChannelSubscribersValue() const { return _localProfileChannelSubscribers.value(); }
++	[[nodiscard]] rpl::producer<int> localProfileChannelBoostsValue() const { return _localProfileChannelBoosts.value(); }
++	[[nodiscard]] rpl::producer<int> localProfileChannelLevelValue() const { return _localProfileChannelLevel.value(); }
++	[[nodiscard]] rpl::producer<QString> localProfileChannelPostLinkValue() const { return _localProfileChannelPostLink.value(); }
++	[[nodiscard]] rpl::producer<int64> localProfileChannelPostViewsValue() const { return _localProfileChannelPostViews.value(); }
++	[[nodiscard]] rpl::producer<int64> localProfileChannelPostReactionsValue() const { return _localProfileChannelPostReactions.value(); }
  
  	friend void to_json(nlohmann::json &j, const LocalProfileAccountSettings &s);
  	friend void from_json(const nlohmann::json &j, LocalProfileAccountSettings &s);
-@@ -395,6 +398,7 @@ private:
+@@ -395,6 +419,14 @@ private:
  	rpl::variable<bool> _localProfileGiftEnabled = false;
  	rpl::variable<QString> _localProfileGift;
  	rpl::variable<QString> _localProfileGifts;
 +	rpl::variable<bool> _localProfileV2 = true;
++	rpl::variable<int> _localProfilePaidMessagesPrice = 0;
++	rpl::variable<int64> _localProfileChannelSubscribers = 0;
++	rpl::variable<int> _localProfileChannelBoosts = 0;
++	rpl::variable<int> _localProfileChannelLevel = 0;
++	rpl::variable<QString> _localProfileChannelPostLink;
++	rpl::variable<int64> _localProfileChannelPostViews = 0;
++	rpl::variable<int64> _localProfileChannelPostReactions = 0;
  
  };
  
+@@ -407,7 +439,7 @@ public:
+ 
+ 	[[nodiscard]] bool localPremium() const;
+ 	[[nodiscard]] int64 localPremiumUntil() const { return _localPremiumUntil.current(); }
+-	[[nodiscard]] int localStarsBalance() const { return _localStarsBalance.current(); }
++	[[nodiscard]] int64 localStarsBalance() const { return _localStarsBalance.current(); }
+ 	[[nodiscard]] const QString &localStarsActivity() const { return _localStarsActivity.current(); }
+ 	[[nodiscard]] const QString &localGifts() const { return _localGifts.current(); }
+ 	[[nodiscard]] const QString &localStarsCardTitle() const { return _localStarsCardTitle.current(); }
+@@ -430,7 +462,7 @@ public:
+ 
+ 	void setLocalPremium(bool val);
+ 	void setLocalPremiumUntil(int64 val);
+-	void setLocalStarsBalance(int val);
++	void setLocalStarsBalance(int64 val);
+ 	void setLocalStarsActivity(const QString &val);
+ 	void setLocalGifts(const QString &val);
+ 	void setLocalStarsCardTitle(const QString &val);
+@@ -454,8 +486,8 @@ public:
+ 	[[nodiscard]] rpl::producer<bool> localPremiumValue() const;
+ 	[[nodiscard]] rpl::producer<int64> localPremiumUntilValue() const { return _localPremiumUntil.value(); }
+ 	[[nodiscard]] rpl::producer<bool> localPremiumChanges() const { return _localPremium.changes(); }
+-	[[nodiscard]] rpl::producer<int> localStarsBalanceValue() const { return _localStarsBalance.value(); }
+-	[[nodiscard]] rpl::producer<int> localStarsBalanceChanges() const { return _localStarsBalance.changes(); }
++	[[nodiscard]] rpl::producer<int64> localStarsBalanceValue() const { return _localStarsBalance.value(); }
++	[[nodiscard]] rpl::producer<int64> localStarsBalanceChanges() const { return _localStarsBalance.changes(); }
+ 	[[nodiscard]] rpl::producer<QString> localStarsActivityValue() const { return _localStarsActivity.value(); }
+ 	[[nodiscard]] rpl::producer<QString> localStarsActivityChanges() const { return _localStarsActivity.changes(); }
+ 	[[nodiscard]] rpl::producer<QString> localGiftsValue() const { return _localGifts.value(); }
+@@ -499,7 +531,7 @@ private:
+ 
+ 	rpl::variable<bool> _localPremium = false;
+ 	rpl::variable<int64> _localPremiumUntil = 0;
+-	rpl::variable<int> _localStarsBalance = 0;
++	rpl::variable<int64> _localStarsBalance = 0;
+ 	rpl::variable<QString> _localStarsActivity;
+ 	rpl::variable<QString> _localGifts;
+ 	rpl::variable<QString> _localStarsCardTitle;
 diff --git a/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp b/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp
 index 5527690..1312d94 100644
 --- a/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp
@@ -191753,7 +191945,7 @@ index 05fbfa8..72f6348 100644
  
  AyuGhost::AyuGhost(
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_chats.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_chats.cpp
-index 0a82db4..c68a58c 100644
+index 0a82db4..de642ad 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_chats.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_chats.cpp
 @@ -4,6 +4,10 @@
@@ -191775,7 +191967,7 @@ index 0a82db4..c68a58c 100644
  #include "settings/settings_builder.h"
  #include "settings/settings_common.h"
  #include "styles/style_ayu_icons.h"
-@@ -448,27 +453,16 @@ void BuildMessageFieldPopups(SectionBuilder &builder, AyuSectionBuilder &ayu) {
+@@ -448,27 +453,25 @@ void BuildMessageFieldPopups(SectionBuilder &builder, AyuSectionBuilder &ayu) {
  const auto kMeta = BuildHelper({
  	.id = AyuChats::Id(),
  	.parentId = AyuMain::Id(),
@@ -191786,7 +191978,9 @@ index 0a82db4..c68a58c 100644
  }, [](SectionBuilder &builder) {
 -	auto ayu = AyuSectionBuilder(builder);
 -	const auto previewState = std::make_shared<PreviewState>();
--
++	BuildDuckStars(builder);
++});
+ 
 -	builder.addSkip();
 -	BuildStickersAndEmoji(builder, ayu);
 -	BuildGroupsAndChannels(builder, ayu);
@@ -191796,7 +191990,13 @@ index 0a82db4..c68a58c 100644
 -	BuildMessageFieldElements(builder, ayu);
 -	BuildMessageFieldPopups(builder, ayu);
 -	builder.addSkip();
-+	BuildDuckStars(builder);
++const auto kDuckCurrencyMeta = BuildHelper({
++	.id = AyuDuckCurrency::Id(),
++	.parentId = AyuMain::Id(),
++	.title = u"GRAM"_q,
++	.icon = &st::menuIconPremium,
++}, [](SectionBuilder &builder) {
++	BuildDuckMoneyGram(builder);
  });
  
  } // namespace
@@ -191807,12 +192007,61 @@ index 0a82db4..c68a58c 100644
  }
  
  AyuChats::AyuChats(
+@@ -488,4 +491,25 @@ Type AyuChatsId() {
+ 	return AyuChats::Id();
+ }
+ 
++rpl::producer<QString> AyuDuckCurrency::title() {
++	return rpl::single(u"GRAM"_q);
++}
++
++AyuDuckCurrency::AyuDuckCurrency(
++	QWidget *parent,
++	not_null<Window::SessionController*> controller)
++: Section(parent, controller) {
++	setupContent();
++}
++
++void AyuDuckCurrency::setupContent() {
++	const auto content = Ui::CreateChild<Ui::VerticalLayout>(this);
++	build(content, kDuckCurrencyMeta.build);
++	Ui::ResizeFitChild(this, content);
++}
++
++Type AyuDuckCurrencyId() {
++	return AyuDuckCurrency::Id();
++}
++
+ } // namespace Settings
+diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_chats.h b/Telegram/SourceFiles/ayu/ui/settings/settings_chats.h
+index 082eacf..d45cc24 100644
+--- a/Telegram/SourceFiles/ayu/ui/settings/settings_chats.h
++++ b/Telegram/SourceFiles/ayu/ui/settings/settings_chats.h
+@@ -27,4 +27,18 @@ private:
+ 
+ [[nodiscard]] Type AyuChatsId();
+ 
++class AyuDuckCurrency : public Section<AyuDuckCurrency> {
++public:
++	AyuDuckCurrency(
++		QWidget *parent,
++		not_null<Window::SessionController*> controller);
++
++	[[nodiscard]] rpl::producer<QString> title() override;
++
++private:
++	void setupContent();
++};
++
++[[nodiscard]] Type AyuDuckCurrencyId();
++
+ } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..3bc4c31
+index 0000000..045c1cf
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
-@@ -0,0 +1,933 @@
+@@ -0,0 +1,1767 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -191832,10 +192081,20 @@ index 0000000..3bc4c31
 +#include "ayu/ui/settings/settings_vault.h"
 +#include "ayu/ui/settings/settings_visual_effects.h"
 +#include "ayu/ui/utils/ayu_profile_values.h"
++#include "api/api_premium.h"
++#include "base/unixtime.h"
++#include "apiwrap.h"
 +#include "boxes/abstract_box.h"
 +#include "boxes/peers/edit_peer_color_box.h"
++#include "boxes/star_gift_box.h"
++#include "data/data_channel.h"
++#include "data/data_emoji_statuses.h"
++#include "data/data_session.h"
++#include "data/data_star_gift.h"
 +#include "data/data_user.h"
++#include "info/profile/info_profile_emoji_status_panel.h"
 +#include "main/main_session.h"
++#include "mtproto/mtproto_response.h"
 +#include "settings/business/settings_location.h"
 +#include "settings/business/settings_working_hours.h"
 +#include "settings/sections/settings_credits.h"
@@ -191849,12 +192108,21 @@ index 0000000..3bc4c31
 +#include "styles/style_menu_icons.h"
 +#include "styles/style_settings.h"
 +
++#include <QtCore/QDateTime>
++#include <QtCore/QJsonArray>
++#include <QtCore/QJsonDocument>
++#include <QtCore/QJsonObject>
++#include <QtCore/QPointer>
 +#include <QtCore/QRegularExpression>
++#include <QtCore/QStringList>
 +#include <QtCore/QtGlobal>
 +#include <QtGui/QBrush>
 +#include <QtGui/QClipboard>
 +#include <QtGui/QColor>
 +#include <QtGui/QGuiApplication>
++
++#include <algorithm>
++#include <vector>
 +
 +namespace Settings {
 +
@@ -191908,6 +192176,38 @@ index 0000000..3bc4c31
 +	return result;
 +}
 +
++[[nodiscard]] rpl::producer<QString> DuckProfileBadgesLabel(
++		LocalProfileAccountSettings *profile,
++		LocalStarsAccountSettings *stars) {
++	return rpl::combine(
++		stars->localPremiumValue(),
++		profile->localProfileBadgeStyleValue(),
++		profile->localProfileEmojiStatusIdValue()
++	) | rpl::map([=](
++			bool premium,
++			LocalProfileBadgeStyle style,
++			const QString &status) {
++		auto parts = QStringList();
++		if (premium) {
++			parts.push_back(u"★ Premium"_q);
++		}
++		if (style == LocalProfileBadgeStyle::Verified) {
++			parts.push_back(u"✓ Telegram"_q);
++		} else if (style == LocalProfileBadgeStyle::Direct) {
++			parts.push_back(u"Hold"_q);
++		}
++		if (!status.isEmpty()) {
++			parts.push_back(u"Эмодзи-статус"_q);
++		}
++		parts.push_back(u"Открыть профиль"_q);
++		return parts.join(u" · "_q);
++	});
++}
++
++struct DuckEmojiStatusPickerState {
++	Info::Profile::EmojiStatusPanel panel;
++};
++
 +[[nodiscard]] QString DuckVerificationLabel(LocalProfileBadgeStyle style) {
 +	switch (style) {
 +	case LocalProfileBadgeStyle::Verified:
@@ -191946,34 +192246,255 @@ index 0000000..3bc4c31
 +	}));
 +}
 +
-+void ShowDuckEmojiStatusBox(
-+		not_null<Window::SessionController*> controller) {
-+	auto *profile = &AyuSettings::localProfile(&controller->session());
++[[nodiscard]] bool DuckParseNumber(
++		const QString &text,
++		int64 min,
++		int64 max,
++		int64 &result) {
++	auto cleaned = text;
++	cleaned.remove(QRegularExpression(u"\\s+"_q));
++	auto ok = false;
++	const auto value = cleaned.toLongLong(&ok);
++	if (!ok || value < min || value > max) {
++		return false;
++	}
++	result = value;
++	return true;
++}
++
++void ShowDuckInputBox(
++		not_null<Window::SessionController*> controller,
++		const QString &title,
++		const QString &placeholder,
++		const QString &initial,
++		const QString &hint,
++		Fn<bool(QString)> save) {
 +	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
-+		box->setTitle(rpl::single(u"Эмодзи-статус"_q));
++		box->setTitle(rpl::single(title));
 +		const auto field = box->addRow(
 +			object_ptr<Ui::InputField>(
 +				box,
 +				st::defaultInputField,
-+				rpl::single(u"ID эмодзи-статуса"_q),
-+				profile->localProfileEmojiStatusId()),
++				rpl::single(placeholder),
++				initial),
 +			st::boxRowPadding);
-+		Ui::AddDividerText(
-+			box->verticalLayout(),
-+			rpl::single(u"Вставь ID эмодзи-статуса."_q));
++		if (!hint.isEmpty()) {
++			Ui::AddDividerText(
++				box->verticalLayout(),
++				rpl::single(hint));
++		}
 +		box->setFocusCallback([=] {
 +			field->setFocusFast();
 +		});
 +		box->addButton(rpl::single(u"Сохранить"_q), [=] {
-+			profile->setLocalProfileEmojiStatusId(
-+				field->getLastText().trimmed());
-+			Ayu::RefreshLocalProfilePresentation(&controller->session());
-+			box->closeBox();
++			if (save(field->getLastText().trimmed())) {
++				box->closeBox();
++			}
 +		});
 +		box->addButton(rpl::single(u"Отмена"_q), [=] {
 +			box->closeBox();
 +		});
 +	}));
++}
++
++void ResolveDuckPeer(
++		not_null<Window::SessionController*> controller,
++		QString username,
++		Fn<void(not_null<PeerData*>)> done,
++		Fn<void()> fail) {
++	username = Ayu::NormalizeLocalProfileUsername(std::move(username));
++	if (username.isEmpty()) {
++		fail();
++		return;
++	}
++	const auto session = &controller->session();
++	if (const auto peer = session->data().peerByUsername(username)) {
++		done(peer);
++		return;
++	}
++	session->api().request(MTPcontacts_ResolveUsername(
++		MTP_flags(0),
++		MTP_string(username),
++		MTP_string()
++	)).done([=](const MTPcontacts_ResolvedPeer &result) {
++		auto &owner = session->data();
++		const auto &data = result.data();
++		owner.processUsers(data.vusers());
++		owner.processChats(data.vchats());
++		done(owner.peerLoaded(peerFromMTP(data.vpeer())));
++	}).fail([=](const MTP::Error &) {
++		fail();
++	}).send();
++}
++
++void ShowDuckCopyUsernamesBox(
++		not_null<Window::SessionController*> controller) {
++	ShowDuckInputBox(
++		controller,
++		u"Скопировать юзернеймы"_q,
++		u"@юзернейм пользователя Telegram"_q,
++		QString(),
++		u"Введи юзернейм любого пользователя Telegram — все его юзернеймы появятся в твоём профиле."_q,
++		[=](QString text) {
++			const auto username = Ayu::NormalizeLocalProfileUsername(
++				std::move(text));
++			if (username.isEmpty()) {
++				controller->showToast(u"Введи юзернейм"_q);
++				return false;
++			}
++			controller->showToast(u"Ищу пользователя..."_q);
++			ResolveDuckPeer(
++				controller,
++				username,
++				[=](not_null<PeerData*> peer) {
++					auto names = QStringList();
++					for (const auto &entry : peer->usernames()) {
++						const auto normalized = Ayu::NormalizeLocalProfileUsername(entry);
++						if (!normalized.isEmpty()
++							&& !names.contains(normalized, Qt::CaseInsensitive)) {
++							names.push_back(normalized);
++						}
++					}
++					if (names.empty()) {
++						const auto primary = Ayu::NormalizeLocalProfileUsername(
++							peer->username());
++						if (!primary.isEmpty()) {
++							names.push_back(primary);
++						}
++					}
++					if (names.empty()) {
++						controller->showToast(
++							u"У пользователя нет юзернеймов"_q);
++						return;
++					}
++					auto &profile = AyuSettings::localProfile(
++						&controller->session());
++					profile.setLocalProfileUsername(QString());
++					profile.setLocalProfileUsernames(
++						names.join(u", "_q));
++					profile.setLocalProfileUsernameEnabled(true);
++					Ayu::RefreshLocalProfilePresentation(
++						&controller->session());
++					controller->showToast(
++						u"Юзернеймы скопированы"_q);
++				},
++				[=] {
++					controller->showToast(
++						u"Пользователь не найден"_q);
++				});
++			return true;
++		});
++}
++
++void ShowDuckGiftRecipientBox(
++		not_null<Window::SessionController*> controller) {
++	const auto initial = AyuSettings::localProfile(
++		&controller->session()).localProfileChannel();
++	ShowDuckInputBox(
++		controller,
++		u"Кому отправить подарок"_q,
++		u"@юзернейм пользователя или канала"_q,
++		initial,
++		u"Сначала выбери получателя, затем подарок."_q,
++		[=](QString text) {
++			const auto username = Ayu::NormalizeLocalProfileUsername(
++				std::move(text));
++			if (username.isEmpty()) {
++				controller->showToast(u"Введи юзернейм"_q);
++				return false;
++			}
++			controller->showToast(u"Ищу получателя..."_q);
++			ResolveDuckPeer(
++				controller,
++				username,
++				[=](not_null<PeerData*> peer) {
++					if (peer->isSelf()) {
++						controller->showToast(
++							u"Нельзя отправить подарок себе"_q);
++						return;
++					}
++					Ui::ShowStarGiftBox(controller, peer);
++				},
++				[=] {
++					controller->showToast(
++						u"Получатель не найден"_q);
++				});
++			return true;
++		});
++}
++
++void ShowDuckGiftCollectionCopyBox(
++		not_null<Window::SessionController*> controller) {
++	ShowDuckInputBox(
++		controller,
++		u"Скопировать коллекцию"_q,
++		u"@юзернейм пользователя Telegram"_q,
++		QString(),
++		u"Все подарки пользователя будут добавлены в твой профиль."_q,
++		[=](QString text) {
++			const auto username = Ayu::NormalizeLocalProfileUsername(
++				std::move(text));
++			if (username.isEmpty()) {
++				controller->showToast(u"Введи юзернейм"_q);
++				return false;
++			}
++			controller->showToast(u"Загружаю коллекцию..."_q);
++			ResolveDuckPeer(
++				controller,
++				username,
++				[=](not_null<PeerData*> peer) {
++					const auto session = &controller->session();
++					session->api().request(
++						MTPpayments_GetSavedStarGifts(
++							MTP_flags(0),
++							peer->input(),
++							MTP_int(0),
++							MTP_string(),
++							MTP_int(100)
++						)
++					).done([=](const MTPpayments_SavedStarGifts &result) {
++						const auto &data = result.data();
++						auto slugs = QStringList();
++						for (const auto &gift : data.vgifts().v) {
++							const auto parsed = Api::FromTL(peer, gift);
++							if (!parsed
++								|| !parsed->info.unique
++								|| parsed->info.unique->slug.isEmpty()) {
++								continue;
++							}
++							const auto &slug = parsed->info.unique->slug;
++							if (!slugs.contains(slug, Qt::CaseInsensitive)
++								&& slugs.size() < Ayu::kMaxLocalProfileGiftsCount) {
++								slugs.push_back(slug);
++							}
++						}
++						if (slugs.empty()) {
++							controller->showToast(
++								u"У пользователя нет подарков"_q);
++							return;
++						}
++						auto &profile = AyuSettings::localProfile(
++							&controller->session());
++						const auto featured = slugs.takeFirst();
++						profile.setLocalProfileGift(featured);
++						profile.setLocalProfileGifts(
++							slugs.join(u", "_q));
++						profile.setLocalProfileGiftEnabled(true);
++						Ayu::RefreshLocalProfilePresentation(
++							&controller->session());
++						controller->showToast(
++							u"Коллекция скопирована"_q);
++					}).fail([=](const MTP::Error &) {
++						controller->showToast(
++							u"Не удалось загрузить подарки"_q);
++					}).send();
++				},
++				[=] {
++					controller->showToast(
++						u"Пользователь не найден"_q);
++				});
++			return true;
++		});
 +}
 +
 +void ShowDuckProfileNumberBox(
@@ -192049,6 +192570,7 @@ index 0000000..3bc4c31
 +			}
 +			value += name;
 +			profile->setLocalProfileUsernames(value);
++			profile->setLocalProfileUsernameEnabled(true);
 +			Ayu::RefreshLocalProfilePresentation(&controller->session());
 +			Q_UNUSED(price);
 +			Q_UNUSED(date);
@@ -192077,35 +192599,471 @@ index 0000000..3bc4c31
 +	}));
 +}
 +
-+void CopyDuckUsernames(not_null<Window::SessionController*> controller) {
-+	auto *profile = &AyuSettings::localProfile(&controller->session());
-+	QGuiApplication::clipboard()->setText(profile->localProfileUsernames());
-+	controller->showToast(u"Юзернеймы скопированы"_q);
-+}
-+
-+void CopyDuckGiftCollection(
++void ShowDuckPaidMessagesBox(
 +		not_null<Window::SessionController*> controller) {
 +	auto *profile = &AyuSettings::localProfile(&controller->session());
-+	auto value = profile->localProfileGifts();
-+	if (value.isEmpty()) {
-+		value = profile->localProfileGift();
++	ShowDuckInputBox(
++		controller,
++		u"Платные сообщения"_q,
++		u"Цена сообщения в звёздах"_q,
++		profile->localProfilePaidMessagesPrice()
++			? QString::number(profile->localProfilePaidMessagesPrice())
++			: QString(),
++		u"0 — выключить. Укажи, за сколько звёзд тебе можно писать."_q,
++		[=](QString text) {
++			if (text.isEmpty()) {
++				profile->setLocalProfilePaidMessagesPrice(0);
++				controller->showToast(u"Платные сообщения выключены"_q);
++				return true;
++			}
++			auto value = int64(0);
++			if (!DuckParseNumber(text, 0, 1'000'000, value)) {
++				controller->showToast(u"Введи цену от 0 до 1000000"_q);
++				return false;
++			}
++			profile->setLocalProfilePaidMessagesPrice(int(value));
++			controller->showToast(u"Цена сохранена"_q);
++			return true;
++		});
++}
++
++void ShowDuckStarsBalanceBox(
++		not_null<Window::SessionController*> controller) {
++	auto *stars = &AyuSettings::localStars(&controller->session());
++	ShowDuckInputBox(
++		controller,
++		u"Баланс звёзд"_q,
++		u"Количество звёзд"_q,
++		stars->localStarsBalance()
++			? QString::number(stars->localStarsBalance())
++			: QString(),
++		u"Максимум Telegram: 99 999 999 999 999 звёзд."_q,
++		[=](QString text) {
++			auto value = int64(0);
++			if (!DuckParseNumber(
++					text,
++					0,
++					Ayu::kMaxLocalStarsBalance,
++					value)) {
++				controller->showToast(u"Введи корректное число звёзд"_q);
++				return false;
++			}
++			stars->setLocalStarsBalance(value);
++			controller->showToast(u"Баланс звёзд сохранён"_q);
++			return true;
++		});
++}
++
++void ShowDuckStarsOperationBox(
++		not_null<Window::SessionController*> controller) {
++	auto *stars = &AyuSettings::localStars(&controller->session());
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"Операция со звёздами"_q));
++		const auto field = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Количество звёзд"_q),
++				QString()),
++			st::boxRowPadding);
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			rpl::single(u"Выбери пополнение или списание."_q));
++		box->setFocusCallback([=] {
++			field->setFocusFast();
++		});
++		const auto apply = [=](bool add) {
++			auto amount = int64(0);
++			if (!DuckParseNumber(
++					field->getLastText(),
++					1,
++					Ayu::kMaxLocalStarsBalance,
++					amount)) {
++				controller->showToast(u"Введи количество звёзд"_q);
++				return;
++			}
++			const auto current = stars->localStarsBalance();
++			if (add) {
++				if (amount > Ayu::kMaxLocalStarsBalance - current) {
++					controller->showToast(
++						u"Слишком много звёзд"_q);
++					return;
++				}
++				stars->setLocalStarsBalance(current + amount);
++			} else {
++				if (amount > current) {
++					controller->showToast(
++						u"Недостаточно звёзд"_q);
++					return;
++				}
++				stars->setLocalStarsBalance(current - amount);
++			}
++			Ayu::AppendLocalStarsActivity(&controller->session(), {
++				.date = base::unixtime::now(),
++				.amount = amount,
++				.kind = add
++					? Ayu::LocalStarsActivityKind::TopUp
++					: Ayu::LocalStarsActivityKind::Withdrawn,
++			});
++			box->closeBox();
++		};
++		box->addButton(rpl::single(u"Пополнить"_q), [=] { apply(true); });
++		box->addButton(rpl::single(u"Списать"_q), [=] { apply(false); });
++		box->addButton(rpl::single(u"Отмена"_q), [=] { box->closeBox(); });
++	}));
++}
++
++struct DuckWalletActivityEntry {
++	int64 date = 0;
++	int64 amount = 0;
++	QString note;
++};
++
++[[nodiscard]] std::vector<DuckWalletActivityEntry> ParseDuckWalletActivity(
++		not_null<Main::Session*> session) {
++	auto result = std::vector<DuckWalletActivityEntry>();
++	const auto raw = AyuSettings::localStars(session).localWalletActivity();
++	if (raw.isEmpty()) {
++		return result;
 +	}
-+	QGuiApplication::clipboard()->setText(value);
-+	controller->showToast(u"Коллекция скопирована"_q);
++	const auto document = QJsonDocument::fromJson(raw.toUtf8());
++	if (!document.isArray()) {
++		return result;
++	}
++	for (const auto &value : document.array()) {
++		const auto object = value.toObject();
++		result.push_back({
++			.date = int64(object.value(u"d"_q).toDouble()),
++			.amount = int64(object.value(u"a"_q).toDouble()),
++			.note = object.value(u"n"_q).toString(),
++		});
++	}
++	return result;
++}
++
++void AppendDuckWalletActivity(
++		not_null<Main::Session*> session,
++		int64 amount,
++		const QString &note) {
++	auto entries = ParseDuckWalletActivity(session);
++	entries.push_back({
++		.date = base::unixtime::now(),
++		.amount = amount,
++		.note = note,
++	});
++	constexpr auto kMaxEntries = 60;
++	if (int(entries.size()) > kMaxEntries) {
++		entries.erase(
++			entries.begin(),
++			entries.begin() + (entries.size() - kMaxEntries));
++	}
++	auto array = QJsonArray();
++	for (const auto &entry : entries) {
++		array.push_back(QJsonObject{
++			{ u"d"_q, double(entry.date) },
++			{ u"a"_q, double(entry.amount) },
++			{ u"n"_q, entry.note },
++			{ u"t"_q, QString::number(entry.amount) },
++		});
++	}
++	AyuSettings::localStars(session).setLocalWalletActivity(
++		QString::fromUtf8(QJsonDocument(array).toJson(
++			QJsonDocument::Compact)));
++}
++
++void ShowDuckTonBalanceBox(
++		not_null<Window::SessionController*> controller) {
++	auto *stars = &AyuSettings::localStars(&controller->session());
++	const auto current = std::max(
++		stars->localTonBalanceOverride(),
++		int64(0));
++	ShowDuckInputBox(
++		controller,
++		u"Баланс GRAM"_q,
++		u"Количество GRAM"_q,
++		current ? QString::number(current) : QString(),
++		u"Максимум: 999 999 999 GRAM."_q,
++		[=](QString text) {
++			auto value = int64(0);
++			if (!DuckParseNumber(text, 0, 999'999'999, value)) {
++				controller->showToast(u"Введи число от 0 до 999999999"_q);
++				return false;
++			}
++			stars->setLocalTonBalanceOverride(value);
++			controller->showToast(u"Баланс GRAM сохранён"_q);
++			return true;
++		});
++}
++
++void ShowDuckTonOperationBox(
++		not_null<Window::SessionController*> controller) {
++	auto *stars = &AyuSettings::localStars(&controller->session());
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"Операция с GRAM"_q));
++		const auto field = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Количество GRAM"_q),
++				QString()),
++			st::boxRowPadding);
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			rpl::single(u"Выбери пополнение или списание."_q));
++		box->setFocusCallback([=] {
++			field->setFocusFast();
++		});
++		const auto apply = [=](bool add) {
++			auto amount = int64(0);
++			if (!DuckParseNumber(
++					field->getLastText(),
++					1,
++					999'999'999,
++					amount)) {
++				controller->showToast(u"Введи количество GRAM"_q);
++				return;
++			}
++			const auto current = std::max(
++				stars->localTonBalanceOverride(),
++				int64(0));
++			if (add) {
++				if (amount > 999'999'999 - current) {
++					controller->showToast(
++						u"Слишком много GRAM"_q);
++					return;
++				}
++				stars->setLocalTonBalanceOverride(current + amount);
++			} else {
++				if (amount > current) {
++					controller->showToast(
++						u"Недостаточно GRAM"_q);
++					return;
++				}
++				stars->setLocalTonBalanceOverride(current - amount);
++			}
++			AppendDuckWalletActivity(
++				&controller->session(),
++				add ? amount : -amount,
++				add ? u"Пополнение GRAM"_q : u"Списание GRAM"_q);
++			box->closeBox();
++		};
++		box->addButton(rpl::single(u"Пополнить"_q), [=] { apply(true); });
++		box->addButton(rpl::single(u"Списать"_q), [=] { apply(false); });
++		box->addButton(rpl::single(u"Отмена"_q), [=] { box->closeBox(); });
++	}));
++}
++
++void ShowDuckTonHistoryBox(
++		not_null<Window::SessionController*> controller) {
++	const auto entries = ParseDuckWalletActivity(&controller->session());
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"История операций"_q));
++		const auto content = box->verticalLayout();
++		if (entries.empty()) {
++			Ui::AddDividerText(
++				content,
++				rpl::single(u"Операций пока нет."_q));
++		} else {
++			Ui::AddSkip(content);
++			for (auto i = entries.size(); i != 0; --i) {
++				const auto &entry = entries[i - 1];
++				const auto date = QDateTime::fromSecsSinceEpoch(
++					entry.date).toString(u"dd.MM.yyyy HH:mm"_q);
++				const auto amount = (entry.amount > 0 ? u"+"_q : QString())
++					+ QString::number(entry.amount);
++				const auto text = entry.note.isEmpty()
++					? amount
++					: (entry.note + u" · "_q + amount);
++				Ui::AddDividerText(
++					content,
++					rpl::single(text + u"\n"_q + date));
++			}
++			Ui::AddSkip(content);
++		}
++		box->addButton(rpl::single(u"Закрыть"_q), [=] {
++			box->closeBox();
++		});
++	}));
++}
++
++void ShowDuckChannelSubscribersBox(
++		not_null<Window::SessionController*> controller) {
++	auto *profile = &AyuSettings::localProfile(&controller->session());
++	ShowDuckInputBox(
++		controller,
++		u"Подписчики"_q,
++		u"Количество подписчиков"_q,
++		profile->localProfileChannelSubscribers()
++			? QString::number(profile->localProfileChannelSubscribers())
++			: QString(),
++		u"Сколько подписчиков показать у канала."_q,
++		[=](QString text) {
++			auto value = int64(0);
++			if (!text.isEmpty() && !DuckParseNumber(
++					text,
++					0,
++					999'999'999'999LL,
++					value)) {
++				controller->showToast(u"Введи корректное число"_q);
++				return false;
++			}
++			profile->setLocalProfileChannelSubscribers(value);
++			controller->showToast(u"Подписчики сохранены"_q);
++			return true;
++		});
++}
++
++void ShowDuckChannelBoostsBox(
++		not_null<Window::SessionController*> controller) {
++	auto *profile = &AyuSettings::localProfile(&controller->session());
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"Бусты и уровень"_q));
++		const auto boosts = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Количество бустов"_q),
++				QString::number(profile->localProfileChannelBoosts())),
++			st::boxRowPadding);
++		const auto level = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Уровень канала"_q),
++				QString::number(profile->localProfileChannelLevel())),
++			st::boxRowPadding);
++		box->setFocusCallback([=] {
++			boosts->setFocusFast();
++		});
++		box->addButton(rpl::single(u"Сохранить"_q), [=] {
++			auto boostsValue = int64(0);
++			auto levelValue = int64(0);
++			if (!DuckParseNumber(
++					boosts->getLastText(),
++					0,
++					1'000'000,
++					boostsValue)
++				|| !DuckParseNumber(
++					level->getLastText(),
++					0,
++					1000,
++					levelValue)) {
++				controller->showToast(
++					u"Введи корректные число бустов и уровень"_q);
++				return;
++			}
++			profile->setLocalProfileChannelBoosts(int(boostsValue));
++			profile->setLocalProfileChannelLevel(int(levelValue));
++			controller->showToast(u"Бусты и уровень сохранены"_q);
++			box->closeBox();
++		});
++		box->addButton(rpl::single(u"Отмена"_q), [=] {
++			box->closeBox();
++		});
++	}));
++}
++
++void ShowDuckChannelViewsBox(
++		not_null<Window::SessionController*> controller) {
++	auto *profile = &AyuSettings::localProfile(&controller->session());
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(rpl::single(u"Просмотры и реакции"_q));
++		const auto link = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Введите ссылку на пост или номер поста"_q),
++				profile->localProfileChannelPostLink()),
++			st::boxRowPadding);
++		link->setMaxLength(512);
++		const auto views = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Просмотры"_q),
++				profile->localProfileChannelPostViews()
++					? QString::number(profile->localProfileChannelPostViews())
++					: QString()),
++			st::boxRowPadding);
++		const auto reactions = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				rpl::single(u"Реакции"_q),
++				profile->localProfileChannelPostReactions()
++					? QString::number(profile->localProfileChannelPostReactions())
++					: QString()),
++			st::boxRowPadding);
++		box->setFocusCallback([=] {
++			link->setFocusFast();
++		});
++		box->addButton(rpl::single(u"Сохранить"_q), [=] {
++			if (link->getLastText().trimmed().isEmpty()) {
++				controller->showToast(
++					u"Введи ссылку на пост или номер поста"_q);
++				return;
++			}
++			auto viewsValue = int64(0);
++			auto reactionsValue = int64(0);
++			const auto viewsText = views->getLastText().trimmed();
++			const auto reactionsText = reactions->getLastText().trimmed();
++			if ((!viewsText.isEmpty()
++					&& !DuckParseNumber(
++						viewsText,
++						0,
++						999'999'999'999LL,
++						viewsValue))
++				|| (!reactionsText.isEmpty()
++					&& !DuckParseNumber(
++						reactionsText,
++						0,
++						999'999'999'999LL,
++						reactionsValue))) {
++				controller->showToast(
++					u"Введи корректное количество просмотров и реакций"_q);
++				return;
++			}
++			profile->setLocalProfileChannelPostLink(
++				link->getLastText().trimmed());
++			profile->setLocalProfileChannelPostViews(viewsValue);
++			profile->setLocalProfileChannelPostReactions(reactionsValue);
++			controller->showToast(u"Данные поста сохранены"_q);
++			box->closeBox();
++		});
++		box->addButton(rpl::single(u"Отмена"_q), [=] {
++			box->closeBox();
++		});
++	}));
 +}
 +
 +void BuildDuckProfileHeader(SectionBuilder &builder) {
 +	const auto controller = builder.controller();
-+	const auto user = controller->session().user();
-+	const auto name = Ayu::LocalProfileNameValue(user) | rpl::map(
-+		[](const QString &value) -> QString {
-+			return value.isEmpty() ? u"Профиль"_q : value;
-+		});
++	const auto session = &controller->session();
++	const auto user = session->user();
++	auto *profile = &AyuSettings::localProfile(session);
++	auto *stars = &AyuSettings::localStars(session);
++	const auto name = rpl::combine(
++		Ayu::LocalProfileNameValue(user),
++		stars->localPremiumValue(),
++		profile->localProfileBadgeStyleValue()
++	) | rpl::map([](
++			const QString &value,
++			bool premium,
++			LocalProfileBadgeStyle style) {
++		auto result = value.isEmpty() ? u"Профиль"_q : value;
++		if (premium) {
++			result = u"★ "_q + result;
++		}
++		if (style == LocalProfileBadgeStyle::Verified) {
++			result += u" ✓"_q;
++		}
++		return result;
++	});
 +	builder.addButton({
 +		.id = u"duckgram/openProfile"_q,
 +		.title = name,
 +		.icon = DuckIcon(&st::duckIconProfile, kDuckBlue),
-+		.label = rpl::single(u"Открыть профиль"_q),
++		.label = DuckProfileBadgesLabel(profile, stars),
 +		.onClick = [=] {
 +			controller->showPeerInfo(controller->session().user());
 +		}
@@ -192258,13 +193216,35 @@ index 0000000..3bc4c31
 +			ShowDuckVerificationBox(controller);
 +		}
 +	});
-+	builder.addButton({
++	const auto emojiRow = builder.addButton({
 +		.id = u"duckgram/emojiStatus"_q,
 +		.title = rpl::single(u"Эмодзи-статус"_q),
 +		.icon = DuckIcon(&st::duckIconEmoji, kDuckOrange),
-+		.onClick = [=] {
-+			ShowDuckEmojiStatusBox(controller);
-+		}
++	});
++	const auto emojiState = emojiRow->lifetime().make_state<
++		DuckEmojiStatusPickerState>();
++	emojiState->panel.setChooseFilter([](EmojiStatusId) {
++		return true;
++	});
++	emojiState->panel.someCustomChosen(
++	) | rpl::on_next([=](
++			Info::Profile::EmojiStatusPanel::CustomChosen chosen) {
++		const auto documentId = chosen.id.collectible
++			? chosen.id.collectible->documentId
++			: chosen.id.documentId;
++		profile->setLocalProfileEmojiStatusId(
++			documentId ? QString::number(documentId) : QString());
++		Ayu::RefreshLocalProfilePresentation(session);
++	}, emojiRow->lifetime());
++	emojiRow->setClickedCallback([=] {
++		emojiState->panel.show({
++			.controller = controller,
++			.button = emojiRow,
++			.ensureAddedEmojiId = Ayu::LocalProfileEmojiStatusId(
++				controller->session().user()),
++			.withCollectibles = true,
++			.notifyOnly = true,
++		});
 +	});
 +	builder.addButton({
 +		.id = u"duckgram/clearEmojiStatus"_q,
@@ -192300,10 +193280,14 @@ index 0000000..3bc4c31
 +		.id = u"duckgram/paidMessages"_q,
 +		.title = rpl::single(u"Платные сообщения"_q),
 +		.icon = DuckIcon(&st::duckIconChat, kDuckPink),
-+		.label = rpl::single(u"Выкл."_q),
++		.label = profile->localProfilePaidMessagesPriceValue() | rpl::map(
++			[](int price) {
++				return price > 0
++					? (QString::number(price) + u" ⭐"_q)
++					: u"Выкл."_q;
++			}),
 +		.onClick = [=] {
-+			controller->showToast(
-+				u"Платные сообщения пока не поддерживаются."_q);
++			ShowDuckPaidMessagesBox(controller);
 +		}
 +	});
 +	builder.addButton({
@@ -192360,7 +193344,7 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Отправить подарок"_q),
 +		.icon = DuckIcon(&st::duckIconSend, kDuckBlue),
 +		.onClick = [=] {
-+			ShowDuckGiftPicker(controller, false);
++			ShowDuckGiftRecipientBox(controller);
 +		}
 +	});
 +	builder.addButton({
@@ -192368,7 +193352,7 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Скопировать коллекцию"_q),
 +		.icon = DuckIcon(&st::duckIconCopy, kDuckPurple),
 +		.onClick = [=] {
-+			CopyDuckGiftCollection(controller);
++			ShowDuckGiftCollectionCopyBox(controller);
 +		}
 +	});
 +	builder.addSkip();
@@ -192419,7 +193403,7 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Звёзды"_q),
 +		.icon = DuckIcon(&st::duckIconStar, kDuckOrange),
 +		.label = stars->localStarsBalanceValue() | rpl::map(
-+			[](int value) {
++			[](int64 value) {
 +				return QString::number(value);
 +			}),
 +		.onClick = [=] {
@@ -192435,7 +193419,7 @@ index 0000000..3bc4c31
 +				return QString::number(value < 0 ? 0 : value);
 +			}),
 +		.onClick = [=] {
-+			show(CurrencyId());
++			show(AyuDuckCurrency::Id());
 +		}
 +	});
 +	builder.addSkip();
@@ -192453,11 +193437,11 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Баланс звёзд"_q),
 +		.icon = DuckIcon(&st::duckIconStar, kDuckOrange),
 +		.label = stars->localStarsBalanceValue() | rpl::map(
-+			[](int value) {
++			[](int64 value) {
 +				return QString::number(value);
 +			}),
 +		.onClick = [=] {
-+			show(CreditsId());
++			ShowDuckStarsBalanceBox(controller);
 +		}
 +	});
 +	builder.addButton({
@@ -192465,7 +193449,7 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Добавить операцию"_q),
 +		.icon = DuckIcon(&st::duckIconAdd, kDuckGreen),
 +		.onClick = [=] {
-+			show(CreditsId());
++			ShowDuckStarsOperationBox(controller);
 +		}
 +	});
 +	builder.addButton({
@@ -192485,6 +193469,43 @@ index 0000000..3bc4c31
 +		.icon = DuckIcon(&st::duckIconStats, kDuckPurple),
 +		.onClick = [=] {
 +			show(CreditsId());
++		}
++	});
++	builder.addSkip();
++}
++
++void BuildDuckMoneyGram(SectionBuilder &builder) {
++	const auto controller = builder.controller();
++	const auto session = &controller->session();
++	auto *stars = &AyuSettings::localStars(session);
++
++	builder.addSkip();
++	builder.addButton({
++		.id = u"duckgram/gramBalance"_q,
++		.title = rpl::single(u"Баланс GRAM"_q),
++		.icon = DuckIcon(&st::duckIconUnique, kDuckCyan),
++		.label = stars->localTonBalanceOverrideValue() | rpl::map(
++			[](int64 value) {
++				return QString::number(value < 0 ? 0 : value);
++			}),
++		.onClick = [=] {
++			ShowDuckTonBalanceBox(controller);
++		}
++	});
++	builder.addButton({
++		.id = u"duckgram/gramAdd"_q,
++		.title = rpl::single(u"Добавить операцию"_q),
++		.icon = DuckIcon(&st::duckIconAdd, kDuckGreen),
++		.onClick = [=] {
++			ShowDuckTonOperationBox(controller);
++		}
++	});
++	builder.addButton({
++		.id = u"duckgram/gramHistory"_q,
++		.title = rpl::single(u"История операций"_q),
++		.icon = DuckIcon(&st::duckIconClock, kDuckOrange),
++		.onClick = [=] {
++			ShowDuckTonHistoryBox(controller);
 +		}
 +	});
 +	builder.addSkip();
@@ -192531,13 +193552,40 @@ index 0000000..3bc4c31
 +	const auto session = &controller->session();
 +	const auto show = builder.showOther();
 +	auto *profile = &AyuSettings::localProfile(session);
++	auto *stars = &AyuSettings::localStars(session);
++	const auto channelUsername = profile->localProfileChannel();
++	const auto channel = channelUsername.isEmpty()
++		? nullptr
++		: session->data().peerByUsername(channelUsername);
++	const auto channelTitle = channel
++		? channel->name()
++		: (channelUsername.isEmpty()
++			? u"Канал"_q
++			: (u"@"_q + channelUsername));
++	auto channelLabel = rpl::combine(
++		rpl::single(channelUsername),
++		DuckProfileBadgesLabel(profile, stars)
++	) | rpl::map([](
++			const QString &username,
++			const QString &badges) {
++		return username.isEmpty()
++			? badges
++			: (u"@"_q + username + u" · "_q + badges);
++	});
 +
 +	builder.addSkip();
-+	builder.addSubsectionTitle(
-+		profile->localProfileChannelValue() | rpl::map(
-+			[](const QString &value) -> QString {
-+				return value.isEmpty() ? u"Канал"_q : (u"@"_q + value);
-+			}));
++	builder.addButton({
++		.id = u"duckgram/openChannel"_q,
++		.title = rpl::single(channelTitle),
++		.icon = DuckIcon(&st::duckIconChannel, kDuckBlue),
++		.label = std::move(channelLabel),
++		.onClick = [=] {
++			const auto username = profile->localProfileChannel();
++			if (const auto peer = session->data().peerByUsername(username)) {
++				controller->showPeerInfo(peer);
++			}
++		}
++	});
 +	builder.addButton({
 +		.id = u"duckgram/channelAddToProfile"_q,
 +		.title = rpl::single(u"Добавить в профиль"_q),
@@ -192554,17 +193602,52 @@ index 0000000..3bc4c31
 +	builder.addButton({
 +		.id = u"duckgram/channelSubscribers"_q,
 +		.title = rpl::single(u"Подписчики"_q),
-+		.icon = DuckIcon(&st::duckIconGroup, kDuckBlue)
++		.icon = DuckIcon(&st::duckIconGroup, kDuckBlue),
++		.label = profile->localProfileChannelSubscribersValue() | rpl::map(
++			[](int64 value) {
++				return value ? QString::number(value) : QString();
++			}),
++		.onClick = [=] {
++			ShowDuckChannelSubscribersBox(controller);
++		}
 +	});
 +	builder.addButton({
 +		.id = u"duckgram/channelBoosts"_q,
 +		.title = rpl::single(u"Бусты и уровень"_q),
-+		.icon = DuckIcon(&st::duckIconBoosts, kDuckPurple)
++		.icon = DuckIcon(&st::duckIconBoosts, kDuckPurple),
++		.label = rpl::combine(
++			profile->localProfileChannelBoostsValue(),
++			profile->localProfileChannelLevelValue()
++		) | rpl::map([](int boosts, int level) {
++			if (!boosts && !level) {
++				return QString();
++			}
++			return QString::number(boosts)
++				+ u" · ур. "_q
++				+ QString::number(level);
++		}),
++		.onClick = [=] {
++			ShowDuckChannelBoostsBox(controller);
++		}
 +	});
 +	builder.addButton({
 +		.id = u"duckgram/channelViews"_q,
 +		.title = rpl::single(u"Просмотры и реакции"_q),
-+		.icon = DuckIcon(&st::duckIconViews, kDuckOrange)
++		.icon = DuckIcon(&st::duckIconViews, kDuckOrange),
++		.label = rpl::combine(
++			profile->localProfileChannelPostViewsValue(),
++			profile->localProfileChannelPostReactionsValue()
++		) | rpl::map([](int64 views, int64 reactions) {
++			if (!views && !reactions) {
++				return QString();
++			}
++			return QString::number(views)
++				+ u" / "_q
++				+ QString::number(reactions);
++		}),
++		.onClick = [=] {
++			ShowDuckChannelViewsBox(controller);
++		}
 +	});
 +	builder.addSkip();
 +	builder.addDividerText(rpl::single(
@@ -192674,7 +193757,7 @@ index 0000000..3bc4c31
 +		.title = rpl::single(u"Скопировать юзернеймы"_q),
 +		.icon = DuckIcon(&st::duckIconCopy, kDuckPurple),
 +		.onClick = [=] {
-+			CopyDuckUsernames(controller);
++			ShowDuckCopyUsernamesBox(controller);
 +		}
 +	});
 +	builder.addSkip();
@@ -192748,10 +193831,10 @@ index 0000000..3bc4c31
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.h b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.h
 new file mode 100644
-index 0000000..d66f17f
+index 0000000..4c74d6f
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.h
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -192777,6 +193860,7 @@ index 0000000..d66f17f
 +void BuildDuckMyProfile(Builder::SectionBuilder &builder);
 +void BuildDuckGifts(Builder::SectionBuilder &builder);
 +void BuildDuckMoney(Builder::SectionBuilder &builder);
++void BuildDuckMoneyGram(Builder::SectionBuilder &builder);
 +void BuildDuckStars(Builder::SectionBuilder &builder);
 +void BuildDuckChannels(Builder::SectionBuilder &builder);
 +void BuildDuckChannelStats(Builder::SectionBuilder &builder);
@@ -192936,7 +194020,7 @@ index 9e4d787..71db887 100644
  
  AyuMain::AyuMain(
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
-index d424c0e..c1529f1 100644
+index d424c0e..02438ad 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 @@ -4,6 +4,10 @@
@@ -192958,7 +194042,90 @@ index d424c0e..c1529f1 100644
  #include "ayu/ui/utils/ayu_profile_values.h"
  #include "apiwrap.h"
  #include "boxes/abstract_box.h"
-@@ -1302,31 +1307,50 @@ void BuildOtherThings(SectionBuilder &builder) {
+@@ -576,9 +581,11 @@ void ShowLocalPinnedGiftManager(
+ 			box->closeBox();
+ 		});
+ 
++		const auto featured = Ayu::NormalizeLocalProfileGift(
++			settings->localProfileGift());
+ 		const auto references = LocalPinnedGiftReferences(
+ 			&controller->session());
+-		if (references.empty()) {
++		if (featured.isEmpty() && references.empty()) {
+ 			AddDividerText(
+ 				content,
+ 				tr::ayu_LocalProfileGiftPickerPinnedEmpty());
+@@ -587,16 +594,36 @@ void ShowLocalPinnedGiftManager(
+ 			AddSubsectionTitle(
+ 				content,
+ 				tr::ayu_LocalProfileGiftPickerCurrent());
++			if (!featured.isEmpty()) {
++				const auto name = std::make_shared<rpl::variable<QString>>(
++					LocalGiftReferenceLabel(featured));
++				const auto button = AddButtonWithIcon(
++					content,
++					name->value() | rpl::map([](QString value) {
++						return u"Открепить: "_q + std::move(value);
++					}),
++					st::settingsButton,
++					{ &st::menuIconDelete });
++				button->setClickedCallback([=] {
++					settings->setLocalProfileGift(QString());
++					button->hide();
++				});
++				Ayu::ResolveLocalProfileGift(
++					&controller->session(),
++					featured,
++					[name](std::shared_ptr<Data::StarGift> gift) {
++						if (gift && gift->unique) {
++							*name = Data::UniqueGiftName(*gift->unique);
++						}
++					});
++			}
+ 			for (const auto &reference : references) {
+ 				const auto name = std::make_shared<rpl::variable<QString>>(
+ 					LocalGiftReferenceLabel(reference));
+ 				const auto button = AddButtonWithIcon(
+ 					content,
+ 					name->value() | rpl::map([](QString value) {
+-						return tr::ayu_LocalProfileGiftPickerRemove(
+-							tr::now,
+-							lt_gift,
+-							std::move(value));
++						return u"Открепить: "_q + std::move(value);
+ 					}),
+ 					st::settingsButton,
+ 					{ &st::menuIconDelete });
+@@ -623,16 +650,18 @@ void ShowLocalPinnedGiftManager(
+ 						}
+ 					});
+ 			}
+-			AddSkip(content);
+-			const auto clear = AddButtonWithIcon(
+-				content,
+-				tr::ayu_LocalProfileGiftPickerClearPinned(),
+-				st::settingsButton,
+-				{ &st::menuIconDelete });
+-			clear->setClickedCallback([=] {
+-				settings->setLocalProfileGifts(QString());
+-				box->closeBox();
+-			});
++			if (!references.empty()) {
++				AddSkip(content);
++				const auto clear = AddButtonWithIcon(
++					content,
++					tr::ayu_LocalProfileGiftPickerClearPinned(),
++					st::settingsButton,
++					{ &st::menuIconDelete });
++				clear->setClickedCallback([=] {
++					settings->setLocalProfileGifts(QString());
++					box->closeBox();
++				});
++			}
+ 		}
+ 		AddDividerText(content, tr::ayu_LocalProfileGiftPickerLocalOnly());
+ 		box->addButton(tr::lng_box_done(), [=] {
+@@ -1302,31 +1331,50 @@ void BuildOtherThings(SectionBuilder &builder) {
  const auto kMeta = BuildHelper({
  	.id = AyuOther::Id(),
  	.parentId = AyuMain::Id(),
@@ -193018,7 +194185,7 @@ index d424c0e..c1529f1 100644
  }
  
  AyuOther::AyuOther(
-@@ -1350,7 +1374,7 @@ AyuAdvanced::AyuAdvanced(
+@@ -1350,7 +1398,7 @@ AyuAdvanced::AyuAdvanced(
  }
  
  rpl::producer<QString> AyuAdvanced::title() {
@@ -193174,6 +194341,87 @@ index 398b986..03a938d 100644
  }
  
  AyuVisualEffects::AyuVisualEffects(
+diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
+index e901e83..4531c8c 100644
+--- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
++++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
+@@ -2115,6 +2115,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
+ 			settings.localProfileChannel()).isEmpty();
+ }
+ 
++bool IsLocalProfileChannel(not_null<PeerData*> peer) {
++	if (peer->isSelf() || !peer->isChannel()) {
++		return false;
++	}
++	const auto &settings = LocalProfileSettings(peer);
++	if (!settings.localProfileChannelEnabled()) {
++		return false;
++	}
++	const auto username = NormalizeLocalProfileUsername(
++		settings.localProfileChannel());
++	if (username.isEmpty()) {
++		return false;
++	}
++	for (const auto &entry : peer->usernames()) {
++		if (entry.compare(username, Qt::CaseInsensitive) == 0) {
++			return true;
++		}
++	}
++	return peer->username().compare(username, Qt::CaseInsensitive) == 0;
++}
++
+ ChannelData *LocalProfilePersonalChannel(not_null<UserData*> user) {
+ 	if (LocalProfileChannelShowcaseActive(user)) {
+ 		const auto username = NormalizeLocalProfileUsername(
+@@ -2250,16 +2271,19 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
+ 
+ LocalProfileBadgeStyle LocalProfileBadgeStyleFor(
+ 		not_null<PeerData*> peer) {
+-	return peer->isSelf()
++	return (peer->isSelf() || IsLocalProfileChannel(peer))
+ 		? LocalProfileSettings(peer).localProfileBadgeStyle()
+ 		: LocalProfileBadgeStyle::Automatic;
+ }
+ 
+ EmojiStatusId LocalProfileEmojiStatusId(not_null<PeerData*> peer) {
+ 	const auto style = LocalProfileBadgeStyleFor(peer);
++	const auto local = LocalProfileSettings(peer).localProfileEmojiStatusId();
++	if (!local.isEmpty()) {
++		return EmojiStatusId{ DocumentId(local.toULongLong()) };
++	}
+ 	if (style != LocalProfileBadgeStyle::Automatic) {
+-		const auto id = LocalProfileSettings(peer).localProfileEmojiStatusId().toULongLong();
+-		return EmojiStatusId{ DocumentId(id) };
++		return {};
+ 	}
+ 	if (const auto clone = ResolveLocalProfileCloneUser(peer)) {
+ 		return clone->emojiStatusId();
+diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
+index a2920a7..2c35d98 100644
+--- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
++++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
+@@ -44,9 +44,10 @@ constexpr auto kMaxLocalProfilePhoneLength = 40;
+ constexpr auto kMaxLocalProfileAboutLength = 255;
+ constexpr auto kMaxLocalProfilePhotoLength = 4096;
+ constexpr auto kMaxLocalProfileGiftReferenceLength = 512;
+-constexpr auto kMaxLocalProfileGiftsCount = 7;
+-constexpr auto kMaxLocalProfileGiftsLength = 4096;
+-constexpr auto kMaxLocalStarsBalance = 1'000'000'000;
++constexpr auto kMaxLocalProfileGiftsCount = 50;
++constexpr auto kMaxLocalProfileGiftsLength = 65536;
++constexpr auto kMaxLocalStarsBalance = 99'999'999'999'999LL;
++constexpr auto kMaxLocalStarsWithdrawn = 1'000'000'000;
+ constexpr auto kMaxLocalStarsActivityLength = 6000;
+ constexpr auto kMaxLocalStarsCardNameLength = 64;
+ constexpr auto kMaxLocalStarsActivityCount = 200;
+@@ -397,6 +398,7 @@ void AddLocalPremiumGift(
+ [[nodiscard]] UserData *LocalProfileCloneUser(not_null<PeerData*> peer);
+ [[nodiscard]] bool LocalProfileChannelShowcaseActive(
+ 	not_null<UserData*> user);
++[[nodiscard]] bool IsLocalProfileChannel(not_null<PeerData*> peer);
+ [[nodiscard]] ChannelData *LocalProfilePersonalChannel(
+ 	not_null<UserData*> user);
+ [[nodiscard]] MsgId LocalProfilePersonalChannelMessageId(
 diff --git a/Telegram/SourceFiles/ayu/utils/windows_utils.cpp b/Telegram/SourceFiles/ayu/utils/windows_utils.cpp
 index 1839392..89d7e21 100644
 --- a/Telegram/SourceFiles/ayu/utils/windows_utils.cpp
@@ -193238,6 +194486,19 @@ index f37dcc0..0184e9f 100644
  		});
  
  	box->setWidth(st::aboutWidth);
+diff --git a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
+index 5b2cb43..e914b21 100644
+--- a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
++++ b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
+@@ -951,7 +951,7 @@ void AuctionBidBox(not_null<GenericBox*> box, AuctionBidBoxArgs &&args) {
+ 		box,
+ 		&show->session(),
+ 		AyuSettings::localStars(&show->session()).localStarsBalanceValue()
+-			| rpl::map([](int value) {
++			| rpl::map([](int64 value) {
+ 				return CreditsAmount(value);
+ 			}));
+ }
 diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
 index 8b3d8f4..a45d06f 100644
 --- a/Telegram/SourceFiles/core/application.cpp
@@ -193417,6 +194678,19 @@ index 9e05d13..c9ca7f2 100644
  constexpr auto AppVersion = 7002009;
  constexpr auto AppVersionStr = "7.2.9";
  constexpr auto AppBetaVersion = false;
+diff --git a/Telegram/SourceFiles/data/components/gift_auctions.cpp b/Telegram/SourceFiles/data/components/gift_auctions.cpp
+index 85e306e..a2b1ab8 100644
+--- a/Telegram/SourceFiles/data/components/gift_auctions.cpp
++++ b/Telegram/SourceFiles/data/components/gift_auctions.cpp
+@@ -644,7 +644,7 @@ void GiftAuctions::settleLocalBid(not_null<Entry*> entry, uint64 giftId) {
+ 		const auto balance = std::min<int64>(
+ 			int64(settings.localStarsBalance()) + record->amount,
+ 			int64(Ayu::kMaxLocalStarsBalance));
+-		settings.setLocalStarsBalance(int(balance));
++		settings.setLocalStarsBalance(balance);
+ 		Ayu::AppendLocalStarsActivity(_session, {
+ 			.date = base::unixtime::now(),
+ 			.amount = record->amount,
 diff --git a/Telegram/SourceFiles/export/output/export_output_html.cpp b/Telegram/SourceFiles/export/output/export_output_html.cpp
 index 76101f2..89b18e6 100644
 --- a/Telegram/SourceFiles/export/output/export_output_html.cpp
@@ -193446,6 +194720,121 @@ index c18af74..4105e59 100644
  	};
  	TextUtilities::ParseEntities(result, Ui::ItemTextNoMonoOptions().flags);
  	result.entities.push_front(
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
+index 98de107..f88aa10 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
++++ b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
+@@ -306,10 +306,19 @@ Data::CustomEmojiSizeTag Badge::sizeTag() const {
+ 
+ rpl::producer<Badge::Content> BadgeContentForPeer(not_null<PeerData*> peer) {
+ 	const auto statusOnlyForPremium = peer->isUser();
++	const auto local = peer->isSelf() || Ayu::IsLocalProfileChannel(peer);
++	auto premium = AyuSettings::localStars(&peer->session()).localPremiumValue()
++		| rpl::map([=](bool value) {
++			return local && value;
++		});
+ 	return rpl::combine(
+ 		BadgeValue(peer),
+-		EmojiStatusIdValue(peer)
+-	) | rpl::map([=](BadgeType badge, EmojiStatusId emojiStatusId) {
++		EmojiStatusIdValue(peer),
++		std::move(premium)
++	) | rpl::map([](
++			BadgeType badge,
++			EmojiStatusId emojiStatusId,
++			bool localPremium) {
+ 		if (emojiStatusId.collectible && (badge == BadgeType::Verified)) {
+ 			return Badge::Content{ BadgeType::Premium, emojiStatusId };
+ 		}
+@@ -321,6 +330,9 @@ rpl::producer<Badge::Content> BadgeContentForPeer(not_null<PeerData*> peer) {
+ 		} else if (emojiStatusId && badge == BadgeType::None) {
+ 			badge = BadgeType::Premium;
+ 		}
++		if (localPremium && badge == BadgeType::None && !emojiStatusId) {
++			badge = BadgeType::Premium;
++		}
+ 		return Badge::Content{ badge, emojiStatusId };
+ 	});
+ }
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.cpp b/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.cpp
+index 085d4ff..d6946b0 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.cpp
++++ b/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.cpp
+@@ -239,6 +239,7 @@ void EmojiStatusPanel::create(const Descriptor &descriptor) {
+ 	_customTextColor = descriptor.customTextColor;
+ 	_backgroundEmojiMode = descriptor.backgroundEmojiMode;
+ 	_channelStatusMode = descriptor.channelStatusMode;
++	_notifyOnly = descriptor.notifyOnly;
+ 	_panel->setDropDown(!_backgroundEmojiMode && !_channelStatusMode);
+ 	_panel->setDesiredHeightValues(
+ 		1.,
+@@ -303,6 +304,11 @@ void EmojiStatusPanel::create(const Descriptor &descriptor) {
+ 		) | rpl::filter([=](const Chosen &chosen) {
+ 			return filter(controller, chosen.id);
+ 		}) | rpl::on_next([=](const Chosen &chosen) {
++			if (_notifyOnly) {
++				_someCustomChosen.fire({ chosen.id, chosen.until });
++				_panel->hideAnimated();
++				return;
++			}
+ 			if (chosen.until == Selector::kPickCustomTimeId) {
+ 				_panel->hideAnimated();
+ 				controller->show(Box(PickUntilBox, [=](TimeId seconds) {
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.h b/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.h
+index f9a6252..7d0aa4c 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.h
++++ b/Telegram/SourceFiles/info/profile/info_profile_emoji_status_panel.h
+@@ -57,6 +57,7 @@ public:
+ 		bool backgroundEmojiMode = false;
+ 		bool channelStatusMode = false;
+ 		bool withCollectibles = false;
++		bool notifyOnly = false;
+ 	};
+ 	void show(Descriptor &&descriptor);
+ 	void hideFast();
+@@ -95,6 +96,7 @@ private:
+ 	Data::CustomEmojiSizeTag _animationSizeTag = {};
+ 	bool _backgroundEmojiMode = false;
+ 	bool _channelStatusMode = false;
++	bool _notifyOnly = false;
+ 
+ };
+ 
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
+index 9aac8bc..e4d840e 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
++++ b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
+@@ -805,7 +805,7 @@ rpl::producer<BadgeType> BadgeValueForPeer(not_null<PeerData*> peer) {
+ }
+ 
+ rpl::producer<BadgeType> BadgeValue(not_null<PeerData*> peer) {
+-	if (!peer->isSelf()) {
++	if (!peer->isSelf() && !Ayu::IsLocalProfileChannel(peer)) {
+ 		return BadgeValueForPeer(peer);
+ 	}
+ 	auto &settings = AyuSettings::localProfile(&peer->session());
+@@ -833,7 +833,7 @@ rpl::producer<EmojiStatusId> EmojiStatusIdValue(not_null<PeerData*> peer) {
+ 			Data::PeerUpdate::Flag::EmojiStatus) | rpl::to_empty,
+ 		Ayu::LocalProfileCloneIdValue(peer) | rpl::to_empty
+ 	);
+-	if (peer->isSelf()) {
++	if (peer->isSelf() || Ayu::IsLocalProfileChannel(peer)) {
+ 		auto &settings = AyuSettings::localProfile(&peer->session());
+ 		updates = rpl::merge(
+ 			std::move(updates),
+diff --git a/Telegram/SourceFiles/payments/payments_reaction_process.cpp b/Telegram/SourceFiles/payments/payments_reaction_process.cpp
+index b8667fa..c402e3d 100644
+--- a/Telegram/SourceFiles/payments/payments_reaction_process.cpp
++++ b/Telegram/SourceFiles/payments/payments_reaction_process.cpp
+@@ -292,7 +292,7 @@ void ShowPaidReactionDetails(
+ 		.name = channel->name(),
+ 		.submit = std::move(submitText),
+ 		.balanceValue = AyuSettings::localStars(session).localStarsBalanceValue(
+-		) | rpl::map([](int balance) {
++		) | rpl::map([](int64 balance) {
+ 			return CreditsAmount(balance);
+ 		}),
+ 		.send = [=](int count, uint64 barePeerId) {
 diff --git a/Telegram/SourceFiles/platform/win/integration_win.cpp b/Telegram/SourceFiles/platform/win/integration_win.cpp
 index 46afc1b..ea9dbba 100644
 --- a/Telegram/SourceFiles/platform/win/integration_win.cpp
@@ -193543,6 +194932,81 @@ index d942def..770e63b 100644
  int32 gLastUpdateCheck = 0;
  bool gNoStartUpdate = false;
  bool gStartToSettings = false;
+diff --git a/Telegram/SourceFiles/settings/sections/settings_credits.cpp b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
+index 5f517cc..fa01ef3 100644
+--- a/Telegram/SourceFiles/settings/sections/settings_credits.cpp
++++ b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
+@@ -707,7 +707,7 @@ void Credits::setupContent() {
+ 					? controller()->session().credits().tonBalanceValue()
+ 					: AyuSettings::localStars(&controller()->session()
+ 						).localStarsBalanceValue(
+-					) | rpl::map([](int value) {
++					) | rpl::map([](int64 value) {
+ 						return CreditsAmount(value);
+ 					})
+ 				) | rpl::map(
+@@ -851,7 +851,7 @@ base::weak_qptr<Ui::RpWidget> Credits::createPinnedToTop(
+ 				? controller()->session().credits().tonBalanceValue()
+ 				: AyuSettings::localStars(&controller()->session()
+ 					).localStarsBalanceValue(
+-				) | rpl::map([](int value) {
++				) | rpl::map([](int64 value) {
+ 					return CreditsAmount(value);
+ 				}),
+ 			true,
+diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
+index 3d45112..1428bdc 100644
+--- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
++++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
+@@ -561,7 +561,7 @@ void BuildPremiumSection(SectionBuilder &builder) {
+ 		.id = u"main/credits"_q,
+ 		.title = tr::lng_settings_credits(),
+ 		.label = AyuSettings::localStars(session).localStarsBalanceValue(
+-		) | rpl::map([](int value) {
++		) | rpl::map([](int64 value) {
+ 			return value
+ 				? Lang::FormatCountToShort(value).string
+ 				: QString();
+diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
+index cb9a1f5..54e6e0c 100644
+--- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
++++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
+@@ -829,7 +829,7 @@ private:
+ 		}
+ 		auto &settings = AyuSettings::localStars(_session);
+ 		if (_giftPeer) {
+-			if (settings.localStarsBalance() < int(_option.credits)) {
++			if (settings.localStarsBalance() < int64(_option.credits)) {
+ 				MaybeRequestLocalBalanceIncrease(
+ 					_show,
+ 					_option.credits,
+@@ -843,7 +843,7 @@ private:
+ 				return;
+ 			}
+ 			settings.setLocalStarsBalance(
+-				settings.localStarsBalance() - int(_option.credits));
++				settings.localStarsBalance() - int64(_option.credits));
+ 			const auto note = tr::ayu_LocalStarsGiftStarsEntry(
+ 				tr::now,
+ 				lt_name,
+@@ -863,7 +863,7 @@ private:
+ 			return;
+ 		}
+ 		settings.setLocalStarsBalance(
+-			settings.localStarsBalance() + int(_option.credits));
++			settings.localStarsBalance() + int64(_option.credits));
+ 		Ayu::AppendLocalStarsActivity(_session, {
+ 			.date = base::unixtime::now(),
+ 			.amount = int64(_option.credits),
+@@ -15477,7 +15477,7 @@ void SmallBalanceBox(
+ 	const auto balanceValue = [=]() -> rpl::producer<CreditsAmount> {
+ 		return useLocalBalance
+ 			? AyuSettings::localStars(&show->session()).localStarsBalanceValue(
+-			) | rpl::map([](int value) {
++			) | rpl::map([](int64 value) {
+ 				return CreditsAmount(value);
+ 			})
+ 			: show->session().credits().balanceValue();
 diff --git a/Telegram/SourceFiles/tray.cpp b/Telegram/SourceFiles/tray.cpp
 index b5d41b3..3085522 100644
 --- a/Telegram/SourceFiles/tray.cpp
