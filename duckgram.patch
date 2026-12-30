@@ -192058,7 +192058,7 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..045c1cf
+index 0000000..1d8a246
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 @@ -0,0 +1,1767 @@
@@ -193223,8 +193223,8 @@ index 0000000..045c1cf
 +	});
 +	const auto emojiState = emojiRow->lifetime().make_state<
 +		DuckEmojiStatusPickerState>();
-+	emojiState->panel.setChooseFilter([](EmojiStatusId) {
-+		return true;
++	emojiState->panel.setChooseFilter([](EmojiStatusId id) {
++		return bool(id);
 +	});
 +	emojiState->panel.someCustomChosen(
 +	) | rpl::on_next([=](
@@ -194721,10 +194721,10 @@ index c18af74..4105e59 100644
  	TextUtilities::ParseEntities(result, Ui::ItemTextNoMonoOptions().flags);
  	result.entities.push_front(
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
-index 98de107..f88aa10 100644
+index 98de107..b7da132 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
-@@ -306,10 +306,19 @@ Data::CustomEmojiSizeTag Badge::sizeTag() const {
+@@ -306,21 +306,36 @@ Data::CustomEmojiSizeTag Badge::sizeTag() const {
  
  rpl::producer<Badge::Content> BadgeContentForPeer(not_null<PeerData*> peer) {
  	const auto statusOnlyForPremium = peer->isUser();
@@ -194746,7 +194746,14 @@ index 98de107..f88aa10 100644
  		if (emojiStatusId.collectible && (badge == BadgeType::Verified)) {
  			return Badge::Content{ BadgeType::Premium, emojiStatusId };
  		}
-@@ -321,6 +330,9 @@ rpl::producer<Badge::Content> BadgeContentForPeer(not_null<PeerData*> peer) {
+ 		if (badge == BadgeType::Verified) {
+ 			badge = BadgeType::None;
+ 		}
++		if (localPremium && emojiStatusId && badge == BadgeType::None) {
++			badge = BadgeType::Premium;
++		}
+ 		if (statusOnlyForPremium && badge != BadgeType::Premium) {
+ 			emojiStatusId = EmojiStatusId();
  		} else if (emojiStatusId && badge == BadgeType::None) {
  			badge = BadgeType::Premium;
  		}
