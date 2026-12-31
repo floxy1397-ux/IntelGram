@@ -192067,10 +192067,10 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..e9ab341
+index 0000000..8105d20
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
-@@ -0,0 +1,1780 @@
+@@ -0,0 +1,1819 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -192092,6 +192092,7 @@ index 0000000..e9ab341
 +#include "ayu/ui/utils/ayu_profile_values.h"
 +#include "api/api_premium.h"
 +#include "base/unixtime.h"
++#include "base/weak_ptr.h"
 +#include "apiwrap.h"
 +#include "boxes/abstract_box.h"
 +#include "boxes/peers/edit_peer_color_box.h"
@@ -192131,6 +192132,7 @@ index 0000000..e9ab341
 +#include <QtGui/QGuiApplication>
 +
 +#include <algorithm>
++#include <memory>
 +#include <vector>
 +
 +namespace Settings {
@@ -192466,50 +192468,87 @@ index 0000000..e9ab341
 +				username,
 +				[=](not_null<PeerData*> peer) {
 +					const auto session = &controller->session();
-+					session->api().request(
-+						MTPpayments_GetSavedStarGifts(
-+							MTP_flags(0),
-+							peer->input(),
-+							MTP_int(0),
-+							MTP_string(),
-+							MTP_int(100)
-+						)
-+					).done([=](const MTPpayments_SavedStarGifts &result) {
-+						const auto &data = result.data();
-+						auto slugs = QStringList();
-+						for (const auto &gift : data.vgifts().v) {
-+							const auto parsed = Api::FromTL(peer, gift);
-+							if (!parsed
-+								|| !parsed->info.unique
-+								|| parsed->info.unique->slug.isEmpty()) {
-+								continue;
++					const auto finish = crl::guard(
++						controller,
++						[=](QStringList slugs) {
++							if (slugs.empty()) {
++								controller->showToast(
++									u"У пользователя нет подарков"_q);
++								return;
 +							}
-+							const auto &slug = parsed->info.unique->slug;
-+							if (!slugs.contains(slug, Qt::CaseInsensitive)
-+								&& slugs.size() < Ayu::kMaxLocalProfileGiftsCount) {
-+								slugs.push_back(slug);
-+							}
-+						}
-+						if (slugs.empty()) {
++							const auto count = slugs.size();
++							auto &profile = AyuSettings::localProfile(
++								&controller->session());
++							const auto featured = slugs.takeFirst();
++							profile.setLocalProfileGift(featured);
++							profile.setLocalProfileGifts(
++								slugs.join(u", "_q));
++							profile.setLocalProfileGiftEnabled(true);
++							Ayu::RefreshLocalProfilePresentation(
++								&controller->session());
 +							controller->showToast(
-+								u"У пользователя нет подарков"_q);
-+							return;
-+						}
-+						auto &profile = AyuSettings::localProfile(
-+							&controller->session());
-+						const auto featured = slugs.takeFirst();
-+						profile.setLocalProfileGift(featured);
-+						profile.setLocalProfileGifts(
-+							slugs.join(u", "_q));
-+						profile.setLocalProfileGiftEnabled(true);
-+						Ayu::RefreshLocalProfilePresentation(
-+							&controller->session());
-+						controller->showToast(
-+							u"Коллекция скопирована"_q);
-+					}).fail([=](const MTP::Error &) {
-+						controller->showToast(
-+							u"Не удалось загрузить подарки"_q);
-+					}).send();
++								u"Коллекция скопирована: "_q
++								+ QString::number(count));
++						});
++					const auto loadPage = [=](
++							auto &&self,
++							QString offset,
++							QStringList slugs) -> void {
++						session->api().request(
++							MTPpayments_GetSavedStarGifts(
++								MTP_flags(0),
++								peer->input(),
++								MTP_int(0),
++								MTP_string(offset),
++								MTP_int(100)
++							)
++						).done(crl::guard(
++							controller,
++							[=](const MTPpayments_SavedStarGifts &result) {
++								const auto &data = result.data();
++								session->data().processUsers(
++									data.vusers());
++								session->data().processChats(
++									data.vchats());
++								for (const auto &gift : data.vgifts().v) {
++									const auto parsed = Api::FromTL(
++										peer,
++										gift);
++									if (!parsed
++										|| !parsed->info.unique
++										|| parsed->info.unique->slug.isEmpty()) {
++										continue;
++									}
++									const auto &slug =
++										parsed->info.unique->slug;
++									Ayu::RememberLocalProfileGift(
++										session,
++										slug,
++										std::make_shared<Data::StarGift>(
++											parsed->info));
++									if (!slugs.contains(
++											slug,
++											Qt::CaseInsensitive)) {
++										slugs.push_back(slug);
++									}
++								}
++								const auto next =
++									data.vnext_offset().value_or_empty();
++								if (!next.isEmpty() && next != offset) {
++									self(self, next, std::move(slugs));
++									return;
++								}
++								finish(std::move(slugs));
++							}
++						)).fail(crl::guard(
++							controller,
++							[=](const MTP::Error &) {
++								controller->showToast(
++									u"Не удалось загрузить подарки"_q);
++							}
++						)).send();
++					};
++					loadPage(loadPage, QString(), QStringList());
 +				},
 +				[=] {
 +					controller->showToast(
@@ -194042,7 +194081,7 @@ index 9e4d787..71db887 100644
  
  AyuMain::AyuMain(
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
-index d424c0e..37488ac 100644
+index d424c0e..5024e9c 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 @@ -4,6 +4,10 @@
@@ -194064,7 +194103,19 @@ index d424c0e..37488ac 100644
  #include "ayu/ui/utils/ayu_profile_values.h"
  #include "apiwrap.h"
  #include "boxes/abstract_box.h"
-@@ -572,13 +577,15 @@ void ShowLocalPinnedGiftManager(
+@@ -186,11 +191,6 @@ void ShowLocalGiftCollectionPicker(
+ 			[&](const auto &entry) {
+ 				return entry.compare(slug, Qt::CaseInsensitive) == 0;
+ 			});
+-		if (!duplicate && references.size() >= 6) {
+-			controller->showToast(
+-				tr::ayu_LocalProfileGiftPickerLimit(tr::now));
+-			return false;
+-		}
+ 		if (!duplicate) {
+ 			references.push_back(slug);
+ 			settings.setLocalProfileGifts(
+@@ -572,13 +572,15 @@ void ShowLocalPinnedGiftManager(
  			st::settingsButtonActive,
  			{ &st::menuIconGiftPremium });
  		add->setClickedCallback([=] {
@@ -194082,7 +194133,7 @@ index d424c0e..37488ac 100644
  			AddDividerText(
  				content,
  				tr::ayu_LocalProfileGiftPickerPinnedEmpty());
-@@ -587,16 +594,36 @@ void ShowLocalPinnedGiftManager(
+@@ -587,16 +589,36 @@ void ShowLocalPinnedGiftManager(
  			AddSubsectionTitle(
  				content,
  				tr::ayu_LocalProfileGiftPickerCurrent());
@@ -194123,7 +194174,7 @@ index d424c0e..37488ac 100644
  					}),
  					st::settingsButton,
  					{ &st::menuIconDelete });
-@@ -623,16 +650,18 @@ void ShowLocalPinnedGiftManager(
+@@ -623,16 +645,18 @@ void ShowLocalPinnedGiftManager(
  						}
  					});
  			}
@@ -194152,7 +194203,7 @@ index d424c0e..37488ac 100644
  		}
  		AddDividerText(content, tr::ayu_LocalProfileGiftPickerLocalOnly());
  		box->addButton(tr::lng_box_done(), [=] {
-@@ -1302,31 +1331,50 @@ void BuildOtherThings(SectionBuilder &builder) {
+@@ -1302,31 +1326,50 @@ void BuildOtherThings(SectionBuilder &builder) {
  const auto kMeta = BuildHelper({
  	.id = AyuOther::Id(),
  	.parentId = AyuMain::Id(),
@@ -194212,7 +194263,7 @@ index d424c0e..37488ac 100644
  }
  
  AyuOther::AyuOther(
-@@ -1350,7 +1398,7 @@ AyuAdvanced::AyuAdvanced(
+@@ -1350,7 +1393,7 @@ AyuAdvanced::AyuAdvanced(
  }
  
  rpl::producer<QString> AyuAdvanced::title() {
@@ -194369,10 +194420,32 @@ index 398b986..03a938d 100644
  
  AyuVisualEffects::AyuVisualEffects(
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index e901e83..cf027da 100644
+index e901e83..7041de2 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -711,11 +711,13 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -137,7 +137,7 @@ void AddLocalProfileGiftReference(
+ 	const auto duplicate = ranges::any_of(result, [&](const auto &entry) {
+ 		return entry.compare(reference, Qt::CaseInsensitive) == 0;
+ 	});
+-	if (!duplicate && result.size() < kMaxLocalProfileGiftsCount) {
++	if (!duplicate) {
+ 		result.push_back(std::move(reference));
+ 	}
+ }
+@@ -631,11 +631,7 @@ QString NormalizeLocalProfileGifts(QString gifts) {
+ 	for (auto &gift : ParseLocalProfileGifts(QString(), std::move(gifts))) {
+ 		result.push_back(std::move(gift));
+ 	}
+-	auto joined = result.join(u", "_q);
+-	if (joined.size() > kMaxLocalProfileGiftsLength) {
+-		joined.truncate(kMaxLocalProfileGiftsLength);
+-	}
+-	return joined;
++	return result.join(u", "_q);
+ }
+ 
+ std::vector<LocalGiftRecord> ParseLocalGifts(const QString &raw) {
+@@ -711,11 +707,13 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  		}
  		auto object = QJsonObject();
  		if (record.uid) {
@@ -194389,7 +194462,7 @@ index e901e83..cf027da 100644
  		}
  		if (record.recipientId) {
  			object.insert(u"to"_q, QJsonValue(qint64(record.recipientId)));
-@@ -748,7 +750,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -748,7 +746,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  			if (record.modelDocumentId) {
  				object.insert(
  					u"mdoc"_q,
@@ -194398,7 +194471,7 @@ index e901e83..cf027da 100644
  			}
  			if (!record.patternName.isEmpty()) {
  				object.insert(
-@@ -761,7 +763,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -761,7 +759,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  			if (record.patternDocumentId) {
  				object.insert(
  					u"pdoc"_q,
@@ -194407,7 +194480,7 @@ index e901e83..cf027da 100644
  			}
  			if (record.resaleStars) {
  				object.insert(u"resale"_q, record.resaleStars);
-@@ -2115,6 +2117,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
+@@ -2115,6 +2113,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
  			settings.localProfileChannel()).isEmpty();
  }
  
@@ -194435,7 +194508,7 @@ index e901e83..cf027da 100644
  ChannelData *LocalProfilePersonalChannel(not_null<UserData*> user) {
  	if (LocalProfileChannelShowcaseActive(user)) {
  		const auto username = NormalizeLocalProfileUsername(
-@@ -2250,16 +2273,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
+@@ -2250,16 +2269,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
  
  LocalProfileBadgeStyle LocalProfileBadgeStyleFor(
  		not_null<PeerData*> peer) {
@@ -194461,25 +194534,104 @@ index e901e83..cf027da 100644
  	}
  	if (const auto clone = ResolveLocalProfileCloneUser(peer)) {
  		return clone->emojiStatusId();
+@@ -2554,6 +2579,19 @@ auto LocalProfileGiftReferencesValue(not_null<PeerData*> peer)
+ 	});
+ }
+ 
++namespace {
++
++using LocalProfileGiftCache = base::flat_map<
++	Main::Session*,
++	base::flat_map<QString, GiftResult>>;
++
++[[nodiscard]] LocalProfileGiftCache &LocalProfileGiftCacheValue() {
++	static auto result = LocalProfileGiftCache();
++	return result;
++}
++
++} // namespace
++
+ void ResolveLocalProfileGift(
+ 		not_null<Main::Session*> session,
+ 		QString reference,
+@@ -2563,16 +2601,14 @@ void ResolveLocalProfileGift(
+ 		done(nullptr);
+ 		return;
+ 	}
+-	static auto Cache = base::flat_map<
+-		Main::Session*,
+-		base::flat_map<QString, GiftResult>>();
+-	auto i = Cache.find(session.get());
+-	if (i == end(Cache)) {
+-		i = Cache.emplace(
++	auto &cache = LocalProfileGiftCacheValue();
++	auto i = cache.find(session.get());
++	if (i == end(cache)) {
++		i = cache.emplace(
+ 			session.get(),
+ 			base::flat_map<QString, GiftResult>()).first;
+ 		session->lifetime().add([=] {
+-			Cache.remove(session.get());
++			LocalProfileGiftCacheValue().remove(session.get());
+ 		});
+ 	}
+ 	const auto cached = i->second.find(reference);
+@@ -2583,8 +2619,8 @@ void ResolveLocalProfileGift(
+ 	const auto store = [=, done = std::move(done)](
+ 			GiftResult gift) mutable {
+ 		if (gift) {
+-			const auto j = Cache.find(session.get());
+-			if (j != end(Cache)) {
++			const auto j = LocalProfileGiftCacheValue().find(session.get());
++			if (j != end(LocalProfileGiftCacheValue())) {
+ 				j->second[reference] = gift;
+ 			}
+ 		}
+@@ -2597,6 +2633,27 @@ void ResolveLocalProfileGift(
+ 	}
+ }
+ 
++void RememberLocalProfileGift(
++		not_null<Main::Session*> session,
++		QString reference,
++		std::shared_ptr<Data::StarGift> gift) {
++	reference = NormalizeLocalProfileGift(std::move(reference));
++	if (reference.isEmpty() || !gift) {
++		return;
++	}
++	auto &cache = LocalProfileGiftCacheValue();
++	auto i = cache.find(session.get());
++	if (i == end(cache)) {
++		i = cache.emplace(
++			session.get(),
++			base::flat_map<QString, GiftResult>()).first;
++		session->lifetime().add([=] {
++			LocalProfileGiftCacheValue().remove(session.get());
++		});
++	}
++	i->second[reference] = std::move(gift);
++}
++
+ void ResolveLocalProfileGifts(
+ 		not_null<Main::Session*> session,
+ 		std::vector<QString> references,
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index a2920a7..2c35d98 100644
+index a2920a7..e8ac70f 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-@@ -44,9 +44,10 @@ constexpr auto kMaxLocalProfilePhoneLength = 40;
+@@ -44,9 +44,8 @@ constexpr auto kMaxLocalProfilePhoneLength = 40;
  constexpr auto kMaxLocalProfileAboutLength = 255;
  constexpr auto kMaxLocalProfilePhotoLength = 4096;
  constexpr auto kMaxLocalProfileGiftReferenceLength = 512;
 -constexpr auto kMaxLocalProfileGiftsCount = 7;
 -constexpr auto kMaxLocalProfileGiftsLength = 4096;
 -constexpr auto kMaxLocalStarsBalance = 1'000'000'000;
-+constexpr auto kMaxLocalProfileGiftsCount = 50;
-+constexpr auto kMaxLocalProfileGiftsLength = 65536;
 +constexpr auto kMaxLocalStarsBalance = 99'999'999'999'999LL;
 +constexpr auto kMaxLocalStarsWithdrawn = 1'000'000'000;
  constexpr auto kMaxLocalStarsActivityLength = 6000;
  constexpr auto kMaxLocalStarsCardNameLength = 64;
  constexpr auto kMaxLocalStarsActivityCount = 200;
-@@ -397,6 +398,7 @@ void AddLocalPremiumGift(
+@@ -397,6 +396,7 @@ void AddLocalPremiumGift(
  [[nodiscard]] UserData *LocalProfileCloneUser(not_null<PeerData*> peer);
  [[nodiscard]] bool LocalProfileChannelShowcaseActive(
  	not_null<UserData*> user);
@@ -194487,6 +194639,17 @@ index a2920a7..2c35d98 100644
  [[nodiscard]] ChannelData *LocalProfilePersonalChannel(
  	not_null<UserData*> user);
  [[nodiscard]] MsgId LocalProfilePersonalChannelMessageId(
+@@ -442,6 +442,10 @@ void ResolveLocalProfileGift(
+ 	not_null<Main::Session*> session,
+ 	QString reference,
+ 	Fn<void(std::shared_ptr<Data::StarGift>)> done);
++void RememberLocalProfileGift(
++	not_null<Main::Session*> session,
++	QString reference,
++	std::shared_ptr<Data::StarGift> gift);
+ void ResolveLocalProfileGifts(
+ 	not_null<Main::Session*> session,
+ 	std::vector<QString> references,
 diff --git a/Telegram/SourceFiles/ayu/utils/windows_utils.cpp b/Telegram/SourceFiles/ayu/utils/windows_utils.cpp
 index 1839392..89d7e21 100644
 --- a/Telegram/SourceFiles/ayu/utils/windows_utils.cpp
@@ -194996,6 +195159,25 @@ index f9a6252..7d0aa4c 100644
  
  };
  
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
+index 1eabe04..7c649d5 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
++++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
+@@ -5072,9 +5072,13 @@ void TopBar::setupPinnedToTopGifts(
+ 		}
+ 		auto serverGifts = gifts;
+ 		requestDone(std::move(gifts));
++		auto topReferences = references;
++		if (topReferences.size() > 7) {
++			topReferences.resize(7);
++		}
+ 		Ayu::ResolveLocalProfileGifts(
+ 			&_peer->session(),
+-			references,
++			std::move(topReferences),
+ 			crl::guard(this, [=, gifts = std::move(serverGifts)](
+ 					std::vector<std::shared_ptr<Data::StarGift>> local) mutable {
+ 				if (references != Ayu::LocalProfileGiftReferences(_peer)) {
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 index 9aac8bc..e4d840e 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
