@@ -192067,7 +192067,7 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..8105d20
+index 0000000..a1fbaca
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 @@ -0,0 +1,1819 @@
@@ -192532,8 +192532,8 @@ index 0000000..8105d20
 +										slugs.push_back(slug);
 +									}
 +								}
-+								const auto next =
-+									data.vnext_offset().value_or_empty();
++								const auto next = qs(
++									data.vnext_offset().value_or_empty());
 +								if (!next.isEmpty() && next != offset) {
 +									self(self, next, std::move(slugs));
 +									return;
