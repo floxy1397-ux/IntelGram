@@ -192067,10 +192067,10 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..01e2c35
+index 0000000..0aac45f
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
-@@ -0,0 +1,1819 @@
+@@ -0,0 +1,1874 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -192176,11 +192176,17 @@ index 0000000..01e2c35
 +[[nodiscard]] int DuckGiftCountFromValues(
 +		bool enabled,
 +		const QString &featured,
-+		const QString &pinned) {
++		const QString &pinned,
++		const QString &localGifts) {
 +	auto result = (enabled && !featured.isEmpty()) ? 1 : 0;
 +	const auto normalized = Ayu::NormalizeLocalProfileGifts(pinned);
 +	for (const auto &part : normalized.split(',', Qt::SkipEmptyParts)) {
 +		if (!part.trimmed().isEmpty()) {
++			++result;
++		}
++	}
++	for (const auto &record : Ayu::ParseLocalGifts(localGifts)) {
++		if (!record.recipientId) {
 +			++result;
 +		}
 +	}
@@ -192468,22 +192474,50 @@ index 0000000..01e2c35
 +				username,
 +				[=](not_null<PeerData*> peer) {
 +					const auto session = &controller->session();
++					const auto localRecords = std::make_shared<
++						std::vector<Ayu::LocalGiftRecord>>();
 +					const auto finish = crl::guard(
 +						controller,
 +						[=](QStringList slugs) {
-+							if (slugs.empty()) {
++							if (slugs.empty()
++								&& localRecords->empty()) {
 +								controller->showToast(
 +									u"У пользователя нет подарков"_q);
 +								return;
 +							}
-+							const auto count = slugs.size();
++							const auto count = slugs.size()
++								+ int(localRecords->size());
 +							auto &profile = AyuSettings::localProfile(
 +								&controller->session());
-+							const auto featured = slugs.takeFirst();
++							const auto featured = slugs.isEmpty()
++								? QString()
++								: slugs.takeFirst();
 +							profile.setLocalProfileGift(featured);
 +							profile.setLocalProfileGifts(
 +								slugs.join(u", "_q));
-+							profile.setLocalProfileGiftEnabled(true);
++							profile.setLocalProfileGiftEnabled(
++								!featured.isEmpty());
++							auto &stars = AyuSettings::localStars(
++								&controller->session());
++							auto records = Ayu::ParseLocalGifts(
++								stars.localGifts());
++							records.erase(
++								std::remove_if(
++									records.begin(),
++									records.end(),
++									[](const Ayu::LocalGiftRecord &record) {
++										return record.profileOnly;
++									}),
++								records.end());
++							auto uid = uint64(
++								int64(base::unixtime::now())
++								* 100000000LL);
++							for (auto &record : *localRecords) {
++								record.uid = ++uid;
++								records.push_back(std::move(record));
++							}
++							stars.setLocalGifts(
++								Ayu::SerializeLocalGifts(records));
 +							Ayu::RefreshLocalProfilePresentation(
 +								&controller->session());
 +							controller->showToast(
@@ -192514,23 +192548,38 @@ index 0000000..01e2c35
 +									const auto parsed = Api::FromTL(
 +										peer,
 +										gift);
-+									if (!parsed
-+										|| !parsed->info.unique
-+										|| parsed->info.unique->slug.isEmpty()) {
++									if (!parsed) {
 +										continue;
 +									}
-+									const auto &slug =
-+										parsed->info.unique->slug;
-+									Ayu::RememberLocalProfileGift(
-+										session,
-+										slug,
-+										std::make_shared<Data::StarGift>(
-+											parsed->info));
-+									if (!slugs.contains(
++									if (parsed->info.unique
++										&& !parsed->info.unique->slug.isEmpty()) {
++										const auto &slug =
++											parsed->info.unique->slug;
++										Ayu::RememberLocalProfileGift(
++											session,
 +											slug,
-+											Qt::CaseInsensitive)) {
-+										slugs.push_back(slug);
++											std::make_shared<Data::StarGift>(
++												parsed->info));
++										if (!slugs.contains(
++												slug,
++												Qt::CaseInsensitive)) {
++											slugs.push_back(slug);
++										}
++										continue;
 +									}
++									localRecords->push_back(
++										Ayu::LocalGiftRecord{
++											.giftId = parsed->info.id,
++											.stickerId = uint64(
++												parsed->info.document->id),
++											.recipientId = 0,
++											.title = parsed->info
++												.resellTitle,
++											.stars = parsed->info.stars,
++											.date = parsed->date,
++											.profileOnly = true,
++											.collections = parsed->collectionIds,
++										});
 +								}
 +								const auto next = qs(
 +									data.vnext_offset().value_or_empty());
@@ -193136,16 +193185,22 @@ index 0000000..01e2c35
 +[[nodiscard]] rpl::producer<QString> DuckGiftCountValue(
 +		not_null<Main::Session*> session) {
 +	auto *profile = &AyuSettings::localProfile(session);
++	auto *stars = &AyuSettings::localStars(session);
 +	return rpl::combine(
 +		profile->localProfileGiftEnabledValue(),
 +		profile->localProfileGiftValue(),
-+		profile->localProfileGiftsValue()
++		profile->localProfileGiftsValue(),
++		stars->localGiftsValue()
 +	) | rpl::map([](
 +			bool enabled,
 +			const QString &featured,
-+			const QString &pinned) {
-+		return QString::number(
-+			DuckGiftCountFromValues(enabled, featured, pinned));
++			const QString &pinned,
++			const QString &localGifts) {
++		return QString::number(DuckGiftCountFromValues(
++			enabled,
++			featured,
++			pinned,
++			localGifts));
 +	});
 +}
 +
@@ -194420,7 +194475,7 @@ index 398b986..03a938d 100644
  
  AyuVisualEffects::AyuVisualEffects(
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index e901e83..7041de2 100644
+index e901e83..fcf2e78 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 @@ -137,7 +137,7 @@ void AddLocalProfileGiftReference(
@@ -194445,7 +194500,15 @@ index e901e83..7041de2 100644
  }
  
  std::vector<LocalGiftRecord> ParseLocalGifts(const QString &raw) {
-@@ -711,11 +707,13 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -677,6 +673,7 @@ std::vector<LocalGiftRecord> ParseLocalGifts(const QString &raw) {
+ 			.auction = object.value(u"auc"_q).toBool(),
+ 			.pinned = object.value(u"pin"_q).toBool(),
+ 			.hidden = object.value(u"hid"_q).toBool(),
++			.profileOnly = object.value(u"po"_q).toBool(),
+ 			.collections = std::move(collections),
+ 			.modelName = object.value(u"mdl"_q).toString().left(
+ 				kMaxLocalGiftAttributeLength),
+@@ -711,11 +708,13 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  		}
  		auto object = QJsonObject();
  		if (record.uid) {
@@ -194462,7 +194525,7 @@ index e901e83..7041de2 100644
  		}
  		if (record.recipientId) {
  			object.insert(u"to"_q, QJsonValue(qint64(record.recipientId)));
-@@ -748,7 +746,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -748,7 +747,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  			if (record.modelDocumentId) {
  				object.insert(
  					u"mdoc"_q,
@@ -194471,7 +194534,7 @@ index e901e83..7041de2 100644
  			}
  			if (!record.patternName.isEmpty()) {
  				object.insert(
-@@ -761,7 +759,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+@@ -761,7 +760,7 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
  			if (record.patternDocumentId) {
  				object.insert(
  					u"pdoc"_q,
@@ -194480,7 +194543,17 @@ index e901e83..7041de2 100644
  			}
  			if (record.resaleStars) {
  				object.insert(u"resale"_q, record.resaleStars);
-@@ -2115,6 +2113,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
+@@ -807,6 +806,9 @@ QString SerializeLocalGifts(const std::vector<LocalGiftRecord> &records) {
+ 		if (record.hidden) {
+ 			object.insert(u"hid"_q, true);
+ 		}
++		if (record.profileOnly) {
++			object.insert(u"po"_q, true);
++		}
+ 		if (!record.collections.empty()) {
+ 			auto collections = QJsonArray();
+ 			for (const auto id : record.collections) {
+@@ -2115,6 +2117,27 @@ bool LocalProfileChannelShowcaseActive(not_null<UserData*> user) {
  			settings.localProfileChannel()).isEmpty();
  }
  
@@ -194508,7 +194581,7 @@ index e901e83..7041de2 100644
  ChannelData *LocalProfilePersonalChannel(not_null<UserData*> user) {
  	if (LocalProfileChannelShowcaseActive(user)) {
  		const auto username = NormalizeLocalProfileUsername(
-@@ -2250,16 +2269,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
+@@ -2250,16 +2273,22 @@ QString LocalProfileAbout(not_null<PeerData*> peer) {
  
  LocalProfileBadgeStyle LocalProfileBadgeStyleFor(
  		not_null<PeerData*> peer) {
@@ -194534,7 +194607,7 @@ index e901e83..7041de2 100644
  	}
  	if (const auto clone = ResolveLocalProfileCloneUser(peer)) {
  		return clone->emojiStatusId();
-@@ -2554,6 +2579,19 @@ auto LocalProfileGiftReferencesValue(not_null<PeerData*> peer)
+@@ -2554,6 +2583,19 @@ auto LocalProfileGiftReferencesValue(not_null<PeerData*> peer)
  	});
  }
  
@@ -194554,7 +194627,7 @@ index e901e83..7041de2 100644
  void ResolveLocalProfileGift(
  		not_null<Main::Session*> session,
  		QString reference,
-@@ -2563,16 +2601,14 @@ void ResolveLocalProfileGift(
+@@ -2563,16 +2605,14 @@ void ResolveLocalProfileGift(
  		done(nullptr);
  		return;
  	}
@@ -194576,7 +194649,7 @@ index e901e83..7041de2 100644
  		});
  	}
  	const auto cached = i->second.find(reference);
-@@ -2583,8 +2619,8 @@ void ResolveLocalProfileGift(
+@@ -2583,8 +2623,8 @@ void ResolveLocalProfileGift(
  	const auto store = [=, done = std::move(done)](
  			GiftResult gift) mutable {
  		if (gift) {
@@ -194587,7 +194660,7 @@ index e901e83..7041de2 100644
  				j->second[reference] = gift;
  			}
  		}
-@@ -2597,6 +2633,27 @@ void ResolveLocalProfileGift(
+@@ -2597,6 +2637,27 @@ void ResolveLocalProfileGift(
  	}
  }
  
@@ -194616,10 +194689,10 @@ index e901e83..7041de2 100644
  		not_null<Main::Session*> session,
  		std::vector<QString> references,
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index a2920a7..e8ac70f 100644
+index a2920a7..8fa3d39 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-@@ -44,9 +44,8 @@ constexpr auto kMaxLocalProfilePhoneLength = 40;
+@@ -44,14 +44,13 @@ constexpr auto kMaxLocalProfilePhoneLength = 40;
  constexpr auto kMaxLocalProfileAboutLength = 255;
  constexpr auto kMaxLocalProfilePhotoLength = 4096;
  constexpr auto kMaxLocalProfileGiftReferenceLength = 512;
@@ -194631,7 +194704,22 @@ index a2920a7..e8ac70f 100644
  constexpr auto kMaxLocalStarsActivityLength = 6000;
  constexpr auto kMaxLocalStarsCardNameLength = 64;
  constexpr auto kMaxLocalStarsActivityCount = 200;
-@@ -397,6 +396,7 @@ void AddLocalPremiumGift(
+-constexpr auto kMaxLocalGiftsCount = 200;
+-constexpr auto kMaxLocalGiftsLength = 65536;
++constexpr auto kMaxLocalGiftsCount = 1'000'000;
++constexpr auto kMaxLocalGiftsLength = 256 * 1024 * 1024;
+ constexpr auto kMaxLocalGiftMessageLength = 128;
+ constexpr auto kMaxLocalGiftAttributeLength = 128;
+ constexpr auto kMaxLocalStarsEarningsCount = 1000;
+@@ -161,6 +160,7 @@ struct LocalGiftRecord {
+ 	bool auction = false;
+ 	bool pinned = false;
+ 	bool hidden = false;
++	bool profileOnly = false;
+ 	std::vector<int> collections;
+ 	QString modelName;
+ 	int modelRarity = 0;
+@@ -397,6 +397,7 @@ void AddLocalPremiumGift(
  [[nodiscard]] UserData *LocalProfileCloneUser(not_null<PeerData*> peer);
  [[nodiscard]] bool LocalProfileChannelShowcaseActive(
  	not_null<UserData*> user);
@@ -194639,7 +194727,7 @@ index a2920a7..e8ac70f 100644
  [[nodiscard]] ChannelData *LocalProfilePersonalChannel(
  	not_null<UserData*> user);
  [[nodiscard]] MsgId LocalProfilePersonalChannelMessageId(
-@@ -442,6 +442,10 @@ void ResolveLocalProfileGift(
+@@ -442,6 +443,10 @@ void ResolveLocalProfileGift(
  	not_null<Main::Session*> session,
  	QString reference,
  	Fn<void(std::shared_ptr<Data::StarGift>)> done);
@@ -195346,7 +195434,7 @@ index 3d45112..1428bdc 100644
  				? Lang::FormatCountToShort(value).string
  				: QString();
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index cb9a1f5..a9257a0 100644
+index cb9a1f5..02c0b0f 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -9,6 +9,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -195385,17 +195473,18 @@ index cb9a1f5..a9257a0 100644
  		Ayu::AppendLocalStarsActivity(_session, {
  			.date = base::unixtime::now(),
  			.amount = int64(_option.credits),
-@@ -12462,7 +12464,8 @@ void InsertLocalGiftMessage(
+@@ -12462,7 +12464,9 @@ void InsertLocalGiftMessage(
  		AyuSettings::localStars(session).localGifts());
  	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
  	for (const auto &record : records) {
 -		if (record.giftId == giftId
-+		if ((record.giftId == giftId
++		if (!record.profileOnly
++			&& (record.giftId == giftId
 +				|| double(record.giftId) == double(giftId))
  			&& record.date == date
  			&& record.recipientId == recipientId) {
  			InsertLocalGiftServiceMessage(
-@@ -12474,6 +12477,15 @@ void InsertLocalGiftMessage(
+@@ -12474,6 +12478,15 @@ void InsertLocalGiftMessage(
  	}
  }
  
@@ -195411,15 +195500,18 @@ index cb9a1f5..a9257a0 100644
  void EnsureLocalGiftMessages(not_null<History*> history) {
  	const auto peer = history->peer;
  	const auto session = &history->session();
-@@ -12482,6 +12494,7 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+@@ -12482,8 +12495,9 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
  	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
  	const auto records = Ayu::ParseLocalGifts(
  		AyuSettings::localStars(session).localGifts());
 +	auto needsCatalog = false;
  	for (const auto &record : records) {
- 		if (record.recipientId != recipientId) {
+-		if (record.recipientId != recipientId) {
++		if (record.recipientId != recipientId || record.profileOnly) {
  			continue;
-@@ -12498,8 +12511,7 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+ 		}
+ 		const auto exists = std::any_of(
+@@ -12498,8 +12512,7 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
  		const auto document = session->data().document(
  			DocumentId(record.stickerId));
  		if (!document->sticker()) {
@@ -195429,7 +195521,7 @@ index cb9a1f5..a9257a0 100644
  			continue;
  		}
  		InsertLocalGiftServiceMessage(history, record, Data::StarGift{
-@@ -12510,6 +12522,16 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
+@@ -12510,6 +12523,16 @@ void EnsureLocalGiftMessages(not_null<History*> history) {
  			.resellTitle = record.title,
  		});
  	}
@@ -195446,7 +195538,7 @@ index cb9a1f5..a9257a0 100644
  }
  
  void AddMiniStars(
-@@ -15477,7 +15499,7 @@ void SmallBalanceBox(
+@@ -15477,7 +15500,7 @@ void SmallBalanceBox(
  	const auto balanceValue = [=]() -> rpl::producer<CreditsAmount> {
  		return useLocalBalance
  			? AyuSettings::localStars(&show->session()).localStarsBalanceValue(
