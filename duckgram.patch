@@ -192067,7 +192067,7 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..a1fbaca
+index 0000000..01e2c35
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 @@ -0,0 +1,1819 @@
@@ -192504,7 +192504,7 @@ index 0000000..a1fbaca
 +							)
 +						).done(crl::guard(
 +							controller,
-+							[=](const MTPpayments_SavedStarGifts &result) {
++							[=](const MTPpayments_SavedStarGifts &result) mutable {
 +								const auto &data = result.data();
 +								session->data().processUsers(
 +									data.vusers());
