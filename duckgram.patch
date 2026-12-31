@@ -192067,10 +192067,10 @@ index 082eacf..d45cc24 100644
  } // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
 new file mode 100644
-index 0000000..0aac45f
+index 0000000..ecff7cf
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_duckgram.cpp
-@@ -0,0 +1,1874 @@
+@@ -0,0 +1,1875 @@
 +// This is the source code of AyuGram for Desktop.
 +//
 +// We do not and cannot prevent the use of our code,
@@ -192098,6 +192098,7 @@ index 0000000..0aac45f
 +#include "boxes/peers/edit_peer_color_box.h"
 +#include "boxes/star_gift_box.h"
 +#include "data/data_channel.h"
++#include "data/data_document.h"
 +#include "data/data_emoji_statuses.h"
 +#include "data/data_session.h"
 +#include "data/data_star_gift.h"
